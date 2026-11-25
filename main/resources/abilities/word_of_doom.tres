@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://dtfl6xifc4h2q"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_55uqr"]
+
+[resource]
+script = ExtResource("1_55uqr")
+name = "Word of Doom"
+resource_cost = 4
+hit_bonus = 3
+damage_bonus = -1
+range = 36
+primary_stat = 4
+radious = 36
+sides = 12
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

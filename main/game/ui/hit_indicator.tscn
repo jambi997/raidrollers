@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://6pv8c5b8f6ts"]
+
+[ext_resource type="Script" uid="uid://hm0hnhj4us50" path="res://main/game/ui/hit_indicator.gd" id="1_llwpp"]
+
+[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label")]
+z_index = 500
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_llwpp")
+label = NodePath("PanelContainer/Label")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=995815122]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.5
+offset_top = -6.0
+offset_right = 9.5
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=219190141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "2324"
+horizontal_alignment = 1

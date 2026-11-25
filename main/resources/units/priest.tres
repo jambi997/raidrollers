@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://bwd74ac084k34"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_n4h0m"]
+[ext_resource type="Resource" uid="uid://cq5u7cs0v471j" path="res://main/resources/abilities/lay_on_hands.tres" id="2_8bfts"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_gctv1"]
+[ext_resource type="Resource" uid="uid://cqkdlv166jbaa" path="res://main/resources/abilities/heal.tres" id="2_i3vio"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="3_aig8m"]
+[ext_resource type="Resource" uid="uid://booswr7mj5eg" path="res://main/resources/abilities/smite.tres" id="3_i3vio"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_8bfts"]
+[ext_resource type="Resource" uid="uid://tyqbh0qmoqy1" path="res://main/resources/abilities/flashheal.tres" id="4_xlcd4"]
+[ext_resource type="Resource" uid="uid://d3ea0wp7ry7l7" path="res://main/resources/abilities/miracle.tres" id="6_xlcd4"]
+[ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="7_lgd47"]
+
+[resource]
+script = ExtResource("4_8bfts")
+name = "Priest"
+abilities = Array[ExtResource("1_n4h0m")]([ExtResource("2_i3vio"), ExtResource("2_8bfts"), ExtResource("3_i3vio"), ExtResource("4_xlcd4"), ExtResource("6_xlcd4"), ExtResource("7_lgd47")])
+resource_type = 2
+resilience = 2
+wisdom = 15
+inteligence = 5
+items = Array[ExtResource("2_gctv1")]([ExtResource("3_aig8m")])
+body = "uid://bc5mmg3bhjrg7"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="res_class" format=3 uid="uid://7plqsdq4t5m"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_32rhg"]
+[ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_xkpa4"]
+[ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_qlwc7"]
+[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="4_fx3nf"]
+[ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_okdcp"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_2nrvu"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/axe.tres" id="8_ocq47"]
+
+[sub_resource type="Resource" id="Resource_hundl"]
+script = ExtResource("1_32rhg")
+name = "Rage"
+sides = 4
+keywords = Array[int]([6, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_wwquc"]
+script = ExtResource("3_qlwc7")
+name = "Rager"
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[resource]
+script = ExtResource("5_okdcp")
+name = "Barbarian"
+resource_type = 1
+available_subclasses = Array[ExtResource("3_qlwc7")]([SubResource("Resource_wwquc")])
+ability_pool = Array[ExtResource("1_32rhg")]([ExtResource("2_xkpa4"), SubResource("Resource_hundl")])
+starting_equipment = Array[ExtResource("6_2nrvu")]([ExtResource("8_ocq47")])
+class_textures = Array[Texture]([ExtResource("4_fx3nf")])
+primary_stats = Array[int]([0, 2, 1])
+metadata/_custom_type_script = "uid://bhnl46wklbenu"

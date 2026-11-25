@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://bgcu1krbdo1wd"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_ygiy1"]
+
+[resource]
+script = ExtResource("1_ygiy1")
+name = "Fire Eyes"
+resource_cost = 1
+hit_bonus = 2
+damage_bonus = -1
+range = 8
+primary_stat = 4
+sides = 12
+crit_bonus_dice = 3
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

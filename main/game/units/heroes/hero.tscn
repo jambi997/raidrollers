@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cgkulyklibkkk"]
+
+[ext_resource type="Script" uid="uid://jed5uxrpacod" path="res://main/scripts/base_character.gd" id="1_np22h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+
+[node name="Hero" type="CharacterBody2D" unique_id=1542939647 node_paths=PackedStringArray("col_shape")]
+script = ExtResource("1_np22h")
+col_shape = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://jed5uxrpacod"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942942259]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1358492290]

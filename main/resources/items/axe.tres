@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://cu8v32d1efkpm"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_krvsa"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_nb0v0"]
+[ext_resource type="Texture2D" uid="uid://c2fiqsynlemux" path="res://art/weapons/axe.png" id="3_nb0v0"]
+
+[sub_resource type="Resource" id="Resource_nb0v0"]
+script = ExtResource("1_krvsa")
+name = "axe slash"
+hit_bonus = 1
+damage_bonus = 1
+sides = 12
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_nb0v0")
+name = "axe"
+ability = SubResource("Resource_nb0v0")
+required_hand = 2
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 0,
+"inteligence": 0,
+"resilience": 0,
+"strength": 6,
+"wisdom": 0
+})
+texture = ExtResource("3_nb0v0")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

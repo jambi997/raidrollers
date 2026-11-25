@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://bjrdywv84ndnw"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_44mdi"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_gk1oq"]
+[ext_resource type="Resource" uid="uid://b46qg8tc4tawr" path="res://main/resources/abilities/firebolt.tres" id="2_qnsq0"]
+[ext_resource type="Resource" uid="uid://d1kiyfr8s4yyq" path="res://main/resources/abilities/fireball.tres" id="3_aexeh"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="3_hx12s"]
+[ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="4_5fcig"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="5_5fcig"]
+[ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="5_aexeh"]
+[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://infuse.tres" id="6_5fcig"]
+
+[resource]
+script = ExtResource("5_5fcig")
+name = "mage"
+abilities = Array[ExtResource("1_44mdi")]([ExtResource("2_qnsq0"), ExtResource("3_aexeh"), ExtResource("4_5fcig"), ExtResource("5_aexeh"), ExtResource("6_5fcig")])
+resource_type = 2
+resilience = 2
+wisdom = 10
+inteligence = 10
+items = Array[ExtResource("2_gk1oq")]([ExtResource("3_hx12s")])
+body = "uid://cnfphx7j65jx2"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://dcrrxmsio3ni1"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_m7xl4"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_5pjyv"]
+[ext_resource type="Texture2D" uid="uid://ctrysjgy8li64" path="res://art/weapons/staff.png" id="3_m7xl4"]
+
+[sub_resource type="Resource" id="Resource_m7xl4"]
+script = ExtResource("1_m7xl4")
+name = "hit"
+hit_bonus = 1
+primary_stat = 1
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_5pjyv")
+name = "sword"
+ability = SubResource("Resource_m7xl4")
+required_hand = 2
+texture = ExtResource("3_m7xl4")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

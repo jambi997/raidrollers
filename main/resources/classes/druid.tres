@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="res_class" format=3 uid="uid://ckmme07u5pkdp"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_xclry"]
+[ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_0jpr5"]
+[ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_vc81d"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_733ia"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="5_f57c5"]
+[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="6_c6pyd"]
+
+[sub_resource type="Resource" id="Resource_u0orb"]
+script = ExtResource("1_xclry")
+name = "attack"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_237h6"]
+script = ExtResource("2_0jpr5")
+name = "barbarian"
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[resource]
+script = ExtResource("3_vc81d")
+name = "Druid"
+resource_type = 2
+available_subclasses = Array[ExtResource("2_0jpr5")]([SubResource("Resource_237h6")])
+ability_pool = Array[ExtResource("1_xclry")]([SubResource("Resource_u0orb")])
+starting_equipment = Array[ExtResource("4_733ia")]([ExtResource("5_f57c5"), ExtResource("6_c6pyd")])
+primary_stats = Array[int]([4, 1, 5])
+metadata/_custom_type_script = "uid://bhnl46wklbenu"

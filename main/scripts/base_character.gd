@@ -1,0 +1,427 @@
+extends CharacterBody2D
+class_name base_character
+
+@export var character_sheet: res_entity=null
+@export var team=0
+@export var col_shape:CollisionShape2D
+@export var clicksense:Control
+@export var sprite:Sprite2D
+@export var max_exhaust_count=1
+@onready var exhaust_count=max_exhaust_count
+var max_health:int=0
+var health:int=0
+var armor:int=0
+var alive=true
+var evasion:int=0
+var max_movement=4
+var movement=max_movement
+var action_used=false
+var quick_action_used=false
+#var ac=0
+var resource=0
+var max_resource=0
+var hit_bonus_dice=0
+var damage_bonus_dice=0
+var hovered=false
+signal attacked
+signal enemy_hitted
+signal critikal_attacked
+signal healed
+signal rage_gained
+signal resource_gained
+signal critical_healed
+signal buffed
+signal debuffed
+signal damage_taken
+signal stats_changed
+signal movement_gained
+signal dies
+signal over_healed
+signal evaded
+#signal blocked
+signal turn_ended
+var moving=false
+var marked=false
+@export var wmarkers: Array[Marker2D]
+@export var passives:Node2D
+
+func call_stats_changed():
+	stats_changed.emit()
+
+func _ready() -> void:
+	clicksense.mouse_entered.connect(mouse_in)
+	clicksense.mouse_exited.connect(mouse_out)
+	damage_taken.connect(call_stats_changed)
+	healed.connect(call_stats_changed)
+	resource_gained.connect(call_stats_changed)
+	movement_gained.connect(call_stats_changed)
+	pass
+
+func activation_start():
+	action_used=false
+	quick_action_used=false
+	pass
+
+func turn_actions():
+	return true
+
+func is_available():
+	if exhaust_count<1 or action_used==true or quick_action_used or movement<max_movement or !alive:
+		return false
+	return true
+
+func marking():
+	marked=true
+	modulate.r=5
+
+func lose_mark():
+	marked=false
+	modulate.r=1
+
+func activation_ends():
+	action_used=false
+	quick_action_used=false
+	movement=max_movement
+	exhaust(1)
+	Autoload.current_map.activation_ended()
+	pass
+
+func teleport_to(dest:Vector2):
+	global_position=dest
+	pass
+
+func move_to(destarr:Array[Vector2]):
+	for dest in destarr:
+		if movement<=0:
+			return
+		global_position=dest
+		movement-=1
+
+var data:base_unit_data=null
+func spawn_data():
+	if data!=null:
+		return
+	var datashower:base_unit_data=load("res://main/game/ui/unit_data.tscn").instantiate()
+	data=datashower
+	data.show_data(self)
+	Autoload.current_map.add_child(data)
+	
+	pass
+
+func remove_data():
+	if data!=null:
+		data.queue_free()
+		data=null
+
+func mouse_in():
+	hovered=true
+	spawn_data()
+	#print("hover")
+
+func mouse_out():
+	remove_data()
+	hovered=false
+
+func exhaust(amount=1):
+	exhaust_count-=1
+	if exhaust_count<=0:
+		modulate.g=0.8
+	print(exhaust_count," ",name)
+
+func gain_exhc(amount=max_exhaust_count):
+	exhaust_count+=amount
+	if exhaust_count>max_exhaust_count:
+		exhaust_count=max_exhaust_count
+	if exhaust_count>0:
+		modulate.g=1
+		modulate.b=1
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("select") and hovered:
+		Autoload.ui_handler.select_target(self)
+
+func get_all_abilites(trg:base_character=self)->Array[res_ability]:
+	var abis:Array[res_ability]=[] #trg.character_sheet.abilities.duplicate()
+	for item in trg.character_sheet.items:
+		if item.ability!=null:
+			abis.append(item.ability)
+	abis +=trg.character_sheet.abilities.duplicate()
+	return abis
+
+func round_ends():
+	action_used=false
+	movement=max_movement
+	#exhaust_count=max_exhaust_count
+	gain_exhc(max_exhaust_count)
+	#modulate.g=1
+	#modulate.b=1
+	if character_sheet.resource_type==Autoload.resource_types.energy:
+		gain_resource(2)
+	if character_sheet.resource_type==Autoload.resource_types.mana:
+		if Util.dice(6)==6:
+			gain_resource(1)
+	if character_sheet.resource_type==Autoload.resource_types.rage:
+		if Util.dice(20)==20:
+			gain_resource(1)
+	turn_ended.emit()
+
+func turn_starts():
+	pass
+	
+
+func get_free_weapon_places()->Array[Marker2D]:
+	var tmarkers:Array[Marker2D]=[]
+	for mark in wmarkers:
+		if len(mark.get_children())==0:
+			tmarkers.append(mark)
+	return tmarkers
+
+func get_random_weapon_place()->Marker2D:
+	if len(get_free_weapon_places())==0:
+		return null
+	return get_free_weapon_places().pick_random()
+
+func get_weapon_place()->Marker2D:
+	if len(get_free_weapon_places())==0:
+		return null
+	return get_free_weapon_places()[0]
+
+func clear_gear():
+	for mark in wmarkers:
+		for tc in mark.get_children():
+			tc.queue_free()
+
+func equip_items(items:Array[res_item]):
+	for item in items:
+		if item.item_type==item.item_types.weapon:
+			if item.texture!=null:
+				var placing =get_weapon_place() #get_weapon_place()
+				if placing==null:
+					return
+				var item_text=Sprite2D.new()
+				item_text.texture=item.texture
+				placing.add_child(item_text)
+
+func set_up_char(tcs:res_entity=character_sheet):
+	if character_sheet!=tcs:
+		character_sheet=tcs
+	clear_gear()
+	equip_items(tcs.items)
+	if tcs.texture:
+		sprite.texture=tcs.texture
+	col_shape.scale= Vector2(tcs.size,tcs.size)
+	max_health=tcs.resilience*2+tcs.strength
+	damage_bonus_dice=int(tcs.strength/10)
+	hit_bonus_dice=int(tcs.inteligence/20)+int(tcs.lvl/10)+int(tcs.dexterity/10)
+	evasion=int(tcs.dexterity/10)
+	armor=int(tcs.strength/10)
+	exhaust_count=max_exhaust_count
+	#ac=tcs.dexterity
+	max_resource=1+int(tcs.lvl/5)+int(tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
+	#if tcs.resource_type==Autoload.resource_types.mana:
+		#max_resource*=2
+	max_movement=4+int(tcs.dexterity/5)
+	for item in tcs.items:
+		item.set_up(self)
+	movement=max_movement
+	if tcs.resource_type==Autoload.resource_types.rage:
+		resource=0
+	else:
+		resource=max_resource
+	health=max_health
+
+func gain_resource(amount=1):
+	resource+=amount
+	if resource>max_resource:
+		resource=max_resource
+	if resource<0:
+		resource=0
+	if amount>0 and is_res_rage():
+		rage_gained.emit()
+	resource_gained.emit()
+
+func is_res_rage():
+	if character_sheet.resource_type==Autoload.resource_types.rage:
+		return true
+	return false
+
+func gain_rage(amount=1):
+	if character_sheet.resource_type==Autoload.resource_types.rage:
+		gain_resource(amount)
+
+func spawn_text_ind(text:String, pos:Vector2):
+	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
+	Autoload.current_map.add_child(thi)
+	pos.y-=30
+	thi.display_text(text,pos) 
+
+func spawn_hit_ind(dices:Array[int],pos:Vector2):
+	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
+	Autoload.current_map.add_child(thi)
+	pos.y-=30
+	thi.display_hit(dices,pos) 
+
+func heal_action(target:base_character,ability:res_ability):
+	resource-=ability.resource_cost
+	if !ability.keywords.has(Autoload.keywords.quick):
+		action_used=true
+	else:
+		if quick_action_used:
+			action_used=true
+		quick_action_used=true
+	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,team)
+	for ttarget in cas:
+		var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice,6,2)
+		if Util.calc_dice_result(hit)>=3:
+			var crit_bonus:int=0
+			if Util.is_crit(hit,6):
+				crit_bonus+=ability.crit_bonus_dice
+				spawn_text_ind("critiacal",self.global_position)
+			var theal_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices)
+			var theal = Util.calc_dice_result(theal_dices)
+			ttarget.take_heal(theal)
+			#print("healed",ttarget.health)
+			#print(tdamage_dices," damage",)
+			spawn_hit_ind(theal_dices,ttarget.global_position)
+		else:
+			#print("evaded")
+			spawn_text_ind("miss",ttarget.global_position)
+			ttarget.evaded.emit()
+
+func evocation_action(target:base_character,ability:res_ability):
+	var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice,6,2)
+	resource-=ability.resource_cost
+	if !ability.keywords.has(Autoload.keywords.quick):
+		action_used=true
+	else:
+		if quick_action_used:
+			action_used=true
+		quick_action_used=true
+	if Util.calc_dice_result(hit)>=6:
+		var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
+		gain_resource(rh)
+		spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
+	else:
+		#print("evaded")
+		spawn_text_ind("miss",target.global_position)
+		target.evaded.emit()
+
+func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:String):
+	resource-=ability.resource_cost
+	if !ability.keywords.has(Autoload.keywords.quick):
+		action_used=true
+	else:
+		if quick_action_used:
+			action_used=true
+		quick_action_used=true
+	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
+	for ttarget in cas:
+		#ttarget
+		var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
+		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
+			var crit_bonus:int=0
+			if Util.is_crit(hit,6):
+				crit_bonus+=ability.crit_bonus_dice
+				spawn_text_ind("critiacal",self.global_position)
+			##roll damage
+			#print(tdamage_dices," damage",)
+			var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var tresult = Util.calc_dice_result(tresult_dices)
+			#ttarget.callv(exfunc,[tresult])
+			ttarget[exfunc].call(tresult)
+			#exfunc.call(tresult)
+			spawn_text_ind(str(tresult)+succtext, ttarget.global_position)
+			#spawn_text_ind(succtext [tresult], ttarget.global_position)
+			#spawn_text_ind("helo",ttarget.global_position)
+		else:
+			#print("evaded")
+			spawn_text_ind("miss",ttarget.global_position)
+			ttarget.evaded.emit()
+
+#func gain_movement_action(target:base_character,ability:res_ability):
+	#target.gain_movement()
+	pass
+
+func gain_movement(amount):
+	movement+=amount
+	if movement>max_movement:
+		movement=max_movement
+	movement_gained.emit()
+
+func use_action(target:base_character,ability:res_ability):
+	if ability.keywords.has(Autoload.keywords.healing):
+		heal_action(target,ability)
+	if ability.keywords.has(Autoload.keywords.res_regeneration):
+		evocation_action(target,ability)
+	if ability.keywords.has(Autoload.keywords.gain_movement):
+		sablon_action(target,ability,"gain_movement"," movement gained")
+func attack(target:base_character,ability:res_ability):
+	if !ability.keywords.has(Autoload.keywords.attack):
+		use_action(target,ability)
+		return
+	##roll if target is hit or not
+	attacked.emit()
+	resource-=ability.resource_cost
+	if !ability.keywords.has(Autoload.keywords.quick):
+		action_used=true
+	else:
+		if quick_action_used:
+			action_used=true
+		quick_action_used=true
+	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
+	for ttarget in cas:
+		#ttarget
+		var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
+		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
+			enemy_hitted.emit()
+			var crit_bonus:int=0
+			if Util.is_crit(hit,6):
+				crit_bonus+=ability.crit_bonus_dice
+				critikal_attacked.emit()
+				spawn_text_ind("critiacal",self.global_position)
+				gain_rage(1)
+			##roll damage
+			#print(tdamage_dices," damage",)
+			var tdamage_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var tdamage = Util.calc_dice_result(tdamage_dices)
+			ttarget.take_damage(tdamage)
+			spawn_hit_ind(tdamage_dices,ttarget.global_position)
+			if Util.dice(tdamage)>1:
+				gain_rage(1+int(tdamage/10))
+		else:
+			#print("evaded")
+			spawn_text_ind("miss",ttarget.global_position)
+			ttarget.evaded.emit()
+		pass
+	pass
+
+func take_heal(theal):
+	health+=theal
+	if health>max_health:
+		health=max_health
+		over_healed.emit()
+	if alive==false and health>0:
+		alive=true
+		rotation_degrees=0
+	healed.emit()
+
+func take_damage(damage):
+	health-=damage
+	if is_res_rage():
+		gain_rage(int(damage/5))
+	damage_taken.emit()
+	if health<=0:
+		death()
+
+func death():
+	alive=false
+	#hide()
+	rotation_degrees=90
+	dies.emit()
+	await Util.wait_until(1)
+	if health<-max_health/2:
+		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
+		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
+		queue_free()
+		
+	

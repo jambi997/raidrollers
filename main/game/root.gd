@@ -1,0 +1,31 @@
+extends Node
+class_name Root
+@export var game_layer:Node2D
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	Autoload.root_scene=self
+	#start_dungeon(load("res://main/resources/dungeons/goblin_cave.tres"))
+	#print(int(1.8))
+	pass # Replace with function body.
+
+
+func start_dungeon(dung:res_dungeon):
+	if Autoload.current_map!=null:
+		Autoload.current_map.queue_free()
+	Autoload.current_dungeon=dung
+	dung.start_dungeon()
+	go_next_room()
+
+func go_next_room():
+	if Autoload.current_map!=null:
+		Autoload.current_map.queue_free()
+	if Autoload.current_dungeon==null:
+		return
+	var room:res_room =Autoload.current_dungeon.move_deeper()
+	if room==null:
+		return
+	var troomi:base_map=load(room.scene).instantiate()
+	troomi.room_enemies=room.enemies
+	game_layer.add_child(troomi)
+	Autoload.ui_handler.player_turn()
+	pass

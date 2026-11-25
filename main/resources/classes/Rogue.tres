@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="res_class" format=3 uid="uid://cwiod2bd41ubt"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_3v3ol"]
+[ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_quela"]
+[ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_2jpcf"]
+[ext_resource type="Texture2D" uid="uid://cryfu8pvn1xml" path="res://art/ranger.png" id="3_ogxsg"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_1p8ha"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="5_jd85e"]
+[ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/dagger.tres" id="5_xqfgl"]
+
+[sub_resource type="Resource" id="Resource_ogxsg"]
+script = ExtResource("1_3v3ol")
+name = "knifefan"
+resource_cost = 1
+hit_bonus = -1
+range = 6
+primary_stat = 1
+radious = 1
+sides = 4
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_0gdd3"]
+script = ExtResource("1_3v3ol")
+name = "Assassination"
+resource_cost = 3
+hit_bonus = 2
+damage_bonus = -1
+primary_stat = 1
+dices = 2
+sides = 20
+crit_bonus_dice = 3
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_xqfgl"]
+script = ExtResource("1_3v3ol")
+name = "suckerpunch"
+hit_bonus = 3
+primary_stat = 1
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_vl3lc"]
+script = ExtResource("1_3v3ol")
+name = "dash"
+hit_bonus = 1
+range = 0
+primary_stat = 1
+sides = 4
+crit_bonus_dice = 4
+keywords = Array[int]([7, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_kditx"]
+script = ExtResource("2_quela")
+name = "Thief"
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[sub_resource type="Resource" id="Resource_y3nvh"]
+script = ExtResource("2_quela")
+name = "Assassin"
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[sub_resource type="Resource" id="Resource_xd11i"]
+script = ExtResource("2_quela")
+name = "Raider"
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[resource]
+script = ExtResource("3_2jpcf")
+name = "Rogue"
+available_subclasses = Array[ExtResource("2_quela")]([SubResource("Resource_kditx"), SubResource("Resource_y3nvh"), SubResource("Resource_xd11i")])
+ability_pool = Array[ExtResource("1_3v3ol")]([SubResource("Resource_ogxsg"), SubResource("Resource_0gdd3"), SubResource("Resource_xqfgl"), SubResource("Resource_vl3lc")])
+starting_equipment = Array[ExtResource("4_1p8ha")]([ExtResource("5_xqfgl"), ExtResource("5_jd85e")])
+class_textures = Array[Texture]([ExtResource("3_ogxsg")])
+primary_stats = Array[int]([1, 3, 0])
+metadata/_custom_type_script = "uid://bhnl46wklbenu"

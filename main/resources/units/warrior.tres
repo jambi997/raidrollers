@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://dtrmvih2qpnps"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_4mwn7"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_38rmb"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_jdtuj"]
+[ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_ylgu7"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="3_jdtuj"]
+[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="4_0q3uy"]
+
+[sub_resource type="Resource" id="Resource_jdtuj"]
+script = ExtResource("1_4mwn7")
+name = "Big slash"
+resource_cost = 1
+damage_bonus = 2
+dices = 2
+sides = 8
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_38rmb")
+name = "Warrior"
+abilities = Array[ExtResource("1_4mwn7")]([SubResource("Resource_jdtuj"), ExtResource("2_ylgu7")])
+resource_type = 1
+strength = 6
+dexterity = 3
+resilience = 4
+items = Array[ExtResource("2_jdtuj")]([ExtResource("3_jdtuj"), ExtResource("4_0q3uy")])
+body = "uid://bc5mmg3bhjrg7"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

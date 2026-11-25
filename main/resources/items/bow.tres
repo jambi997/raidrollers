@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://d1jyr8sdc6g80"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_ubdt5"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_i3iie"]
+[ext_resource type="Texture2D" uid="uid://d2qqo3m1yaiuc" path="res://art/weapons/bow.png" id="3_i3iie"]
+
+[sub_resource type="Resource" id="Resource_i3iie"]
+script = ExtResource("1_ubdt5")
+name = "shoot"
+damage_bonus = -1
+range = 7
+primary_stat = 1
+dices = 2
+sides = 4
+crit_bonus_dice = 2
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_i3iie")
+name = "Bow"
+ability = SubResource("Resource_i3iie")
+required_hand = 2
+texture = ExtResource("3_i3iie")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

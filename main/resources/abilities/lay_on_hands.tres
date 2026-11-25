@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://cq5u7cs0v471j"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_6otao"]
+
+[resource]
+script = ExtResource("1_6otao")
+name = "Lay on hands"
+resource_cost = 2
+hit_bonus = 1
+damage_bonus = 3
+range = 3
+primary_stat = 5
+sides = 20
+keywords = Array[int]([1, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

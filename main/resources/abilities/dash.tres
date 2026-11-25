@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://bj6gcppb6w6q5"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_a0lao"]
+
+[resource]
+script = ExtResource("1_a0lao")
+name = "dash"
+hit_bonus = 1
+range = 0
+primary_stat = 1
+sides = 4
+crit_bonus_dice = 4
+keywords = Array[int]([7])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

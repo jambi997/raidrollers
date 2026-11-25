@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dl6h52g2xxq8a"]
+
+[ext_resource type="Script" uid="uid://bldx0nie3alql" path="res://main/game/ui/character_display.gd" id="1_0x0eo"]
+
+[sub_resource type="Theme" id="Theme_0x0eo"]
+
+[node name="Character_display" type="Control" unique_id=286600240 node_paths=PackedStringArray("charmarker", "infocontainer")]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0x0eo")
+charmarker = NodePath("Marker2D")
+infocontainer = NodePath("GridContainer")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=774106071]
+position = Vector2(48, 112)
+
+[node name="Panel" type="Panel" parent="." unique_id=1309474078]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1710224257]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 15.0
+offset_right = 234.0
+offset_bottom = 226.0
+theme = SubResource("Theme_0x0eo")

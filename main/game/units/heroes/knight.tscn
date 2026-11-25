@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bc5mmg3bhjrg7"]
+
+[ext_resource type="Script" uid="uid://jed5uxrpacod" path="res://main/scripts/base_character.gd" id="1_6hy61"]
+[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="2_0gdd3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+
+[node name="Knight" type="CharacterBody2D" unique_id=792309972 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "passives")]
+z_index = 10
+y_sort_enabled = true
+script = ExtResource("1_6hy61")
+col_shape = NodePath("CollisionShape2D")
+clicksense = NodePath("Control")
+sprite = NodePath("Sprite2D")
+wmarkers = [NodePath("Marker2D"), NodePath("Marker2D3"), NodePath("Marker2D2")]
+passives = NodePath("Passives")
+metadata/_custom_type_script = "uid://jed5uxrpacod"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1524869485]
+y_sort_enabled = true
+position = Vector2(0, -14)
+texture = ExtResource("2_0gdd3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756020334]
+visible = false
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Control" type="Control" parent="." unique_id=1629301436]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = -15.0
+offset_top = -22.0
+offset_right = 16.0
+offset_bottom = 10.0
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1820183139]
+position = Vector2(6, -3)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=132225533]
+position = Vector2(-7, -2)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=346770430]
+z_index = -1
+position = Vector2(-5.0000005, -10.000001)
+rotation = 2.3561945
+scale = Vector2(0.99999994, -0.99999994)
+
+[node name="Passives" type="Node2D" parent="." unique_id=1834671048]

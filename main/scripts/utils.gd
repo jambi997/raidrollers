@@ -1,0 +1,54 @@
+extends Resource
+class_name Util
+
+
+static func roll_hit(advantage:int=0,dsides=6,dices=2)->Array[int]:
+	var all_dices:Array[int]=[]
+	var calc_dices:Array[int]=[]
+	var advantagous=true
+	if advantage<0:
+		advantagous=false
+		advantage*=-1
+	for i in dices+advantage:
+		var res = dice(dsides)
+		all_dices.append(res)
+	#if advantage==0:
+		#return all_dices
+	for i in dices:
+		if advantagous:
+			var tmax =all_dices.max()
+			calc_dices.append(tmax)
+			all_dices.erase(tmax)
+		else:
+			var tmin = all_dices.min()
+			calc_dices.append(tmin)
+			all_dices.erase(tmin)
+	return calc_dices
+
+static func is_crit(dices:Array[int],target=6)->bool:
+	var critted=true
+	for tdice in dices:
+		if tdice<target:
+			critted=false
+	return critted
+
+static func calc_dice_result(dices:Array[int])->int:
+	var result=0
+	for tdice in dices:
+		result+=tdice
+	return result
+
+static func wait_until(sec:float=1):
+	var timer=Timer.new()
+	timer.wait_time=sec
+	#if Autoload.root_scene:
+		#Autoload.root_scene.add_child(timer)
+	#else:
+	Autoload.add_child(timer)
+	timer.start()
+	await timer.timeout
+	timer.queue_free()
+	return true
+
+static func dice(sides=6,smallest=1):
+	return randi_range(smallest,sides)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://cpk1ctbsk8m5w"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_oaeb6"]
+
+[resource]
+script = ExtResource("1_oaeb6")
+name = "First Aid"
+resource_cost = 1
+primary_stat = 3
+sides = 4
+keywords = Array[int]([1, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

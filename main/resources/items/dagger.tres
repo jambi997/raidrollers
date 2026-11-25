@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://b40h8njgofi4t"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_ktrsq"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_3oxvn"]
+[ext_resource type="Texture2D" uid="uid://dhmm5cbyp1pqm" path="res://art/weapons/knife.png" id="3_3oxvn"]
+
+[sub_resource type="Resource" id="Resource_3oxvn"]
+script = ExtResource("1_ktrsq")
+name = "Sneak attack"
+primary_stat = 1
+sides = 4
+crit_bonus_dice = 3
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_3oxvn")
+name = "dagger"
+ability = SubResource("Resource_3oxvn")
+required_hand = 1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 3,
+"inteligence": 0,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+texture = ExtResource("3_3oxvn")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

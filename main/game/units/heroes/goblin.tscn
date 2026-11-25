@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c475ajyvdpr2a"]
+
+[ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/heroes/goblin.gd" id="1_cynuw"]
+[ext_resource type="Texture2D" uid="uid://db4ywomohf4sd" path="res://art/goblin.png" id="2_cynuw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
+
+[node name="Goblin" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "passives")]
+z_index = 10
+y_sort_enabled = true
+script = ExtResource("1_cynuw")
+col_shape = NodePath("CollisionShape2D")
+clicksense = NodePath("Control")
+sprite = NodePath("Sprite2D")
+max_exhaust_count = 2
+wmarkers = [NodePath("Marker2D")]
+passives = NodePath(".")
+metadata/_custom_type_script = "uid://jed5uxrpacod"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270834432]
+y_sort_enabled = true
+position = Vector2(0, -13)
+texture = ExtResource("2_cynuw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1918482577]
+shape = SubResource("RectangleShape2D_l6uog")
+
+[node name="Control" type="Control" parent="." unique_id=1231603537]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = 9.0
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=753644369]
+position = Vector2(9, -2)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=979869157]
+z_index = -1
+position = Vector2(-5.9999995, -9)
+rotation = 0.5235988
+
+[node name="Passives" type="Node2D" parent="." unique_id=2081828030]
