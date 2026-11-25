@@ -22,16 +22,23 @@ var weapon_limit=2
 var armor_limit=1
 var trinket_limit=3
 var consumable_limit=2
+var skill_point=0
+var atribute_point=0
+
 
 func get_body()->base_character:
 	return load(body).instantiate()
 
 func lvl_up(amount):
 	lvl+=1
+	if lvl%3==0:
+		skill_point+=1
+	else:
+		atribute_point+=1
 
 func gain_xp(amount:int):
 	xp+=amount
-	var lvl_limit=lvl*10
+	var lvl_limit=lvl*5
 	if xp>lvl_limit:
 		lvl_up(1)
 		#xp/=2

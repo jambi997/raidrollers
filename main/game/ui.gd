@@ -24,6 +24,8 @@ func purge_abilities():
 
 func win():
 	print("game won")
+	Autoload.warband.gain_items(Autoload.current_dungeon.current_room.get_reward_loot())
+	Autoload.warband.distribute_xp(Autoload.current_dungeon.current_room.get_reward_xp())
 	await Util.wait_until(1)
 	Autoload.root_scene.go_next_room()
 	#Autoload.current_map.room_enemies+=Autoload.current_map.room_enemies

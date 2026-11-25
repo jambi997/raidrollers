@@ -32,8 +32,6 @@ damage_bonus = 1
 range = 8
 primary_stat = 1
 dices = 2
-sides = 12
-keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_iuf1m"]
@@ -62,5 +60,5 @@ available_subclasses = Array[ExtResource("2_jlajr")]([SubResource("Resource_237h
 ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m")])
 starting_equipment = Array[ExtResource("4_dh8mh")]([ExtResource("10_iuf1m")])
 class_textures = Array[Texture]([ExtResource("6_iuf1m")])
-primary_stats = Array[int]([3, 4])
+primary_stats = Array[int]([3, 4, 5])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

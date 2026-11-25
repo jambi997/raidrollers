@@ -39,5 +39,5 @@ available_subclasses = Array[ExtResource("2_mck1m")]([SubResource("Resource_wwqu
 ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y")])
 starting_equipment = Array[ExtResource("4_qlx5n")]([ExtResource("7_fgn7y"), ExtResource("9_s16j8"), ExtResource("9_fgn7y")])
 class_textures = Array[Texture]([ExtResource("3_qlx5n")])
-primary_stats = Array[int]([2, 0, 1])
+primary_stats = Array[int]([0, 2, 1])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

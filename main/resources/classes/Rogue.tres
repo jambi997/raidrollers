@@ -13,11 +13,10 @@ script = ExtResource("1_3v3ol")
 name = "knifefan"
 resource_cost = 1
 hit_bonus = -1
-range = 6
 primary_stat = 1
-radious = 1
+radious = 3
 sides = 4
-keywords = Array[int]([0, 2])
+keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_0gdd3"]

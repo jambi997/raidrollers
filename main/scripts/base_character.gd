@@ -156,7 +156,7 @@ func round_ends():
 	#modulate.g=1
 	#modulate.b=1
 	if character_sheet.resource_type==Autoload.resource_types.energy:
-		gain_resource(2)
+		gain_resource(1)
 	if character_sheet.resource_type==Autoload.resource_types.mana:
 		if Util.dice(6)==6:
 			gain_resource(1)
@@ -210,14 +210,14 @@ func set_up_char(tcs:res_entity=character_sheet):
 	if tcs.texture:
 		sprite.texture=tcs.texture
 	col_shape.scale= Vector2(tcs.size,tcs.size)
-	max_health=tcs.resilience*2+tcs.strength
+	max_health=tcs.resilience*3+tcs.strength/3
 	damage_bonus_dice=int(tcs.strength/10)
 	hit_bonus_dice=int(tcs.inteligence/20)+int(tcs.lvl/10)+int(tcs.dexterity/10)
 	evasion=int(tcs.dexterity/10)
 	armor=int(tcs.strength/10)
 	exhaust_count=max_exhaust_count
 	#ac=tcs.dexterity
-	max_resource=1+int(tcs.lvl/5)+int(tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
+	max_resource=1+int(tcs.lvl/5+tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
 	#if tcs.resource_type==Autoload.resource_types.mana:
 		#max_resource*=2
 	max_movement=4+int(tcs.dexterity/5)

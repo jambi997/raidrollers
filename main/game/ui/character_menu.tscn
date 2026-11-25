@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://8je8tfjouq1q" path="res://main/game/ui/character_menu.gd" id="1_ds82d"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ooibb"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Character_menu" type="Control" unique_id=804074766 node_paths=PackedStringArray("char_grid")]
 layout_mode = 3
 anchors_preset = 15
@@ -19,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ooibb")
 
 [node name="Characters" type="GridContainer" parent="." unique_id=850315975]
 layout_mode = 1
