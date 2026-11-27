@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_38rmb"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_jdtuj"]
 [ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_ylgu7"]
-[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="3_jdtuj"]
-[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="4_0q3uy"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/weapon/sword.tres" id="3_jdtuj"]
+[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="4_0q3uy"]
 
 [sub_resource type="Resource" id="Resource_jdtuj"]
 script = ExtResource("1_4mwn7")

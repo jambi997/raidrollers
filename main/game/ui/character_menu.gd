@@ -44,30 +44,44 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("inventory") and Autoload.current_dungeon!=null:
 		visible=!visible
 
+#func present_ability_options(char:res_entity):
+	#var abilities=[]
+	#var abpool=char.cclass.ability_pool.duplicate()
+	#for i in 3:
+		#var ab = abpool.pick_random()
+		#abpool.erase(ab)
+		#abilities.append(ab)
+	#var selected_ability=abilities.pick_random()
+	#char.cclass.ability_pool.erase(selected_ability)
+	#char.abilities.append(selected_ability)
+	pass
+
 func add_new_character():
 	if len(Autoload.warband.units)>=5:
 		return
-	var new_char:base_character=load("res://main/game/units/heroes/knight.tscn").instantiate()
+	var new_char:base_character=load("res://main/game/units/heroes/human.tscn").instantiate()
 	var new_char_sheet:=res_entity.new()
 	new_char_sheet.name=names.pick_random()
-	new_char_sheet.body="res://main/game/units/heroes/knight.tscn"
+	new_char_sheet.body="res://main/game/units/heroes/human.tscn"
 	var rand_class=classes.pick_random()
 	classes.erase(rand_class)
 	new_char_sheet.cclass= load(rand_class).duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
-	for i in 2:
-		var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
-		new_char_sheet.cclass.ability_pool.erase(given_ability)
-		new_char_sheet.abilities.append(given_ability)
+	new_char_sheet.atribute_point=5
+	new_char_sheet.skill_point=1
+	#for i in 2:
+		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
+		#new_char_sheet.cclass.ability_pool.erase(given_ability)
+		#new_char_sheet.abilities.append(given_ability)
 	new_char_sheet.items=new_char_sheet.cclass.starting_equipment
-	new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
+	#new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
 	var stats=Autoload.stats.keys()
 	for i in 10:
 		new_char_sheet[stats.pick_random()]+=1
 	for i in len(new_char_sheet.cclass.primary_stats):
 		var stat=new_char_sheet.cclass.primary_stats[i]
 		new_char_sheet[stats[stat]]+=int(10/(i+1))
-	print(new_char_sheet.strength)
+	#print(new_char_sheet.strength)
 	var chardisplay:ui_character_sheet=charsheet_loc.instantiate()
 	chardisplay.display_character(new_char_sheet)
 	char_grid.add_child(chardisplay)
@@ -97,5 +111,6 @@ func _on_cnchar_pressed() -> void:
 func _on_visibility_changed() -> void:
 	if visible:
 		clean()
-		display_warband()
+		if Autoload.warband!=null:
+			display_warband()
 	pass # Replace with function body.

@@ -5,11 +5,11 @@
 [ext_resource type="Resource" uid="uid://booswr7mj5eg" path="res://main/resources/abilities/smite.tres" id="3_5w8yn"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_nbp7s"]
 [ext_resource type="Resource" uid="uid://cq5u7cs0v471j" path="res://main/resources/abilities/lay_on_hands.tres" id="4_3u58f"]
-[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="4_5w8yn"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_3u58f"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_5aghv"]
-[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/greatsword.tres" id="7_77svo"]
-[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/heavy_armor.tres" id="10_5aghv"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="7_77svo"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="10_5aghv"]
+[ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="10_7tgmb"]
 
 [sub_resource type="Resource" id="Resource_suol4"]
 script = ExtResource("3_nbp7s")
@@ -27,7 +27,6 @@ name = "Paladin"
 resource_type = 2
 available_subclasses = Array[ExtResource("3_nbp7s")]([SubResource("Resource_suol4"), SubResource("Resource_4px2b")])
 ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f")])
-starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv")])
-class_textures = Array[Texture]([ExtResource("4_5w8yn")])
+starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv"), ExtResource("10_7tgmb")])
 primary_stats = Array[int]([0, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://dkk16bdfgwr4u"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_ddcki"]
+[ext_resource type="Texture2D" uid="uid://dik7s5rbduy5f" path="res://art/armors/red_robes.png" id="2_ddcki"]
+
+[resource]
+script = ExtResource("1_ddcki")
+name = "Red Robes"
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 0,
+"inteligence": 5,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 1
+texture = ExtResource("2_ddcki")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

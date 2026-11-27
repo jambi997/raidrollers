@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://cq5u7cs0v471j" path="res://main/resources/abilities/lay_on_hands.tres" id="2_8bfts"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_gctv1"]
 [ext_resource type="Resource" uid="uid://cqkdlv166jbaa" path="res://main/resources/abilities/heal.tres" id="2_i3vio"]
-[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="3_aig8m"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="3_aig8m"]
 [ext_resource type="Resource" uid="uid://booswr7mj5eg" path="res://main/resources/abilities/smite.tres" id="3_i3vio"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_8bfts"]
 [ext_resource type="Resource" uid="uid://tyqbh0qmoqy1" path="res://main/resources/abilities/flashheal.tres" id="4_xlcd4"]

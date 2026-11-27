@@ -258,6 +258,10 @@ func walk_path(tpath:Array[Vector2]=current_path,walker:base_character=Autoload.
 			tilemarkers.set_cell(cell,0,Vector2i(1,0))
 			walker.moving=false
 			return false
+		if walker.global_position.x>tp.x:
+			walker.scale.x=-1
+		elif walker.global_position.x<tp.x:
+			walker.scale.x=1
 		walker.global_position=tp
 		walker.movement-=1
 		await Util.wait_until(0.2)
@@ -265,7 +269,7 @@ func walk_path(tpath:Array[Vector2]=current_path,walker:base_character=Autoload.
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	walker.moving=false
 	movement_line.clear_points()
-	print(tpath,walker.movement)
+	#print(tpath,walker.movement)
 	return true
 
 func get_selected_mark_tile(gp:Vector2):

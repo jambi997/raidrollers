@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://dw3pynr7ii5gp"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_nehpq"]
+[ext_resource type="Texture2D" uid="uid://b15pcxaqkbwct" path="res://art/armors/heavy_helmet.png" id="2_mkhu4"]
+
+[resource]
+script = ExtResource("1_nehpq")
+name = "heavy"
+armor = 1
+evasion = -1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 0,
+"inteligence": 0,
+"resilience": 5,
+"strength": 10,
+"wisdom": 0
+})
+item_type = 2
+texture = ExtResource("2_mkhu4")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

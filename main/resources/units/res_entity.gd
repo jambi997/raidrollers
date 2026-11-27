@@ -31,14 +31,15 @@ func get_body()->base_character:
 
 func lvl_up(amount):
 	lvl+=1
-	if lvl%3==0:
+	if lvl%2==0:
 		skill_point+=1
 	else:
 		atribute_point+=1
 
 func gain_xp(amount:int):
 	xp+=amount
-	var lvl_limit=lvl*5
+	var lvl_limit=lvl*10
+	print("xp gained",xp, " lvl ",lvl)
 	if xp>lvl_limit:
 		lvl_up(1)
 		#xp/=2

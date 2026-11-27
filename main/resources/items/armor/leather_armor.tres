@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://cyte1i78pjixs"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_mx8ia"]
+[ext_resource type="Texture2D" uid="uid://bujxnxp2lg4qu" path="res://art/armors/leather.png" id="2_mx8ia"]
+
+[resource]
+script = ExtResource("1_mx8ia")
+name = "Leather Armor"
+armor = 1
+evasion = 1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 15,
+"inteligence": 0,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 1
+texture = ExtResource("2_mx8ia")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

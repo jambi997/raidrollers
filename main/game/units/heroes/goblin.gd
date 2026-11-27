@@ -8,7 +8,10 @@ func turn_actions():
 	await activation_start()
 	await super.turn_actions()
 	var map :=Autoload.current_map
-	var ab :res_ability=get_all_abilites().pick_random()
+	var ab :res_ability=get_available_abilities().pick_random()
+	if ab==null:
+		activation_ends()
+		return true
 	var targets:=Autoload.current_map.get_target_in_range(global_position,ab.range,1)
 	if len(targets)>0:
 		attack(targets.pick_random(),ab)

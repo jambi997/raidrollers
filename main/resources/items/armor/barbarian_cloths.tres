@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://cfhjrgf77kfvs"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_4a2ks"]
+[ext_resource type="Texture2D" uid="uid://3r58w505iksx" path="res://art/armors/leatherstuff.png" id="2_4a2ks"]
+
+[resource]
+script = ExtResource("1_4a2ks")
+name = "Cloths"
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 15,
+"inteligence": 0,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 1
+texture = ExtResource("2_4a2ks")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

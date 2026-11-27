@@ -3,12 +3,11 @@
 [ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_ooibb"]
 [ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_au0tm"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_6v653"]
-[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="4_ke8gi"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_rmh5c"]
+[ext_resource type="Resource" uid="uid://cg7utnl87cp74" path="res://main/resources/items/armor/grey_robes.tres" id="6_a816i"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_ku16l"]
-[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="7_sxbc1"]
-[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/axe.tres" id="8_uyhri"]
-[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="9_osm57"]
+[ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/weapon/dagger.tres" id="7_wnjlm"]
+[ext_resource type="Resource" uid="uid://dv44gmlrvf0ws" path="res://main/resources/items/helmet/mask.tres" id="8_wnjlm"]
 
 [sub_resource type="Resource" id="Resource_0gdd3"]
 script = ExtResource("1_ooibb")
@@ -29,7 +28,6 @@ script = ExtResource("5_rmh5c")
 name = "Warlock"
 available_subclasses = Array[ExtResource("3_6v653")]([SubResource("Resource_wwquc"), SubResource("Resource_l1aug")])
 ability_pool = Array[ExtResource("1_ooibb")]([ExtResource("2_au0tm"), SubResource("Resource_0gdd3")])
-starting_equipment = Array[ExtResource("6_ku16l")]([ExtResource("7_sxbc1"), ExtResource("8_uyhri"), ExtResource("9_osm57")])
-class_textures = Array[Texture]([ExtResource("4_ke8gi")])
-primary_stats = Array[int]([5, 3, 1])
+starting_equipment = Array[ExtResource("6_ku16l")]([ExtResource("6_a816i"), ExtResource("7_wnjlm"), ExtResource("8_wnjlm")])
+primary_stats = Array[int]([5, 3, 1, 4])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

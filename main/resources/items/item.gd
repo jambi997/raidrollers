@@ -17,6 +17,7 @@ class_name res_item
 enum item_types{
 	weapon,
 	armor,
+	helmet,
 	consumable,
 	trinket
 }

@@ -43,6 +43,9 @@ signal turn_ended
 var moving=false
 var marked=false
 @export var wmarkers: Array[Marker2D]
+@export var helmet_marker:Marker2D
+@export var armor_marker:Marker2D
+
 @export var passives:Node2D
 
 func call_stats_changed():
@@ -140,6 +143,27 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("select") and hovered:
 		Autoload.ui_handler.select_target(self)
 
+func check_if_ability_is_castable(ability:res_ability):
+	if ability.resource_cost>resource:
+		return false
+	if ability.keywords.has(Autoload.keywords.quick):
+		if action_used and quick_action_used:
+			return false
+	else:
+		if action_used:
+			return false
+	return true
+	pass
+
+func get_available_abilities()->Array[res_ability]:
+	var abs:=get_all_abilites(self)
+	var returnabs:Array[res_ability]=[]
+	for ab in abs:
+		if check_if_ability_is_castable(ab):
+			returnabs.append(ab)
+	return returnabs
+
+
 func get_all_abilites(trg:base_character=self)->Array[res_ability]:
 	var abis:Array[res_ability]=[] #trg.character_sheet.abilities.duplicate()
 	for item in trg.character_sheet.items:
@@ -186,6 +210,28 @@ func get_weapon_place()->Marker2D:
 		return null
 	return get_free_weapon_places()[0]
 
+func equip_armor(armor:res_item):
+	for arm in armor_marker.get_children():
+		arm.queue_free()
+	if armor_marker==null or armor.texture==null:
+		return
+	var item_text=Sprite2D.new()
+	item_text.texture=armor.texture
+	armor_marker.add_child(item_text)
+	#armor
+	pass
+
+func equip_helmet(helmet:res_item):
+	for arm in helmet_marker.get_children():
+		arm.queue_free()
+	if helmet_marker==null or helmet.texture==null:
+		return
+	var item_text=Sprite2D.new()
+	item_text.texture=helmet.texture
+	helmet_marker.add_child(item_text)
+	#armor
+	pass
+
 func clear_gear():
 	for mark in wmarkers:
 		for tc in mark.get_children():
@@ -201,6 +247,10 @@ func equip_items(items:Array[res_item]):
 				var item_text=Sprite2D.new()
 				item_text.texture=item.texture
 				placing.add_child(item_text)
+		if item.item_type==item.item_types.armor:
+			equip_armor(item)
+		if item.item_type==item.item_types.helmet:
+			equip_helmet(item)
 
 func set_up_char(tcs:res_entity=character_sheet):
 	if character_sheet!=tcs:
@@ -349,17 +399,29 @@ func gain_movement(amount):
 	movement_gained.emit()
 
 func use_action(target:base_character,ability:res_ability):
+	if global_position.x>target.global_position.x:
+		scale.x=-1
+	elif global_position.x<target.global_position.x:
+		scale.x=1
 	if ability.keywords.has(Autoload.keywords.healing):
 		heal_action(target,ability)
 	if ability.keywords.has(Autoload.keywords.res_regeneration):
 		evocation_action(target,ability)
 	if ability.keywords.has(Autoload.keywords.gain_movement):
 		sablon_action(target,ability,"gain_movement"," movement gained")
+
 func attack(target:base_character,ability:res_ability):
+	if global_position.x>target.global_position.x:
+		scale.x=-1
+	elif global_position.x<target.global_position.x:
+		scale.x=1
+	
 	if !ability.keywords.has(Autoload.keywords.attack):
 		use_action(target,ability)
 		return
 	##roll if target is hit or not
+	if ability.resource_cost>resource:
+		return
 	attacked.emit()
 	resource-=ability.resource_cost
 	if !ability.keywords.has(Autoload.keywords.quick):

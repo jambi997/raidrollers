@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_0jpr5"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_vc81d"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_733ia"]
-[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="5_f57c5"]
-[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="6_c6pyd"]
+[ext_resource type="Resource" uid="uid://d0ao17qwcn6en" path="res://main/resources/items/armor/forest_armor.tres" id="5_xclry"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="6_0jpr5"]
 
 [sub_resource type="Resource" id="Resource_u0orb"]
 script = ExtResource("1_xclry")
@@ -23,6 +23,6 @@ name = "Druid"
 resource_type = 2
 available_subclasses = Array[ExtResource("2_0jpr5")]([SubResource("Resource_237h6")])
 ability_pool = Array[ExtResource("1_xclry")]([SubResource("Resource_u0orb")])
-starting_equipment = Array[ExtResource("4_733ia")]([ExtResource("5_f57c5"), ExtResource("6_c6pyd")])
+starting_equipment = Array[ExtResource("4_733ia")]([ExtResource("5_xclry"), ExtResource("6_0jpr5")])
 primary_stats = Array[int]([4, 1, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

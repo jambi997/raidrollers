@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://bo3xu4av1tr8e"]
+
+[ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="1_51vqa"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_lrjy6"]
+[ext_resource type="Texture2D" uid="uid://b0nit13di2ya0" path="res://art/armors/wizardcap.png" id="3_51vqa"]
+
+[resource]
+script = ExtResource("1_lrjy6")
+name = "wizard ca["
+ability = ExtResource("1_51vqa")
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 0,
+"inteligence": 5,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 2
+texture = ExtResource("3_51vqa")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_gk1oq"]
 [ext_resource type="Resource" uid="uid://b46qg8tc4tawr" path="res://main/resources/abilities/firebolt.tres" id="2_qnsq0"]
 [ext_resource type="Resource" uid="uid://d1kiyfr8s4yyq" path="res://main/resources/abilities/fireball.tres" id="3_aexeh"]
-[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="3_hx12s"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="3_hx12s"]
 [ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="4_5fcig"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="5_5fcig"]
 [ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="5_aexeh"]

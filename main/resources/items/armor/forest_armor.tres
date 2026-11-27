@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://d0ao17qwcn6en"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_3e2wb"]
+[ext_resource type="Texture2D" uid="uid://bs4bwlk3sp486" path="res://art/armors/forest_armor.png" id="2_3e2wb"]
+
+[resource]
+script = ExtResource("1_3e2wb")
+name = "Forest Armor"
+armor = 1
+evasion = 1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 15,
+"inteligence": 0,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 1
+texture = ExtResource("2_3e2wb")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"
