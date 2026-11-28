@@ -69,5 +69,5 @@ script = ExtResource("1_np8si")
 rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool"), SubResource("Resource_r5ae0")])
 boss_rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_ieta1"), SubResource("Resource_mu608")])
 final_boss_room = SubResource("Resource_pryal")
-deepness = 5
+deepness = 10
 metadata/_custom_type_script = "uid://dlnnnbfywg51v"
