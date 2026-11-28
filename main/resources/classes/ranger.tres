@@ -29,10 +29,24 @@ name = "Quick Shot"
 resource_cost = 1
 hit_bonus = -1
 damage_bonus = -1
-range = 6
+range = 4
 primary_stat = 1
 sides = 8
 keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_5w8yn"]
+script = ExtResource("1_7tpeo")
+name = "Snipe"
+resource_cost = 4
+hit_bonus = 2
+damage_bonus = -2
+range = 26
+primary_stat = 3
+dices = 2
+sides = 20
+crit_bonus_dice = 4
+keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_237h6"]
@@ -44,7 +58,7 @@ metadata/_custom_type_script = "uid://bh16kyofa3dn4"
 script = ExtResource("3_43vuo")
 name = "Ranger"
 available_subclasses = Array[ExtResource("2_ooyaf")]([SubResource("Resource_237h6")])
-ability_pool = Array[ExtResource("1_7tpeo")]([ExtResource("2_43vuo"), ExtResource("3_4qmvg"), SubResource("Resource_kyqxd"), SubResource("Resource_4qmvg")])
+ability_pool = Array[ExtResource("1_7tpeo")]([ExtResource("2_43vuo"), ExtResource("3_4qmvg"), SubResource("Resource_kyqxd"), SubResource("Resource_4qmvg"), SubResource("Resource_5w8yn")])
 starting_equipment = Array[ExtResource("4_4qmvg")]([ExtResource("8_4qmvg"), ExtResource("9_kyqxd"), ExtResource("9_2cd5q"), ExtResource("10_nu7pk")])
 primary_stats = Array[int]([1, 0, 4, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

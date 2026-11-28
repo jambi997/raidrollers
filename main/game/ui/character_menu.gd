@@ -6,19 +6,13 @@ class_name ui_character_menu
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Autoload.character_menu=self
+	refresh_classes()
 	#add_new_character()
 	hide()
 	pass # Replace with function body.
 
-var classes=[
-"res://main/resources/classes/warrior.tres",
-"res://main/resources/classes/ranger.tres",
-"res://main/resources/classes/priest.tres",
-"res://main/resources/classes/Rogue.tres",
-"res://main/resources/classes/monk.tres",
-"res://main/resources/classes/barbarian.tres",
-"res://main/resources/classes/wizard.tres"
-]
+var classes=[]#\
+
 func refresh_classes():
 	classes=[
 "res://main/resources/classes/warrior.tres",
@@ -27,7 +21,9 @@ func refresh_classes():
 "res://main/resources/classes/Rogue.tres",
 "res://main/resources/classes/monk.tres",
 "res://main/resources/classes/barbarian.tres",
-"res://main/resources/classes/wizard.tres"
+"res://main/resources/classes/wizard.tres",
+"res://main/resources/classes/druid.tres",
+"res://main/resources/classes/paladin.tres"
 ]
 var names:Array[String]=["Pete","Joe","Karn","Fred"]
 
@@ -76,7 +72,7 @@ func add_new_character():
 	new_char_sheet.items=new_char_sheet.cclass.starting_equipment
 	#new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
 	var stats=Autoload.stats.keys()
-	for i in 10:
+	for i in 5:
 		new_char_sheet[stats.pick_random()]+=1
 	for i in len(new_char_sheet.cclass.primary_stats):
 		var stat=new_char_sheet.cclass.primary_stats[i]

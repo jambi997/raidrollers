@@ -6,6 +6,7 @@ class_name ui_character_sheet
 @export var ability_select_button:Button
 @export var ability_selector_container:GridContainer
 @onready var selector=load("res://main/game/ui/select_container.tscn")
+var dchar:res_entity
 
 func clean():
 	for kids in get_children():
@@ -24,11 +25,13 @@ func select_ability(ta:res_ability,char:res_entity):
 	for child in ability_selector_container.get_children():
 		child.queue_free()
 	ability_selector_container.hide()
+	Autoload.blockesc=false
 
 func present_ability_options(char:res_entity):
 	var abilities=[]
 	var abpool=char.cclass.ability_pool.duplicate()
 	ability_selector_container.show()
+	Autoload.blockesc=true
 	#for i in 3:
 	for i in clamp(3,0,len(abpool)):
 		var ab = abpool.pick_random()
@@ -42,7 +45,17 @@ func present_ability_options(char:res_entity):
 	#char.cclass.ability_pool.erase(selected_ability)
 	#char.abilities.append(selected_ability)
 		
-var dchar:res_entity
+		
+func add_attr_button(tname:String,charsheet:res_entity):
+	var button:=Button.new()
+	button.text="+"
+	button.custom_maximum_size.y=15
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(charsheet.gain_stat_from_apoint.bind(tname))
+	button.pressed.connect(display_character.bind(charsheet))
+	return button
+	pass
+		
 func display_character(charsheet:res_entity):
 	clean()
 	var char:base_character= charsheet.get_body()
@@ -60,10 +73,30 @@ func display_character(charsheet:res_entity):
 		charname.text+="\n"+charsheet.cclass.name
 	infocontainer.add_child(charname)
 	var detaillabel=Label.new()
-	var display_stats:=["lvl"]+Autoload.stats.keys()
-	for stat in display_stats:
-		detaillabel.text+=stat+" "+ str(charsheet[stat])+"\n"
 	infocontainer.add_child(detaillabel)
+	var display_stats0=["health","max_resource"]
+	for stat in display_stats0:
+		detaillabel.text+=stat+" "+ str(char[stat])#+"\n"
+		#if stat!=display_stats0[len(display_stats0)-1]:
+		detaillabel.text+="\n"
+	var display_stats1:=["lvl"]
+	var display_stats2:=Autoload.stats.keys()
+	for stat in display_stats1:
+		detaillabel.text+=stat+" "+ str(charsheet[stat])#+"\n"
+		if stat!=display_stats1[len(display_stats1)-1]:
+			detaillabel.text+="\n"
+	var cont=GridContainer.new()
+	cont.add_theme_constant_override("v_separation",0)
+	infocontainer.add_child(cont)
+	for stat in display_stats2:
+		var stat_lbl=Label.new()
+		stat_lbl.text+=stat+" "+ str(charsheet[stat])
+		cont.add_child(stat_lbl)
+		#detaillabel.text+=stat+" "+ str(charsheet[stat])+"\n"
+		if charsheet.atribute_point>0:
+			cont.columns=2
+			var btn= add_attr_button(stat,charsheet)
+			cont.add_child(btn)
 
 
 func _on_ability_select_pressed() -> void:

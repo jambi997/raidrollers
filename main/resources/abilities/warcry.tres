@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://bkijtr21f1ka2"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_0krbq"]
+
+[resource]
+script = ExtResource("1_0krbq")
+name = "War cry"
+resource_cost = 3
+hit_bonus = 1
+damage_bonus = -1
+range = 3
+primary_stat = 5
+radious = 8
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

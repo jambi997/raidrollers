@@ -43,20 +43,39 @@ func lose():
 	print("game lost")
 	
 func player_turn():
-	if !Autoload.current_map.check_for_available_friends():
+	if Autoload.current_map==null:
+		return
+	if Autoload.current_map.check_for_clear_room():
+		win()
+		return
+	if Autoload.current_map.check_for_player_lost():
+		lose()
+		return
+	if !Autoload.current_map.check_for_available_friends() and !Autoload.current_map.check_for_available_fiends():
 		round_end()
+		return
+	if !Autoload.current_map.check_for_available_friends():
+		monster_turn()
+		return
+	if len(Autoload.current_map.get_allies())==0:
+		lose()
+		return
 	current_playing=1
 	Autoload.current_map.player_turn()
 	#Autoload.current_map.turn()
 	pass
 
 func monster_turn():
+	if Autoload.current_map==null:
+		return
 	if Autoload.current_map.check_for_clear_room():
 		win()
+		return
 	current_playing=2
 	await Autoload.current_map.enemy_turn()
 	if Autoload.current_map.check_for_player_lost():
 		lose()
+		return
 	player_turn()
 	pass
 	

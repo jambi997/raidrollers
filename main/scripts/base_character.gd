@@ -47,11 +47,14 @@ var marked=false
 @export var armor_marker:Marker2D
 
 @export var passives:Node2D
+var dots:Node2D
 
 func call_stats_changed():
 	stats_changed.emit()
 
 func _ready() -> void:
+	dots = Node2D.new()
+	add_child(dots)
 	clicksense.mouse_entered.connect(mouse_in)
 	clicksense.mouse_exited.connect(mouse_out)
 	damage_taken.connect(call_stats_changed)
@@ -60,12 +63,25 @@ func _ready() -> void:
 	movement_gained.connect(call_stats_changed)
 	pass
 
+func add_overtime_effect(effect:base_overtime_effect):
+	#if dots.get_children().has(effect):
+	for dot in dots.get_children():
+		if dot.name==effect.name:
+			print("returned")
+			return
+	dots.add_child(effect)
+
+func turn_over_time_effects():
+	for ovt:base_overtime_effect in dots.get_children():
+		ovt.turn_effect(self)
+
 func activation_start():
 	action_used=false
 	quick_action_used=false
 	pass
 
 func turn_actions():
+	await Util.wait_until(0.2)
 	return true
 
 func is_available():
@@ -175,6 +191,7 @@ func get_all_abilites(trg:base_character=self)->Array[res_ability]:
 func round_ends():
 	action_used=false
 	movement=max_movement
+	turn_over_time_effects()
 	#exhaust_count=max_exhaust_count
 	gain_exhc(max_exhaust_count)
 	#modulate.g=1
@@ -182,7 +199,7 @@ func round_ends():
 	if character_sheet.resource_type==Autoload.resource_types.energy:
 		gain_resource(1)
 	if character_sheet.resource_type==Autoload.resource_types.mana:
-		if Util.dice(6)==6:
+		if Util.dice(6)>3:
 			gain_resource(1)
 	if character_sheet.resource_type==Autoload.resource_types.rage:
 		if Util.dice(20)==20:
@@ -260,10 +277,10 @@ func set_up_char(tcs:res_entity=character_sheet):
 	if tcs.texture:
 		sprite.texture=tcs.texture
 	col_shape.scale= Vector2(tcs.size,tcs.size)
-	max_health=tcs.resilience*3+tcs.strength/3
-	damage_bonus_dice=int(tcs.strength/10)
-	hit_bonus_dice=int(tcs.inteligence/20)+int(tcs.lvl/10)+int(tcs.dexterity/10)
-	evasion=int(tcs.dexterity/10)
+	max_health=tcs.resilience*3+tcs.strength/5
+	#damage_bonus_dice=int(tcs.strength/10)
+	hit_bonus_dice=int(tcs.lvl/10)#+int(tcs.dexterity/10)
+	evasion=int(tcs.dexterity/10)-(tcs.size-1)
 	armor=int(tcs.strength/10)
 	exhaust_count=max_exhaust_count
 	#ac=tcs.dexterity
@@ -302,12 +319,14 @@ func gain_rage(amount=1):
 func spawn_text_ind(text:String, pos:Vector2):
 	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
 	Autoload.current_map.add_child(thi)
+	#Autoload.ui_handler.add_child(thi)
 	pos.y-=30
 	thi.display_text(text,pos) 
 
 func spawn_hit_ind(dices:Array[int],pos:Vector2):
 	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
 	Autoload.current_map.add_child(thi)
+	#Autoload.ui_handler.add_child(thi)
 	pos.y-=30
 	thi.display_hit(dices,pos) 
 
@@ -327,6 +346,9 @@ func heal_action(target:base_character,ability:res_ability):
 			if Util.is_crit(hit,6):
 				crit_bonus+=ability.crit_bonus_dice
 				spawn_text_ind("critiacal",self.global_position)
+			var ot:=ability.get_overtime_effect()
+			if ot!=null:
+				ttarget.add_overtime_effect(ot)
 			var theal_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices)
 			var theal = Util.calc_dice_result(theal_dices)
 			ttarget.take_heal(theal)
@@ -410,6 +432,10 @@ func use_action(target:base_character,ability:res_ability):
 	if ability.keywords.has(Autoload.keywords.gain_movement):
 		sablon_action(target,ability,"gain_movement"," movement gained")
 
+func calc_stat_bonus(tstat:Autoload.stats)->int:
+	var fstat=Autoload.stats.keys()[tstat]
+	return int(character_sheet[fstat]/10)
+
 func attack(target:base_character,ability:res_ability):
 	if global_position.x>target.global_position.x:
 		scale.x=-1
@@ -433,7 +459,7 @@ func attack(target:base_character,ability:res_ability):
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
 	for ttarget in cas:
 		#ttarget
-		var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
+		var hit:Array[int]=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
 		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
 			enemy_hitted.emit()
 			var crit_bonus:int=0
@@ -444,7 +470,12 @@ func attack(target:base_character,ability:res_ability):
 				gain_rage(1)
 			##roll damage
 			#print(tdamage_dices," damage",)
-			var tdamage_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var ot:=ability.get_overtime_effect()
+			if ot!=null:
+				ttarget.add_overtime_effect(ot)
+			if ability.keywords.has(Autoload.keywords.stun):
+				target.gain_exhc(crit_bonus)
+			var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
 			ttarget.take_damage(tdamage)
 			spawn_hit_ind(tdamage_dices,ttarget.global_position)

@@ -6,10 +6,26 @@
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_nbp7s"]
 [ext_resource type="Resource" uid="uid://cq5u7cs0v471j" path="res://main/resources/abilities/lay_on_hands.tres" id="4_3u58f"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_3u58f"]
+[ext_resource type="Resource" uid="uid://cqkdlv166jbaa" path="res://main/resources/abilities/heal.tres" id="5_nbp7s"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_5aghv"]
+[ext_resource type="Resource" uid="uid://67hlg4ob5oto" path="res://main/resources/abilities/holy_light.tres" id="6_5w8yn"]
 [ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="7_77svo"]
 [ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="10_5aghv"]
 [ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="10_7tgmb"]
+
+[sub_resource type="Resource" id="Resource_3u58f"]
+script = ExtResource("1_4px2b")
+name = "Gods Fire"
+resource_cost = 3
+hit_bonus = 2
+range = 10
+primary_stat = 5
+overtime_effect = "uid://b406aqsge1yhq"
+radious = 30
+dices = 2
+sides = 4
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_suol4"]
 script = ExtResource("3_nbp7s")
@@ -26,7 +42,7 @@ script = ExtResource("5_3u58f")
 name = "Paladin"
 resource_type = 2
 available_subclasses = Array[ExtResource("3_nbp7s")]([SubResource("Resource_suol4"), SubResource("Resource_4px2b")])
-ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f")])
+ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f"), ExtResource("5_nbp7s"), ExtResource("6_5w8yn"), SubResource("Resource_3u58f")])
 starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv"), ExtResource("10_7tgmb")])
 primary_stats = Array[int]([0, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

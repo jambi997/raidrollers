@@ -25,23 +25,30 @@ var consumable_limit=2
 var skill_point=0
 var atribute_point=0
 
+func gain_stat(stat:String,amount=1):
+	self[stat]+=amount
+
+func gain_stat_from_apoint(stat:String,amount=1):
+	gain_stat(stat,amount)
+	atribute_point-=amount
+	
 
 func get_body()->base_character:
 	return load(body).instantiate()
 
 func lvl_up(amount):
 	lvl+=1
-	if lvl%2==0:
+	if lvl%3==0:
 		skill_point+=1
-	else:
-		atribute_point+=1
+	#else:
+	atribute_point+=1
 
 func gain_xp(amount:int):
 	xp+=amount
-	var lvl_limit=lvl*10
+	var lvl_limit=lvl*5
 	print("xp gained",xp, " lvl ",lvl)
 	if xp>lvl_limit:
 		lvl_up(1)
-		#xp/=2
 		xp-=lvl_limit
-		gain_xp(xp)
+		#xp/=2
+		gain_xp(0)

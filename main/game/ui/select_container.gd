@@ -12,6 +12,20 @@ func display_ability_selector(tability:res_ability,tchar:res_entity):
 	text.text=""
 	for kw in tability.keywords:
 		text.text+=Autoload.keywords.keys()[kw]+"\n"
+	text.text+="primary stat: "+Autoload.stats.keys()[tability.primary_stat]+"\n"
+	if tability.range>1:
+		text.text+="range: " +str(tability.range)+"\n"
+	if tability.radious>0:
+		text.text+="radious: "+str(tability.radious)+"\n"
+	if tability.resource_cost>0:
+		text.text+="cost: "+str(tability.resource_cost) +"\n"
+	text.text+="hit dice +"+str(tability.hit_bonus)+"\n"
+	text.text+="attack dice: "+str(tability.dices)+"d"+str(tability.sides)
+	if tability.damage_bonus>0:
+		text.text +=" + "+str(tability.damage_bonus)+"d"+str(tability.sides)
+	text.text +="\n"
+	if tability.crit_bonus_dice!=1:
+		text.text+="crit bonus: " +str(tability.crit_bonus_dice)
 	#await done
 	#return tability
 

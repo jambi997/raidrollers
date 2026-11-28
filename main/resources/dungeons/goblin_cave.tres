@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="1_np8si"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_4b75a"]
 [ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblin_boss.tres" id="3_coeo2"]
-[ext_resource type="Resource" uid="uid://3j6gkh0l23gp" path="res://main/resources/units/arch_goblin.tres" id="3_ieta1"]
 [ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="3_mtlpt"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_37tf7"]
 [ext_resource type="Resource" uid="uid://efk8f18st4go" path="res://main/resources/units/goblin_bowman.tres" id="4_coeo2"]
@@ -14,10 +13,11 @@
 [ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="7_psool"]
 [ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="8_r5ae0"]
 [ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="10_bp0hv"]
+[ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/bosses/lizardous.tres" id="12_ieta1"]
 
 [sub_resource type="Resource" id="Resource_ieta1"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2"), ExtResource("6_4ssn6")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2"), ExtResource("6_4ssn6"), ExtResource("6_4ssn6"), ExtResource("6_4ssn6")])
 loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("6_pryal"), ExtResource("7_psool"), ExtResource("8_r5ae0")])
 loot_amount = 1
 xp = 10
@@ -33,7 +33,7 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_pryal"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_ieta1")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("12_ieta1")])
 loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("6_pryal"), ExtResource("7_psool"), ExtResource("8_r5ae0")])
 loot_amount = 1
 xp = 30
@@ -41,19 +41,33 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_llwpp"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_mtlpt"), ExtResource("4_coeo2"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_mtlpt"), ExtResource("4_coeo2"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("4_coeo2"), ExtResource("3_mtlpt")])
 xp = 5
 metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_coeo2"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("6_4ssn6"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("6_4ssn6"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("6_4ssn6"), ExtResource("3_mtlpt")])
 xp = 5
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_psool"]
+script = ExtResource("1_j60gt")
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("4_coeo2"), ExtResource("4_coeo2"), ExtResource("4_coeo2"), ExtResource("4_coeo2"), ExtResource("4_coeo2")])
+xp = 5
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_r5ae0"]
+script = ExtResource("1_j60gt")
+scene = "uid://dym0shyse7kde"
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt")])
+xp = 10
 metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [resource]
 script = ExtResource("1_np8si")
-rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2")])
+rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool"), SubResource("Resource_r5ae0")])
 boss_rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_ieta1"), SubResource("Resource_mu608")])
 final_boss_room = SubResource("Resource_pryal")
+deepness = 5
 metadata/_custom_type_script = "uid://dlnnnbfywg51v"

@@ -8,7 +8,6 @@ name = "dash"
 hit_bonus = 1
 range = 0
 primary_stat = 1
-sides = 4
 crit_bonus_dice = 4
 keywords = Array[int]([7])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

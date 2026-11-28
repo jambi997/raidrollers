@@ -42,6 +42,6 @@ func get_room()->res_room:
 
 func move_deeper()->res_room:
 	#print(player_pos)
-	current_room=get_room()
 	player_pos+=1
+	current_room=get_room()
 	return current_room

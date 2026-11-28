@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://hm0hnhj4us50" path="res://main/game/ui/hit_indicator.gd" id="1_llwpp"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gdd3"]
+bg_color = Color(0, 0, 0, 0)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label")]
 z_index = 500
 layout_mode = 3
@@ -29,9 +36,11 @@ offset_right = 9.5
 offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0gdd3")
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=219190141]
 layout_mode = 2
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 8
 text = "2324"
 horizontal_alignment = 1

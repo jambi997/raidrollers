@@ -16,6 +16,8 @@ func _on_start_pressed() -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("escape"):
+		if Autoload.blockesc:
+			return
 		if !visible:
 			#if Autoload.character_menu.
 			if Autoload.current_dungeon!=null and Autoload.character_menu.visible:

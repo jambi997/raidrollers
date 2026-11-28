@@ -7,7 +7,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func display_hit(hit_array:Array[int],pos:Vector2):
-	global_position=pos
+	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
+	#rotation_degrees+=randi_range(-10,10)
 	show()
 	label.text=""
 	var val=0
@@ -21,6 +22,8 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 	queue_free()
 
 func display_text(text:String,pos:Vector2):
+	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
+	#rotation_degrees+=randi_range(-10,10)
 	global_position=pos
 	show()
 	label.text=text

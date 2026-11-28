@@ -131,6 +131,12 @@ func check_for_available_friends():
 			return true
 	return false
 
+func check_for_available_fiends():
+	for unit in get_enemies():
+		if unit.exhaust_count>0 and unit.alive:
+			return true
+	return false
+
 #func activate_next():
 	#pass
 

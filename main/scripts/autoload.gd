@@ -7,7 +7,7 @@ var character_menu:ui_character_menu
 var root_scene:Root
 var menu:ui_menu
 var warband: res_warband
-
+var blockesc:bool=false
 enum keywords {
 	##target attack
 	attack=0,
@@ -18,9 +18,10 @@ enum keywords {
 	###turn ends after its used
 	slow=3,
 	teleport=4,
-	stealth=5,
+	#stealth=5,
 	res_regeneration=6,
-	gain_movement=7
+	gain_movement=7,
+	stun=8
 	#fire,
 	#ice,
 	#poison,

@@ -12,7 +12,6 @@ script = ExtResource("1_cynuw")
 col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
 sprite = NodePath("Sprite2D")
-max_exhaust_count = 2
 wmarkers = [NodePath("Marker2D")]
 passives = NodePath(".")
 metadata/_custom_type_script = "uid://jed5uxrpacod"
