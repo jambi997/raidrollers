@@ -45,7 +45,7 @@ func lvl_up(amount):
 
 func gain_xp(amount:int):
 	xp+=amount
-	var lvl_limit=lvl*5
+	var lvl_limit=lvl*10
 	print("xp gained",xp, " lvl ",lvl)
 	if xp>lvl_limit:
 		lvl_up(1)

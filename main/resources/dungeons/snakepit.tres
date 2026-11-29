@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="res_dungeon" format=3 uid="uid://bnxvnpnqxhuwg"]
+
+[ext_resource type="Script" uid="uid://yv0jpt1hbrib" path="res://main/resources/dungeons/room.gd" id="1_yvw7e"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_suetp"]
+[ext_resource type="Resource" uid="uid://drke1h2ohvrj6" path="res://main/resources/units/goblin_shaman.tres" id="4_k68xm"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="5_vivv1"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="6_y7gux"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="7_kd6ug"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="8_o1to1"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="9_mv8dj"]
+[ext_resource type="Resource" uid="uid://efk8f18st4go" path="res://main/resources/units/goblin_bowman.tres" id="10_c5wod"]
+[ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/bosses/lizardous.tres" id="12_3p4e6"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="13_wx006"]
+[ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="14_v1dyc"]
+
+[sub_resource type="Resource" id="Resource_5betq"]
+script = ExtResource("1_yvw7e")
+enemies = Array[ExtResource("2_suetp")]([ExtResource("12_3p4e6")])
+xp = 30
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_pryal"]
+script = ExtResource("1_yvw7e")
+enemies = Array[ExtResource("2_suetp")]([ExtResource("12_3p4e6"), ExtResource("12_3p4e6")])
+loot = Array[ExtResource("5_vivv1")]([ExtResource("6_y7gux"), ExtResource("7_kd6ug"), ExtResource("8_o1to1"), ExtResource("9_mv8dj")])
+loot_amount = 1
+xp = 50
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_llwpp"]
+script = ExtResource("1_yvw7e")
+enemies = Array[ExtResource("2_suetp")]([ExtResource("13_wx006"), ExtResource("10_c5wod"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("10_c5wod"), ExtResource("13_wx006")])
+xp = 5
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_coeo2"]
+script = ExtResource("1_yvw7e")
+enemies = Array[ExtResource("2_suetp")]([ExtResource("4_k68xm"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("4_k68xm"), ExtResource("13_wx006")])
+xp = 5
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_psool"]
+script = ExtResource("1_yvw7e")
+enemies = Array[ExtResource("2_suetp")]([ExtResource("10_c5wod"), ExtResource("10_c5wod"), ExtResource("10_c5wod"), ExtResource("10_c5wod"), ExtResource("10_c5wod")])
+xp = 5
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_r5ae0"]
+script = ExtResource("1_yvw7e")
+scene = "uid://dym0shyse7kde"
+enemies = Array[ExtResource("2_suetp")]([ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006")])
+xp = 10
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[resource]
+script = ExtResource("14_v1dyc")
+rooms = Array[ExtResource("1_yvw7e")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool"), SubResource("Resource_r5ae0")])
+boss_rooms = Array[ExtResource("1_yvw7e")]([SubResource("Resource_5betq")])
+final_boss_room = SubResource("Resource_pryal")
+deepness = 10
+metadata/_custom_type_script = "uid://dlnnnbfywg51v"

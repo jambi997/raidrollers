@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="res_map" format=3 uid="uid://cj117cbxatv2c"]
+
+[ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="1_ehfu7"]
+[ext_resource type="Script" uid="uid://do8anybeiju3f" path="res://main/resources/map.gd" id="1_oegcs"]
+[ext_resource type="Resource" uid="uid://d14ltrqcgxge0" path="res://main/resources/dungeons/goblin_cave.tres" id="2_hiqle"]
+[ext_resource type="Resource" uid="uid://bnxvnpnqxhuwg" path="res://main/resources/dungeons/snakepit.tres" id="3_esywv"]
+
+[resource]
+script = ExtResource("1_oegcs")
+dungeons = Array[ExtResource("1_ehfu7")]([ExtResource("2_hiqle"), ExtResource("3_esywv")])
+metadata/_custom_type_script = "uid://do8anybeiju3f"

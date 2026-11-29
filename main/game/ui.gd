@@ -81,8 +81,12 @@ func monster_turn():
 	
 func round_end():
 	Autoload.current_map.round_ends()
-	player_turn()
+	#player_turn()
+	start_new_round()
 	pass
+	
+func start_new_round():
+	monster_turn()
 	
 func wpath():
 	if current_char==null or current_playing==2:

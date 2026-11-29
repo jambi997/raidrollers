@@ -27,5 +27,5 @@ func go_next_room():
 	var troomi:base_map=load(room.scene).instantiate()
 	troomi.room_enemies=room.enemies
 	game_layer.add_child(troomi)
-	Autoload.ui_handler.player_turn()
+	Autoload.ui_handler.start_new_round()
 	pass

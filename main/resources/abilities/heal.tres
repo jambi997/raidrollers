@@ -6,7 +6,7 @@
 script = ExtResource("1_a6fj3")
 name = "heal"
 resource_cost = 1
-range = 6
+range = 5
 primary_stat = 5
 sides = 8
 keywords = Array[int]([1])

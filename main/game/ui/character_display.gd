@@ -74,11 +74,12 @@ func display_character(charsheet:res_entity):
 	infocontainer.add_child(charname)
 	var detaillabel=Label.new()
 	infocontainer.add_child(detaillabel)
-	var display_stats0=["health","max_resource"]
+	var display_stats0=["health"]
 	for stat in display_stats0:
 		detaillabel.text+=stat+" "+ str(char[stat])#+"\n"
 		#if stat!=display_stats0[len(display_stats0)-1]:
 		detaillabel.text+="\n"
+	detaillabel.text+= Autoload.ui_handler.get_res_name(charsheet.resource_type)+": "+str(char.max_resource)+"\n"
 	var display_stats1:=["lvl"]
 	var display_stats2:=Autoload.stats.keys()
 	for stat in display_stats1:
