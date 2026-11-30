@@ -2,6 +2,7 @@ extends Control
 class_name base_hit_indicator
 
 @export var label:Label
+@export var labelcont:PanelContainer
 #@export var diceworld:Node3D
 @export var diceplace:Node3D
 var d6path=preload("res://main/game/ui/dices/d6.tscn")
@@ -20,22 +21,37 @@ func spawn_d6():
 	diceplace.add_child(d6)
 	pass
 
+func display_dicerolling(dices:Array[int],pos:Vector2):
+	labelcont.hide()
+	diceroller.show()
+	for dface in dices:
+		var dice=DiceDef.new()
+		dice.shape=DiceShape.new("D"+str(dface))
+		dice.color=Color.AQUA
+		diceroller.dice_set.append(dice)
+	diceroller.roll()
+	await diceroller.roll_finnished
+	await Util.wait_until(1)
+	print(diceroller.per_dice_result())
+	queue_free()
+	return diceroller.per_dice_result()
+	pass
+
 func display_hit(hit_array:Array[int],pos:Vector2):
 	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
 	#rotation_degrees+=randi_range(-10,10)
 	show()
+	diceroller.hide()
 	label.text=""
 	var val=0
 	for hit in hit_array:
 		#spawn_d6()
-		var dice=DiceDef.new()
-		dice.shape=DiceShape.new("D6")
-		diceroller.dice_set.append(dice)
+		#var dice=DiceDef.new()
+		#dice.shape=DiceShape.new("D20")
+		#diceroller.dice_set.append(dice)
 		label.text+=str(hit)+" "
 		val+=hit
-	diceroller.roll()
-	await diceroller.roll_finnished
-	print(diceroller.per_dice_result())
+	#await Util.wait_until(0.1)
 	if len(hit_array)>1:
 		label.text+="= "+str(val)
 	await Util.wait_until(5)

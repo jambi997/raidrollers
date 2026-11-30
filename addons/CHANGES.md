@@ -38,12 +38,12 @@
 - ✨ Example app: loading and saving dice sets
 - ✨ Example app: roller box adapts its size to the number of dices
 - 💥 BREAKING: DiceDef.sides -> 'DiceDefshape'
-    - 'sides' (int) -> 'shape' (DiceShape: D6, D10, D10x10)
-    - Legacy DiceDefs automagically migrated after load and save
+	- 'sides' (int) -> 'shape' (DiceShape: D6, D10, D10x10)
+	- Legacy DiceDefs automagically migrated after load and save
 - 💄 DiceShape icons shown in Property Editor
 - 💄 Unified d10 text font with the one used in other dices
 - 🐛 Import d10 and d10x10 as glb and not as blend.
-     Not requiring blender installed. Fixes #01.
+	 Not requiring blender installed. Fixes #01.
 - 🔧 Unit tests. Setup CI and notifications.
 - 🚧 WIP: FDroid metadata generation
 
@@ -143,6 +143,3 @@
 - ✨ Rotate the camera so that box and viewport matches portrait/landscape orientation
 - 📝 Added an example of usage within a UI
 - ✨ Debug tools
-
-
-

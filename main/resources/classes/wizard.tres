@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_sevcd"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_dh8mh"]
 [ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="4_wdg1h"]
-[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://infuse.tres" id="5_wdg1h"]
+[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://main/resources/abilities/infuse.tres" id="5_wdg1h"]
 [ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="10_iuf1m"]
 [ext_resource type="Resource" uid="uid://dkk16bdfgwr4u" path="res://main/resources/items/armor/red_robes.tres" id="10_wdg1h"]
 [ext_resource type="Resource" uid="uid://bo3xu4av1tr8e" path="res://main/resources/items/helmet/wizard_cap.tres" id="11_wdg1h"]

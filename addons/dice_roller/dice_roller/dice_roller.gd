@@ -50,6 +50,7 @@ var result := {}
 var rolling := false
 
 func _ready() -> void:
+	#$RollerBox.hide()
 	$RollerBox/CSGBox3D.material.albedo_color = roller_color
 	$RollerBox.width = roller_size.x
 	$RollerBox.height = roller_size.y

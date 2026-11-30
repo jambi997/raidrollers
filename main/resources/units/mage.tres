@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="4_5fcig"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="5_5fcig"]
 [ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="5_aexeh"]
-[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://infuse.tres" id="6_5fcig"]
+[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://main/resources/abilities/infuse.tres" id="6_5fcig"]
 
 [resource]
 script = ExtResource("5_5fcig")
