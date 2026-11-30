@@ -80,6 +80,7 @@ modulate = Color(1, 0.21568628, 1, 1)
 tile_set = SubResource("TileSet_kovxv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=67651341]
+position = Vector2(-49, 7)
 zoom = Vector2(2, 2)
 
 [node name="units" type="Node2D" parent="." unique_id=722476457]

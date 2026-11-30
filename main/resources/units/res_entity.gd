@@ -41,7 +41,7 @@ func lvl_up(amount):
 	if lvl%3==0:
 		skill_point+=1
 	#else:
-	atribute_point+=1
+	atribute_point+=2
 
 func gain_xp(amount:int):
 	xp+=amount

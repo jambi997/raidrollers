@@ -57,8 +57,8 @@ hit_bonus = 1
 damage_bonus = -1
 range = 5
 primary_stat = 1
-overtime_effect = "uid://b406aqsge1yhq"
 dices = 2
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_nu7pk"]
@@ -67,13 +67,13 @@ name = "Bomb"
 resource_cost = 3
 hit_bonus = 1
 damage_bonus = -2
-range = 4
+range = 6
 primary_stat = 3
-overtime_effect = "uid://b406aqsge1yhq"
 radious = 3
 dices = 2
 crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_0jajt"]
@@ -81,12 +81,12 @@ script = ExtResource("1_7tpeo")
 name = "Venom shot"
 resource_cost = 3
 hit_bonus = 1
-damage_bonus = 1
 range = 4
-primary_stat = 1
-overtime_effect = "uid://cxer8xy8e37q2"
+primary_stat = 3
 dices = 2
+sides = 4
 crit_bonus_dice = 2
+overtime_effect = "uid://cxer8xy8e37q2"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_237h6"]

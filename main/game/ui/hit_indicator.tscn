@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://6pv8c5b8f6ts"]
 
 [ext_resource type="Script" uid="uid://hm0hnhj4us50" path="res://main/game/ui/hit_indicator.gd" id="1_llwpp"]
+[ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="2_wy6um"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1vivr"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gdd3"]
 bg_color = Color(0, 0, 0, 0)
@@ -9,7 +13,24 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label")]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8vrlf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_llwpp"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
+material = SubResource("StandardMaterial3D_llwpp")
+top_radius = 7.4501953
+bottom_radius = 7.4501953
+height = 0.45593262
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_llwpp"]
+height = 0.45593262
+radius = 7.4501953
+
+[sub_resource type="Environment" id="Environment_llwpp"]
+
+[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label", "diceplace", "diceroller")]
 z_index = 500
 layout_mode = 3
 anchors_preset = 8
@@ -20,10 +41,36 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+mouse_filter = 1
 script = ExtResource("1_llwpp")
 label = NodePath("PanelContainer/Label")
+diceplace = NodePath("SubViewport/DiceWorld/Diceplace")
+diceroller = NodePath("DiceRollerControl")
+
+[node name="DiceRollerControl" type="SubViewportContainer" parent="." unique_id=1522158358]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("2_wy6um")
+metadata/_custom_type_script = "uid://dsiemp3pev01o"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=571399990]
+visible = false
+scale = Vector2(0.1, 0.1)
+texture = SubResource("ViewportTexture_1vivr")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=995815122]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,6 +83,7 @@ offset_right = 9.5
 offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_0gdd3")
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=219190141]
@@ -44,3 +92,29 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 8
 text = "2324"
 horizontal_alignment = 1
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1568238569]
+
+[node name="DiceWorld" type="Node3D" parent="SubViewport" unique_id=46095403]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/DiceWorld" unique_id=953354390]
+transform = Transform3D(1, 0, 0, 0, 0.01603292, 0.9998715, 0, -0.9998715, 0.01603292, 0, 3.3512998, 0)
+current = true
+fov = 75.710754
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/DiceWorld" unique_id=419285056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6640997, 0)
+physics_material_override = SubResource("PhysicsMaterial_8vrlf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport/DiceWorld/StaticBody3D" unique_id=1507687808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
+mesh = SubResource("CylinderMesh_1vivr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/DiceWorld/StaticBody3D" unique_id=185242232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
+shape = SubResource("CylinderShape3D_llwpp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/DiceWorld" unique_id=1576350359]
+environment = SubResource("Environment_llwpp")
+
+[node name="Diceplace" type="Node3D" parent="SubViewport/DiceWorld" unique_id=420127689]

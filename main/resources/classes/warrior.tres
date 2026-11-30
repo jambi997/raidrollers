@@ -17,7 +17,7 @@ resource_cost = 2
 damage_bonus = -1
 range = 0
 primary_stat = 4
-sides = 12
+dices = 2
 keywords = Array[int]([1, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -26,13 +26,14 @@ script = ExtResource("1_237h6")
 name = "Slam"
 resource_cost = 2
 hit_bonus = 2
-dices = 3
+dices = 4
+sides = 4
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_0q3b0"]
 script = ExtResource("1_237h6")
 name = "Whirlwind"
-resource_cost = 2
+resource_cost = 1
 hit_bonus = -1
 damage_bonus = -1
 radious = 3
@@ -52,12 +53,11 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 [sub_resource type="Resource" id="Resource_l1aug"]
 script = ExtResource("1_237h6")
 name = "Giant Slam"
-resource_cost = 4
+resource_cost = 3
 hit_bonus = 2
 damage_bonus = -1
 radious = 1
-dices = 2
-sides = 20
+dices = 4
 crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

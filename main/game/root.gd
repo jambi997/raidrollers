@@ -3,7 +3,11 @@ class_name Root
 @export var game_layer:Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#OS.shell_open(OS.get_user_data_dir())
 	Autoload.root_scene=self
+	Autoload.load_party()
+	await Util.wait_until(0.1)
+	Autoload.menu.show()
 	#start_dungeon(load("res://main/resources/dungeons/goblin_cave.tres"))
 	#print(int(1.8))
 	pass # Replace with function body.
@@ -29,3 +33,8 @@ func go_next_room():
 	game_layer.add_child(troomi)
 	Autoload.ui_handler.start_new_round()
 	pass
+
+
+func _on_tree_exiting() -> void:
+	Autoload.save_party()
+	pass # Replace with function body.

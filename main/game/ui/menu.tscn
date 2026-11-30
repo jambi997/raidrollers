@@ -5,7 +5,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0vrg"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Menu" type="Control" unique_id=1089059202]
+[node name="Menu" type="Control" unique_id=1089059202 node_paths=PackedStringArray("start_button", "continue_button", "show_party")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_i0vrg")
+start_button = NodePath("GridContainer/Start")
+continue_button = NodePath("GridContainer/Continue")
+show_party = NodePath("GridContainer/Eparty")
 
 [node name="Panel" type="Panel" parent="." unique_id=1751788081]
 layout_mode = 1
@@ -45,9 +48,29 @@ layout_mode = 2
 mouse_filter = 1
 text = "Start"
 
+[node name="Continue" type="Button" parent="GridContainer" unique_id=1797068324]
+layout_mode = 2
+mouse_filter = 1
+text = "Continue"
+
+[node name="party" type="Button" parent="GridContainer" unique_id=1025716069]
+layout_mode = 2
+mouse_filter = 1
+text = "Create Party"
+
+[node name="Eparty" type="Button" parent="GridContainer" unique_id=1262421347]
+layout_mode = 2
+mouse_filter = 1
+text = "Edit party"
+
 [node name="Exit" type="Button" parent="GridContainer" unique_id=1213085524]
 layout_mode = 2
 mouse_filter = 1
 text = "Exit"
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="GridContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="GridContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="GridContainer/party" to="." method="_on_party_pressed"]
+[connection signal="pressed" from="GridContainer/Eparty" to="." method="_on_eparty_pressed"]
+[connection signal="pressed" from="GridContainer/Exit" to="." method="_on_exit_pressed"]

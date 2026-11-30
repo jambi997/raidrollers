@@ -31,10 +31,11 @@ shape = SubResource("RectangleShape2D_l6uog")
 [node name="Control" type="Control" parent="." unique_id=1231603537]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -14.0
-offset_top = -22.0
-offset_right = 14.0
-offset_bottom = 9.0
+offset_left = -15.0
+offset_top = -35.0
+offset_right = 16.0
+offset_bottom = 5.0
+mouse_filter = 1
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=328609273]
 position = Vector2(23, -6)

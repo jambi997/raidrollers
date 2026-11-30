@@ -15,17 +15,18 @@ func start_dungeon():
 	#move_deeper()
 
 func get_room()->res_room:
-	print(player_pos,"plpos")
+	print(player_pos," plpos ")
 	if boss_room_entered==true:
 		player_pos=0
 		boss_room_entered=false
-		start_dungeon()
-		#Autoload.current_dungeon=null
-		#if Autoload.current_map!=null:
-			#Autoload.current_map.queue_free()
-		#Autoload.current_map=null
+		#start_dungeon()
+		Autoload.current_dungeon=null
+		if Autoload.current_map!=null:
+			Autoload.current_map.queue_free()
+		Autoload.current_map=null
+		Autoload.next_dungeon()
 		#Autoload.menu.show()
-		#return null
+		return null
 		
 		
 		#Autoload.menu._on_start_pressed()
@@ -34,10 +35,10 @@ func get_room()->res_room:
 	if player_pos>=deepness and !boss_room_entered:
 		boss_room_entered=true
 		print("entered_boss_room")
-		return final_boss_room
+		return final_boss_room.duplicate(true)
 	if Util.dice(3)==1: #player_pos%3==0:
-		return boss_rooms.pick_random()
-	return rooms.pick_random()
+		return boss_rooms.pick_random().duplicate(true)
+	return rooms.pick_random().duplicate(true)
 	pass
 
 func move_deeper()->res_room:

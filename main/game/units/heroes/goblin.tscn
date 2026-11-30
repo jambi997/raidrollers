@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/heroes/goblin.gd" id="1_cynuw"]
 [ext_resource type="Texture2D" uid="uid://db4ywomohf4sd" path="res://art/goblin.png" id="2_cynuw"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="2_l6uog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
 
@@ -9,6 +10,7 @@
 z_index = 10
 y_sort_enabled = true
 script = ExtResource("1_cynuw")
+character_sheet = ExtResource("2_l6uog")
 col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
 sprite = NodePath("Sprite2D")

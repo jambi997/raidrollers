@@ -1,15 +1,20 @@
 extends Control
 class_name ui_menu
 
+@export var start_button:Button
+@export var continue_button:Button
+@export var show_party:Button
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	hide()
 	Autoload.menu=self
 
 func _on_start_pressed() -> void:
 	hide()
-	Autoload.warband=res_warband.new()
-	Autoload.character_menu.show()
-	Autoload.character_menu.create_party()
+	Autoload.start_adventure()
+	#Autoload.warband=res_warband.new()
+	#Autoload.character_menu.show()
+	#Autoload.character_menu.create_party()
 	#var dung =load("res://main/resources/dungeons/goblin_cave.tres").duplicate()
 	#Autoload.root_scene.start_dungeon(dung)
 	pass # Replace with function body.
@@ -28,3 +33,45 @@ func _input(event: InputEvent) -> void:
 		else:
 			if Autoload.current_map!=null and Autoload.current_dungeon!=null:
 				hide()
+
+
+func _on_party_pressed() -> void:
+	Autoload.warband=res_warband.new()
+	Autoload.character_menu.show()
+	Autoload.character_menu.create_party()
+	hide()
+	pass # Replace with function body.
+
+func save():
+	pass
+
+func _on_exit_pressed() -> void:
+	Autoload.save_party()
+	get_tree().quit()
+	pass # Replace with function body.
+
+
+func _on_visibility_changed() -> void:
+	continue_button.disabled=true
+	if Autoload.warband==null:
+		start_button.disabled=true
+		show_party.disabled=true
+	else:
+		start_button.disabled=false
+		show_party.disabled=false
+		if Autoload.current_adventure!=null:
+			continue_button.disabled=false
+		
+	pass # Replace with function body.
+
+
+func _on_continue_pressed() -> void:
+	Autoload.next_dungeon()
+	hide()
+	pass # Replace with function body.
+
+
+func _on_eparty_pressed() -> void:
+	hide()
+	Autoload.character_menu.show()
+	pass # Replace with function body.

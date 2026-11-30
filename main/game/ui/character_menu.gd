@@ -31,6 +31,7 @@ func create_party(amount=5):
 	refresh_classes()
 	for i in amount:
 		add_new_character()
+	Autoload.save_party()
 
 func clean():
 	for char in char_grid.get_children():
@@ -105,6 +106,7 @@ func _on_cnchar_pressed() -> void:
 
 
 func _on_visibility_changed() -> void:
+	Autoload.save_party()
 	if visible:
 		clean()
 		if Autoload.warband!=null:

@@ -17,7 +17,7 @@ script = ExtResource("1_61pd6")
 name = "Magic Missile"
 resource_cost = 2
 hit_bonus = 3
-range = 16
+range = 8
 primary_stat = 4
 dices = 3
 sides = 4
@@ -48,6 +48,27 @@ sides = 20
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
+[sub_resource type="Resource" id="Resource_wdg1h"]
+script = ExtResource("1_61pd6")
+name = "Ligthen foot"
+resource_cost = 1
+hit_bonus = 2
+range = 6
+primary_stat = 4
+radious = 3
+keywords = Array[int]([7])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_pdjqi"]
+script = ExtResource("1_61pd6")
+name = "Touch of Death"
+resource_cost = 6
+hit_bonus = 1
+primary_stat = 4
+dices = 3
+sides = 20
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
 [sub_resource type="Resource" id="Resource_237h6"]
 script = ExtResource("2_jlajr")
 name = "barbarian"
@@ -58,7 +79,7 @@ script = ExtResource("3_sevcd")
 name = "Wizard"
 resource_type = 2
 available_subclasses = Array[ExtResource("2_jlajr")]([SubResource("Resource_237h6")])
-ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m")])
+ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m"), SubResource("Resource_wdg1h"), SubResource("Resource_pdjqi")])
 starting_equipment = Array[ExtResource("4_dh8mh")]([ExtResource("10_iuf1m"), ExtResource("10_wdg1h"), ExtResource("11_wdg1h")])
 primary_stats = Array[int]([3, 4, 5, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

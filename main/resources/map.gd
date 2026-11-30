@@ -1,5 +1,5 @@
 extends Resource
-class_name res_map
+class_name res_adventure
 
 var placing=0
 @export var dungeons:Array[res_dungeon]
@@ -9,7 +9,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func get_next_dungeon()->res_dungeon:
-	if placing>len(dungeons):
+	if placing>=len(dungeons):
 		return dungeons.pick_random()
 	var dung=dungeons[placing]
 	placing+=1

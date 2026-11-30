@@ -9,8 +9,8 @@
 script = ExtResource("1_jrgm7")
 name = "claw"
 primary_stat = 1
-overtime_effect = "uid://cax3vxd26klub"
 keywords = Array[int]([0, 2])
+overtime_effect = "uid://cax3vxd26klub"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_m8xn1"]
@@ -36,9 +36,9 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_jrgm7")
 name = "Venom bite"
 resource_cost = 3
-overtime_effect = "uid://cxer8xy8e37q2"
 sides = 4
 keywords = Array[int]([0, 3])
+overtime_effect = "uid://cxer8xy8e37q2"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]

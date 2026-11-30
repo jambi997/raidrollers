@@ -66,9 +66,9 @@ name = "Heart of fire"
 resource_cost = 1
 hit_bonus = 1
 primary_stat = 4
-overtime_effect = "uid://b406aqsge1yhq"
 radious = 3
 sides = 4
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_wwquc"]

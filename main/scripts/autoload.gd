@@ -3,6 +3,7 @@ extends Node
 var current_map:base_map
 var ui_handler:base_ui_handler
 var current_dungeon:res_dungeon
+var current_adventure:res_adventure
 var character_menu:ui_character_menu
 var root_scene:Root
 var menu:ui_menu
@@ -30,6 +31,31 @@ enum keywords {
 	#armor,
 	
 }
+
+func start_adventure():
+	var adv:res_adventure=load("res://main/resources/dungeons/maps/adventure.tres")
+	Autoload.current_adventure=adv
+	next_dungeon()
+	pass
+
+func next_dungeon():
+	var dung:res_dungeon=Autoload.current_adventure.get_next_dungeon()
+	Autoload.current_dungeon=dung
+	Autoload.root_scene.start_dungeon(dung)
+	pass
+
+func save_party():
+	if Autoload.warband!=null:
+		ResourceSaver.save(Autoload.warband,"user://warband1.tres")
+	if Autoload.current_adventure!=null:
+		ResourceSaver.save(Autoload.current_adventure,"user://adventure1.tres")
+	pass
+func load_party():
+	if ResourceLoader.exists("user://warband1.tres"):
+		warband = load("user://warband1.tres")
+		print(warband)
+	if ResourceLoader.exists("user://adventure1.tres"):
+		current_adventure=load("user://adventure1.tres")
 
 enum stats {
 	strength,

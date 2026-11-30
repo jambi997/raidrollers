@@ -9,4 +9,5 @@ resource_cost = 1
 range = 7
 primary_stat = 3
 sides = 8
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

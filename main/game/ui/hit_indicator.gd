@@ -2,9 +2,23 @@ extends Control
 class_name base_hit_indicator
 
 @export var label:Label
+#@export var diceworld:Node3D
+@export var diceplace:Node3D
+var d6path=preload("res://main/game/ui/dices/d6.tscn")
+@export var diceroller:DiceRollerControl
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
+
+#func clean_dice
+
+func spawn_d6():
+	var d6:base_d6=d6path.instantiate().duplicate()
+	var spawnpos:float=3
+	d6.global_position.x+=randf_range(-spawnpos,spawnpos)
+	d6.global_position.z+=randf_range(-spawnpos,spawnpos)
+	diceplace.add_child(d6)
+	pass
 
 func display_hit(hit_array:Array[int],pos:Vector2):
 	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
@@ -13,11 +27,18 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 	label.text=""
 	var val=0
 	for hit in hit_array:
+		#spawn_d6()
+		var dice=DiceDef.new()
+		dice.shape=DiceShape.new("D6")
+		diceroller.dice_set.append(dice)
 		label.text+=str(hit)+" "
 		val+=hit
+	diceroller.roll()
+	await diceroller.roll_finnished
+	print(diceroller.per_dice_result())
 	if len(hit_array)>1:
 		label.text+="= "+str(val)
-	await Util.wait_until(2)
+	await Util.wait_until(5)
 	hide()
 	queue_free()
 
