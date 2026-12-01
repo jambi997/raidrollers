@@ -11,13 +11,13 @@ func smart_ability_use(ab:res_ability):
 		var targets:=Autoload.current_map.get_target_in_range(global_position,ab.range,1)
 		if len(targets)<=0:
 			return false
-		attack(targets.pick_random(),ab)
+		await attack(targets.pick_random(),ab)
 		return true
 	else:
 		var targets:=Autoload.current_map.get_target_in_range(global_position,ab.range,2)
 		if len(targets)<=0:
 			return false
-		use_action(targets.pick_random(),ab)
+		await use_action(targets.pick_random(),ab)
 		return true
 		
 func turn_actions():
@@ -28,10 +28,10 @@ func turn_actions():
 	if ab==null:
 		activation_ends()
 		return true
-	if smart_ability_use(ab):
+	if await smart_ability_use(ab):
 		await Util.wait_until(0.1)
 		ab =get_available_abilities().pick_random()
-		smart_ability_use(ab)
+		await smart_ability_use(ab)
 		activation_ends()
 		return true
 	#var targets:=Autoload.current_map.get_target_in_range(global_position,ab.range,1)
@@ -47,9 +47,9 @@ func turn_actions():
 	var path = map.calc_path_macro(global_position,target.global_position,self)
 	await map.walk_path(path,self)
 	ab =get_available_abilities().pick_random()
-	smart_ability_use(ab)
+	await smart_ability_use(ab)
 	ab =get_available_abilities().pick_random()
-	smart_ability_use(ab)
+	await smart_ability_use(ab)
 	#targets=Autoload.current_map.get_target_in_range(global_position,1,1)
 	#if len(targets)>0:
 		#attack(targets.pick_random(),get_available_abilities().pick_random())

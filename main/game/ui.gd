@@ -153,7 +153,7 @@ func select_target(trg:base_character,force=false):
 			if current_char.action_used:
 				return
 		if current_ability.keywords.has(Autoload.keywords.attack) or true:
-			current_char.attack(trg,current_ability)
+			await current_char.attack(trg,current_ability)
 			spawn_data(current_char)
 			#select_target(current_char,true)
 			if current_ability.keywords.has(Autoload.keywords.slow):

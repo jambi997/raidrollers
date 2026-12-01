@@ -47,14 +47,17 @@ signal roll_started()
 signal roll_finnished(int)
 
 var roller: DiceRoller = null
-var viewport: SubViewport = null
+@export var viewport: SubViewport = null
 
 func _init():
 	# Expand the viewport to cover the control
 	stretch = true
 
-func _ready():
-	viewport = SubViewport.new()
+#func _ready():
+func set_up():
+	if viewport==null:
+		viewport = SubViewport.new()
+	#viewport.size*=5
 	add_child(viewport)
 	roller = dice_roller_scene.instantiate()
 	viewport.add_child(roller)

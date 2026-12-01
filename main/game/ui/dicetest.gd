@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 @export var dice_roller_control: DiceRollerControl
 
@@ -16,7 +16,7 @@ func set_up_dice():
 	var olcontr=dice_roller_control.duplicate(true)
 	#dice_roller_control.queue_free()
 	#dice_roller_control.hide()
-	dice_roller_control=DiceRollerControl.new()
+	#dice_roller_control=DiceRollerControl.new()
 	dice_roller_control.position=olcontr.position
 	dice_roller_control.dice_set.clear()
 	for dface in [4,12,20,6]:
@@ -27,8 +27,9 @@ func set_up_dice():
 		dice_roller_control.dice_set.append(dice)
 		#dice_roller_control.dice_set.
 	print(dice_roller_control.dice_set.size()," size")
-	add_child(dice_roller_control)
-	await Util.wait_until(1)
+	#add_child(dice_roller_control)
+	dice_roller_control.set_up()
+	#await Util.wait_until(1)
 	dice_roller_control.roll()
 	print("helo")
 	await dice_roller_control.roll_finnished

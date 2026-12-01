@@ -349,7 +349,7 @@ func heal_action(target:base_character,ability:res_ability):
 			var ot:=ability.get_overtime_effect()
 			if ot!=null:
 				ttarget.add_overtime_effect(ot)
-			var theal_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices)
+			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices)
 			var theal = Util.calc_dice_result(theal_dices)
 			ttarget.take_heal(theal)
 			#print("healed",ttarget.health)
@@ -359,6 +359,7 @@ func heal_action(target:base_character,ability:res_ability):
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
+	return true
 
 func evocation_action(target:base_character,ability:res_ability):
 	var hit:Array[int]=Util.roll_hit(ability.hit_bonus+hit_bonus_dice,6,2)
@@ -370,13 +371,16 @@ func evocation_action(target:base_character,ability:res_ability):
 			action_used=true
 		quick_action_used=true
 	if Util.calc_dice_result(hit)>=6:
-		var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
+		#var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
+		var rh=Util.calc_dice_result(await Util.roll_hit_vis(ability.damage_bonus,ability.sides,ability.dices))
 		gain_resource(rh)
 		spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
+		return true
 	else:
 		#print("evaded")
 		spawn_text_ind("miss",target.global_position)
 		target.evaded.emit()
+		return false
 
 func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:String):
 	resource-=ability.resource_cost
@@ -397,18 +401,20 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 				spawn_text_ind("critiacal",self.global_position)
 			##roll damage
 			#print(tdamage_dices," damage",)
-			var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			#var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var tresult_dices= await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
 			var tresult = Util.calc_dice_result(tresult_dices)
 			#ttarget.callv(exfunc,[tresult])
 			ttarget[exfunc].call(tresult)
 			#exfunc.call(tresult)
-			spawn_text_ind(str(tresult)+succtext, ttarget.global_position)
-			#spawn_text_ind(succtext [tresult], ttarget.global_position)
+			#spawn_text_ind(str(tresult)+succtext, ttarget.global_position)
+			spawn_text_ind(succtext [tresult], ttarget.global_position)
 			#spawn_text_ind("helo",ttarget.global_position)
 		else:
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
+	return true
 
 #func gain_movement_action(target:base_character,ability:res_ability):
 	#target.gain_movement()
@@ -444,10 +450,10 @@ func attack(target:base_character,ability:res_ability):
 	
 	if !ability.keywords.has(Autoload.keywords.attack):
 		use_action(target,ability)
-		return
+		return false
 	##roll if target is hit or not
 	if ability.resource_cost>resource:
-		return
+		return false
 	attacked.emit()
 	resource-=ability.resource_cost
 	if !ability.keywords.has(Autoload.keywords.quick):
@@ -459,8 +465,10 @@ func attack(target:base_character,ability:res_ability):
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
 	for ttarget in cas:
 		#ttarget
-		var hit:Array[int]=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
+		var hit:Array[int]=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2)
 		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
+			if ttarget==null:
+				continue
 			enemy_hitted.emit()
 			var crit_bonus:int=0
 			if Util.is_crit(hit,6):
@@ -479,16 +487,17 @@ func attack(target:base_character,ability:res_ability):
 			var tdamage_dices: = await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices,ttarget.global_position)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
 			if ttarget==null:
-				return
+				continue
 			ttarget.take_damage(tdamage)
-			#spawn_hit_ind(tdamage_dices,ttarget.global_position)
+			spawn_hit_ind(tdamage_dices,ttarget.global_position)
 			if Util.dice(tdamage)>1:
 				gain_rage(1+int(tdamage/10))
 		else:
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
-		pass
+		#return false
+	return true
 	pass
 
 func take_heal(theal):

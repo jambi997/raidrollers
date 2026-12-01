@@ -25,19 +25,24 @@ func spawn_d6():
 func display_dicerolling(dices:Array[int],pos:Vector2):
 	#print(dices)
 	labelcont.hide()
-	global_position=pos
+	#global_position=pos
 	diceroller.show()
 	diceroller.dice_set.clear()
 	print(dices," dices")
 	for dface in dices:
 		var dice=DiceDef.new()
 		print("D"+str(dface))
-		dice.shape=DiceShape.new("D20")#"D"+str(dface))
+		dice.shape=DiceShape.new("D"+str(dface))
 		dice.color=Color.AQUA
 		diceroller.dice_set.append(dice)
-	diceroller.roll()
+	diceroller.set_up()
+	if Util.dice(3)==1:
+		diceroller.roll()
+	else:
+		diceroller.quick_roll()
+	#diceroller.quick_roll()
 	await diceroller.roll_finnished
-	await Util.wait_until(1)
+	await Util.wait_until(0.3)
 	print(diceroller.per_dice_result())
 	queue_free()
 	return diceroller.per_dice_result()
@@ -55,13 +60,15 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 		#var dice=DiceDef.new()
 		#dice.shape=DiceShape.new("D20")
 		#diceroller.dice_set.append(dice)
-		label.text+=str(hit)+" "
+		#label.text+=str(hit)+" "
 		val+=hit
 	#diceroller.roll()
 	#await Util.wait_until(0.1)
 	if len(hit_array)>1:
-		label.text+="= "+str(val)
-	await Util.wait_until(5)
+		#label.text+="= "+str(val)
+		pass
+	label.text+=str(val)
+	await Util.wait_until(1)
 	hide()
 	queue_free()
 
@@ -71,7 +78,7 @@ func display_text(text:String,pos:Vector2):
 	global_position=pos
 	show()
 	label.text=text
-	await Util.wait_until(2)
+	await Util.wait_until(1)
 	hide()
 	queue_free()
 # Called every frame. 'delta' is the elapsed time since the previous frame.

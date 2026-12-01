@@ -46,26 +46,40 @@ script = ExtResource("1_llwpp")
 label = NodePath("PanelContainer/Label")
 labelcont = NodePath("PanelContainer")
 diceplace = NodePath("SubViewport/DiceWorld/Diceplace")
-diceroller = NodePath("DiceRollerControl")
+diceroller = NodePath("CanvasLayer/DiceRollerControl")
 
-[node name="DiceRollerControl" type="SubViewportContainer" parent="." unique_id=1522158358]
-layout_mode = 1
-anchors_preset = 8
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1148517952]
+
+[node name="DiceRollerControl" type="SubViewportContainer" parent="CanvasLayer" unique_id=1522158358 node_paths=PackedStringArray("viewport")]
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.25
-offset_top = -34.625
-offset_right = 48.25
-offset_bottom = 34.625
+anchor_bottom = 1.0
+offset_left = -379.75
+offset_top = -135.0
+offset_right = 2152.75
+offset_bottom = 301.6665
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+stretch = true
 script = ExtResource("2_wy6um")
-roller_color = Color(0.022582028, 0.05399008, 0.016637607, 1)
-roller_size = Vector3(15, 15, 10)
+roller_color = Color(0.025840001, 0.050708726, 0.012920001, 0)
+roller_size = Vector3(35, 15, 6)
 interactive = false
+viewport = NodePath("SubViewport")
 metadata/_custom_type_script = "uid://dsiemp3pev01o"
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/DiceRollerControl" unique_id=768259847]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 3
+scaling_3d_mode = 2
+size = Vector2i(2532, 436)
+size_2d_override = Vector2i(3000, 3000)
+render_target_update_mode = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=571399990]
 visible = false
