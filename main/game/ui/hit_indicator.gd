@@ -9,6 +9,7 @@ var d6path=preload("res://main/game/ui/dices/d6.tscn")
 @export var diceroller:DiceRollerControl
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	diceroller.hide()
 	pass # Replace with function body.
 
 #func clean_dice
@@ -22,11 +23,16 @@ func spawn_d6():
 	pass
 
 func display_dicerolling(dices:Array[int],pos:Vector2):
+	#print(dices)
 	labelcont.hide()
+	global_position=pos
 	diceroller.show()
+	diceroller.dice_set.clear()
+	print(dices," dices")
 	for dface in dices:
 		var dice=DiceDef.new()
-		dice.shape=DiceShape.new("D"+str(dface))
+		print("D"+str(dface))
+		dice.shape=DiceShape.new("D20")#"D"+str(dface))
 		dice.color=Color.AQUA
 		diceroller.dice_set.append(dice)
 	diceroller.roll()
@@ -51,6 +57,7 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 		#diceroller.dice_set.append(dice)
 		label.text+=str(hit)+" "
 		val+=hit
+	#diceroller.roll()
 	#await Util.wait_until(0.1)
 	if len(hit_array)>1:
 		label.text+="= "+str(val)

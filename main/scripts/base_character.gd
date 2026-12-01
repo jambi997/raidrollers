@@ -475,10 +475,13 @@ func attack(target:base_character,ability:res_ability):
 				ttarget.add_overtime_effect(ot)
 			if ability.keywords.has(Autoload.keywords.stun):
 				target.gain_exhc(crit_bonus)
-			var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			#var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var tdamage_dices: = await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices,ttarget.global_position)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
+			if ttarget==null:
+				return
 			ttarget.take_damage(tdamage)
-			spawn_hit_ind(tdamage_dices,ttarget.global_position)
+			#spawn_hit_ind(tdamage_dices,ttarget.global_position)
 			if Util.dice(tdamage)>1:
 				gain_rage(1+int(tdamage/10))
 		else:
@@ -511,7 +514,7 @@ func death():
 	#hide()
 	rotation_degrees=90
 	dies.emit()
-	await Util.wait_until(1)
+	#await Util.wait_until(0.1)
 	if health<-max_health/2:
 		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
 		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))

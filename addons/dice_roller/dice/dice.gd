@@ -167,7 +167,7 @@ func highlight():
 	var perpendicular_direction = to_global(highlight_orientation[side]) - to_global(Vector3.ZERO)
 	highlight_face.look_at(to_global(sides[side]), perpendicular_direction)
 	#prints("side", side, "perpendicular", perpendicular_side)
-	#highlight_face.visible = true
+	highlight_face.visible = true
 
 func dehighlight() -> void:
 	highlight_face.visible = false

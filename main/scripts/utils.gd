@@ -1,7 +1,6 @@
 extends Resource
 class_name Util
 
-
 static func roll_hit(advantage:int=0,dsides=6,dices=2)->Array[int]:
 	var all_dices:Array[int]=[]
 	var calc_dices:Array[int]=[]
@@ -24,6 +23,38 @@ static func roll_hit(advantage:int=0,dsides=6,dices=2)->Array[int]:
 			calc_dices.append(tmin)
 			all_dices.erase(tmin)
 	return calc_dices
+
+static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vector2(0,0))->Array[int]:
+	var advantagous=true
+	if advantage<0:
+		advantagous=false
+		advantage*=-1
+	var hind:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
+	Autoload.current_map.add_child(hind)
+	var all_dices:Array[int]=[]
+	var calc_dices:Array[int]=[]
+	#for i in dices+advantage:
+	var tdicearr:Array[int]=[]
+	for i in advantage+dices:
+		tdicearr.append(dsides)
+	var tresult = await hind.display_dicerolling(tdicearr,tposition)
+	for res in tresult:
+		print("res ",tresult[res])
+		all_dices.append(tresult[res])
+	for i in dices:
+		if advantagous:
+			var tmax =all_dices.max()
+			calc_dices.append(tmax)
+			all_dices.erase(tmax)
+		else:
+			var tmin = all_dices.min()
+			calc_dices.append(tmin)
+			all_dices.erase(tmin)
+	hind.queue_free()
+	print(tresult)
+	return calc_dices
+	pass
+	pass
 
 static func is_crit(dices:Array[int],target=6)->bool:
 	var critted=true
