@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ds8a6u6dq1rej" path="res://main/game/ui/unit_data.gd" id="1_1i21c"]
 
+[sub_resource type="Theme" id="Theme_1i21c"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1i21c"]
 bg_color = Color(0, 0, 0, 0.735)
 border_width_left = 1
@@ -25,6 +27,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = SubResource("Theme_1i21c")
 script = ExtResource("1_1i21c")
 title = NodePath("PanelContainer/GridContainer/Label")
 data = NodePath("PanelContainer/GridContainer/Label2")
@@ -52,11 +55,9 @@ mouse_filter = 2
 
 [node name="Label" type="Label" parent="PanelContainer/GridContainer" unique_id=1849756210]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "name"
 
 [node name="Label2" type="Label" parent="PanelContainer/GridContainer" unique_id=2053814890]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "Health: 20/30
 mana: 20/40"

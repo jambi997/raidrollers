@@ -122,9 +122,9 @@ func spawn_data():
 		return
 	var datashower:base_unit_data=load("res://main/game/ui/unit_data.tscn").instantiate()
 	data=datashower
+	Autoload.ui_handler.add_child(data)
 	data.show_data(self)
-	Autoload.current_map.add_child(data)
-	
+	#Autoload.current_map.add_child(data)
 	pass
 
 func remove_data():
@@ -277,8 +277,8 @@ func set_up_char(tcs:res_entity=character_sheet):
 	if tcs.texture:
 		sprite.texture=tcs.texture
 	col_shape.scale= Vector2(tcs.size,tcs.size)
-	max_health=tcs.resilience+tcs.strength/10+character_sheet.lvl
-	#damage_bonus_dice=int(tcs.strength/10)
+	max_health=tcs.resilience+tcs.strength/10+character_sheet.lvl/2
+	damage_bonus_dice=0#int(tcs.strength/10)
 	hit_bonus_dice=int(tcs.lvl/30)#+int(tcs.dexterity/10)
 	evasion=int(tcs.dexterity/20)-(tcs.size-1)
 	armor=int(tcs.strength/50)
@@ -439,9 +439,9 @@ func use_action(target:base_character,ability:res_ability):
 		await sablon_action(target,ability,"gain_movement"," movement gained")
 	return true
 
-func calc_stat_bonus(tstat:Autoload.stats)->int:
+func calc_stat_bonus(tstat:Autoload.stats,tper=10)->int:
 	var fstat=Autoload.stats.keys()[tstat]
-	return int(character_sheet[fstat]/10)
+	return int(character_sheet[fstat]/tper)
 
 func attack(target:base_character,ability:res_ability):
 	if global_position.x>target.global_position.x:
@@ -498,6 +498,7 @@ func attack(target:base_character,ability:res_ability):
 			var tdamage = Util.calc_dice_result(tdamage_dices)
 			if ability.damage_type==Autoload.damage_types.physical:
 				tdamage-=ttarget.armor
+			tdamage+=calc_stat_bonus(ability.primary_stat)
 			print(ability.damage_type,ttarget.armor,tdamage,"damage things")
 			if ttarget==null:
 				continue

@@ -8,6 +8,5 @@ name = "Infuse"
 resource_cost = 1
 hit_bonus = 1
 primary_stat = 4
-sides = 4
 keywords = Array[int]([6])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

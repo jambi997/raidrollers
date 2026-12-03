@@ -9,11 +9,16 @@ func _ready() -> void:
 
 func show_data(trg:base_character):
 	title.text=trg.character_sheet.name
-	global_position=trg.global_position
-	if global_position.x>=0:
-		position.x+=40
+	var screen_pos=trg.get_global_transform_with_canvas().origin
+	screen_pos=screen_pos/Vector2( Autoload.root_scene.sviewport.size)*Autoload.root_scene.sviewportcontainer.size
+	#var screen_pos= trg.global_position #trg.get_global_transform_with_canvas().origin
+	screen_pos+=Autoload.root_scene.sviewportcontainer.global_position
+	global_position=screen_pos#trg.global_position
+	var diff=110
+	if trg.global_position.x>=0:
+		position.x+=diff
 	else:
-		position.x-=40
+		position.x-=diff
 	data.text="Health: "+str(trg.health)+"/"+str(trg.max_health)+"\n"
 	data.text+= Autoload.ui_handler.get_res_name(trg.character_sheet.resource_type)+": "+str(trg.resource)+"/"+str(trg.max_resource)+"\n"
 	data.text+="Armor: "+str(trg.armor)+"\nEvasion: "+str(trg.evasion)
