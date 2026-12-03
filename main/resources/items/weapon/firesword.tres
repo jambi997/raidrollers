@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://y684ht86y46l"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_lgdk3"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_3b7w8"]
+[ext_resource type="Texture2D" uid="uid://i3y22b6exony" path="res://art/weapons/sword.png" id="3_72tf4"]
+
+[sub_resource type="Resource" id="Resource_g1uj0"]
+script = ExtResource("1_lgdk3")
+name = "slash"
+hit_bonus = 1
+sides = 8
+damage_type = 1
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("2_3b7w8")
+name = "sword"
+armor = 1
+ability = SubResource("Resource_g1uj0")
+required_hand = 1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 0,
+"inteligence": 0,
+"resilience": 0,
+"strength": 5,
+"wisdom": 0
+})
+texture = ExtResource("3_72tf4")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

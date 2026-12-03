@@ -26,13 +26,14 @@ visible = false
 shape = SubResource("RectangleShape2D_1vivr")
 
 [node name="Control" type="Control" parent="." unique_id=1629301436]
-z_index = 5
+z_index = 100
 layout_mode = 3
 anchors_preset = 0
 offset_left = -15.0
 offset_top = -22.0
 offset_right = 16.0
 offset_bottom = 10.0
+mouse_filter = 1
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1820183139]
 position = Vector2(6, -3)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://ch1nq7ypstt5c"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_s53fb"]
+
+[resource]
+script = ExtResource("1_s53fb")
+name = "Rage"
+primary_stat = 4
+sides = 4
+keywords = Array[int]([6, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

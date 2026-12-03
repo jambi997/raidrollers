@@ -7,9 +7,8 @@
 [sub_resource type="Resource" id="Resource_x72vs"]
 script = ExtResource("1_x72vs")
 name = "slash"
-hit_bonus = 2
+hit_bonus = 1
 sides = 20
-crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 

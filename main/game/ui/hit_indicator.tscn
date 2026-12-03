@@ -13,80 +13,60 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8vrlf"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_llwpp"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
-material = SubResource("StandardMaterial3D_llwpp")
-top_radius = 7.4501953
-bottom_radius = 7.4501953
-height = 0.45593262
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_llwpp"]
-height = 0.45593262
-radius = 7.4501953
-
-[sub_resource type="Environment" id="Environment_llwpp"]
-
-[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label", "labelcont", "diceplace", "diceroller")]
+[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label", "labelcont", "diceroller")]
 z_index = 500
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_llwpp")
+label = NodePath("PanelContainer/Label")
+labelcont = NodePath("PanelContainer")
+diceroller = NodePath("DiceRollerControl")
+
+[node name="DiceRollerControl" type="SubViewportContainer" parent="." unique_id=1522158358 node_paths=PackedStringArray("viewport")]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -112.99997
+offset_top = -71.0
+offset_right = 633.6666
+offset_bottom = 438.99994
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-mouse_filter = 1
-script = ExtResource("1_llwpp")
-label = NodePath("PanelContainer/Label")
-labelcont = NodePath("PanelContainer")
-diceplace = NodePath("SubViewport/DiceWorld/Diceplace")
-diceroller = NodePath("CanvasLayer/DiceRollerControl")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1148517952]
-
-[node name="DiceRollerControl" type="SubViewportContainer" parent="CanvasLayer" unique_id=1522158358 node_paths=PackedStringArray("viewport")]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -379.75
-offset_top = -135.0
-offset_right = 2152.75
-offset_bottom = 301.6665
-grow_horizontal = 2
-grow_vertical = 0
 scale = Vector2(0.3, 0.3)
 stretch = true
 script = ExtResource("2_wy6um")
-roller_color = Color(0.025840001, 0.050708726, 0.012920001, 0)
-roller_size = Vector3(35, 15, 6)
+roller_color = Color(0, 0.050708726, 0, 0)
+roller_size = Vector3(25, 10, 15)
 interactive = false
 viewport = NodePath("SubViewport")
 metadata/_custom_type_script = "uid://dsiemp3pev01o"
 
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/DiceRollerControl" unique_id=768259847]
+[node name="SubViewport" type="SubViewport" parent="DiceRollerControl" unique_id=768259847]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 msaa_3d = 3
 scaling_3d_mode = 2
-size = Vector2i(2532, 436)
+size = Vector2i(746, 509)
 size_2d_override = Vector2i(3000, 3000)
 render_target_update_mode = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=571399990]
 visible = false
-scale = Vector2(0.1, 0.1)
+position = Vector2(754, 182.99998)
+scale = Vector2(-357.34042, 232.98958)
 texture = SubResource("ViewportTexture_1vivr")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=995815122]
+z_index = 100
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -104,34 +84,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_0gdd3")
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=219190141]
 layout_mode = 2
+mouse_filter = 1
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 8
 text = "2324"
 horizontal_alignment = 1
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1568238569]
-
-[node name="DiceWorld" type="Node3D" parent="SubViewport" unique_id=46095403]
-visible = false
-
-[node name="Camera3D" type="Camera3D" parent="SubViewport/DiceWorld" unique_id=953354390]
-transform = Transform3D(1, 0, 0, 0, 0.01603292, 0.9998715, 0, -0.9998715, 0.01603292, 0, 3.3512998, 0)
-current = true
-fov = 75.710754
-
-[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/DiceWorld" unique_id=419285056]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6640997, 0)
-physics_material_override = SubResource("PhysicsMaterial_8vrlf")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport/DiceWorld/StaticBody3D" unique_id=1507687808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
-mesh = SubResource("CylinderMesh_1vivr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/DiceWorld/StaticBody3D" unique_id=185242232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
-shape = SubResource("CylinderShape3D_llwpp")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/DiceWorld" unique_id=1576350359]
-environment = SubResource("Environment_llwpp")
-
-[node name="Diceplace" type="Node3D" parent="SubViewport/DiceWorld" unique_id=420127689]

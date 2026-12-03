@@ -19,7 +19,7 @@ enum keywords {
 	###turn ends after its used
 	slow=3,
 	teleport=4,
-	#stealth=5,
+	stealth=5,
 	res_regeneration=6,
 	gain_movement=7,
 	stun=8
@@ -29,6 +29,16 @@ enum keywords {
 	#holy,
 	#lifesteal,
 	#armor,
+	
+}
+
+enum damage_types {
+	physical=0,
+	fire=1,
+	ice=2,
+	poison=3,
+	holy=4,
+	darkness,
 	
 }
 
@@ -49,6 +59,8 @@ func save_party():
 		ResourceSaver.save(Autoload.warband,"user://warband1.tres")
 	if Autoload.current_adventure!=null:
 		ResourceSaver.save(Autoload.current_adventure,"user://adventure1.tres")
+	if Autoload.current_dungeon!=null:
+		ResourceSaver.save(Autoload.current_dungeon,"user://dungeon1.tres")
 	pass
 func load_party():
 	if ResourceLoader.exists("user://warband1.tres"):
@@ -56,6 +68,8 @@ func load_party():
 		print(warband)
 	if ResourceLoader.exists("user://adventure1.tres"):
 		current_adventure=load("user://adventure1.tres")
+	if ResourceLoader.exists("user://dungeon1.tres"):
+		current_dungeon=load("user://dungeon1.tres")
 
 enum stats {
 	strength,

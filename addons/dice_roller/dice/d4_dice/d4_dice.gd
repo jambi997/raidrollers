@@ -45,3 +45,4 @@ func _ready():
 	hlinstance.position.y = hlmesh.size.y / 6.0
 	super()
 	mass = mass / 4 # tetraedron is a qu artrof a cube
+	scale*=1.5

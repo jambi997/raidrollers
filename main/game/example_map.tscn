@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_nmh4i"]
 [ext_resource type="Texture2D" uid="uid://cdvlflyfqus8k" path="res://art/tilemarkers.png" id="3_nmh4i"]
 [ext_resource type="Resource" uid="uid://dtrmvih2qpnps" path="res://main/resources/units/warrior.tres" id="3_pvhw7"]
-[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="4_pvhw7"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblins/goblin.tres" id="4_pvhw7"]
 [ext_resource type="Resource" uid="uid://d4i1f6fuy5ckg" path="res://main/resources/units/barbarian.tres" id="4_y0o5j"]
 [ext_resource type="Resource" uid="uid://ccd6l3xn5ubh0" path="res://main/resources/units/ranger.tres" id="5_kovxv"]
 [ext_resource type="Resource" uid="uid://bjrdywv84ndnw" path="res://main/resources/units/mage.tres" id="6_qh0nh"]
 [ext_resource type="Resource" uid="uid://bwd74ac084k34" path="res://main/resources/units/priest.tres" id="7_1dqmc"]
-[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblin_boss.tres" id="7_k4eyx"]
+[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblins/goblin_boss.tres" id="7_k4eyx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f3nnj"]
 texture = ExtResource("1_lwlkd")

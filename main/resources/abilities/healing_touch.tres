@@ -6,7 +6,7 @@
 script = ExtResource("1_oam8f")
 name = "Healing touch"
 damage_bonus = -1
-primary_stat = 3
+primary_stat = 4
 sides = 4
 crit_bonus_dice = 2
 keywords = Array[int]([1, 3])

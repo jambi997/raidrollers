@@ -5,11 +5,16 @@
 [ext_resource type="Script" uid="uid://5v7s24p5woup" path="res://addons/dice_roller/dice/d4_dice/d4_dice.gd" id="2_yq2ad"]
 [ext_resource type="Shape3D" uid="uid://dq88br5weip8v" path="res://addons/dice_roller/dice/d4_dice/d4_bb.tres" id="3_5pswj"]
 [ext_resource type="Material" uid="uid://df72api08qe5j" path="res://addons/dice_roller/dice/highlight_material.tres" id="5_oqvjk"]
+[ext_resource type="Material" uid="uid://bnftce1gwphdn" path="res://main/misc/dicehighlight.tres" id="5_wsyur"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bvci"]
 albedo_texture = ExtResource("2_1icuy")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxnbn"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_2fstw"]
+material = ExtResource("5_wsyur")
+size = Vector3(3, 2.6, 0.3)
 
 [sub_resource type="PrismMesh" id="PrismMesh_ab1tp"]
 size = Vector3(3, 2.6, 0.3)
@@ -27,7 +32,13 @@ shape = ExtResource("3_5pswj")
 [node name="FaceHighligth" type="Node3D" parent="." index="2" unique_id=2056902191]
 
 [node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=1658466646]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0.333)
+mesh = SubResource("PrismMesh_2fstw")
+skeleton = NodePath("../..")
+
+[node name="Mesh2" type="MeshInstance3D" parent="FaceHighligth" index="1" unique_id=1418579275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.333)
+visible = false
 material_override = ExtResource("5_oqvjk")
 mesh = SubResource("PrismMesh_ab1tp")
 skeleton = NodePath("../..")

@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://yv0jpt1hbrib" path="res://main/resources/dungeons/room.gd" id="1_j60gt"]
 [ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="1_np8si"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_4b75a"]
-[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblin_boss.tres" id="3_coeo2"]
-[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="3_mtlpt"]
+[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblins/goblin_boss.tres" id="3_coeo2"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblins/goblin.tres" id="3_mtlpt"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_37tf7"]
-[ext_resource type="Resource" uid="uid://efk8f18st4go" path="res://main/resources/units/goblin_bowman.tres" id="4_coeo2"]
+[ext_resource type="Resource" uid="uid://efk8f18st4go" path="res://main/resources/units/goblins/goblin_bowman.tres" id="4_coeo2"]
 [ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="5_ieta1"]
-[ext_resource type="Resource" uid="uid://drke1h2ohvrj6" path="res://main/resources/units/goblin_shaman.tres" id="6_4ssn6"]
+[ext_resource type="Resource" uid="uid://drke1h2ohvrj6" path="res://main/resources/units/goblins/goblin_shaman.tres" id="6_4ssn6"]
 [ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="6_pryal"]
 [ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="7_psool"]
 [ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="8_r5ae0"]
@@ -57,17 +57,10 @@ enemies = Array[ExtResource("2_4b75a")]([ExtResource("4_coeo2"), ExtResource("4_
 xp = 5
 metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
-[sub_resource type="Resource" id="Resource_r5ae0"]
-script = ExtResource("1_j60gt")
-scene = "uid://dym0shyse7kde"
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt")])
-xp = 10
-metadata/_custom_type_script = "uid://yv0jpt1hbrib"
-
 [resource]
 script = ExtResource("1_np8si")
-rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool"), SubResource("Resource_r5ae0")])
+rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool")])
 boss_rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_ieta1"), SubResource("Resource_mu608")])
 final_boss_room = SubResource("Resource_pryal")
-deepness = 10
+deepness = 5
 metadata/_custom_type_script = "uid://dlnnnbfywg51v"

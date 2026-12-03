@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_xgrqm")
 name = "Thoga"
-evasion = 1
+evasion = 2
 requirement = Dictionary[String, int]({
 "charisma": 0,
 "dexterity": 15,

@@ -7,7 +7,6 @@
 script = ExtResource("1_mx8ia")
 name = "Leather Armor"
 armor = 1
-evasion = 1
 requirement = Dictionary[String, int]({
 "charisma": 0,
 "dexterity": 15,

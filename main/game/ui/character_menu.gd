@@ -38,7 +38,7 @@ func clean():
 		char.queue_free()
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("inventory") and Autoload.current_dungeon!=null:
+	if Input.is_action_pressed("inventory") and Autoload.current_map!=null:
 		visible=!visible
 
 #func present_ability_options(char:res_entity):
@@ -62,7 +62,7 @@ func add_new_character():
 	new_char_sheet.body="res://main/game/units/heroes/human.tscn"
 	var rand_class=classes.pick_random()
 	classes.erase(rand_class)
-	new_char_sheet.cclass= load(rand_class).duplicate(true)
+	new_char_sheet.cclass= load(rand_class)#.duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
 	new_char_sheet.atribute_point=5
 	new_char_sheet.skill_point=1
@@ -111,4 +111,7 @@ func _on_visibility_changed() -> void:
 		clean()
 		if Autoload.warband!=null:
 			display_warband()
+	else:
+		clean()
+		pass
 	pass # Replace with function body.

@@ -8,9 +8,8 @@
 script = ExtResource("1_krvsa")
 name = "axe slash"
 hit_bonus = 1
-damage_bonus = 1
-sides = 12
-keywords = Array[int]([0, 3])
+dices = 2
+sides = 10
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]

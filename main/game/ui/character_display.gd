@@ -15,6 +15,21 @@ func clean():
 		for grandkids in kids.get_children():
 			grandkids.queue_free()
 
+func get_available_abilitites(char:res_entity):
+	var tclass:res_class=load(char.cclass.resource_path)
+	print("ho ",char.cclass.resource_path," hey")
+	var bchar:base_character=charmarker.get_children().pick_random()
+	var return_abs:Array[res_ability]
+	for tability in tclass.ability_pool:
+		if tability.resource_cost<=bchar.max_resource:
+			var hasability=false
+			for tability2 in char.abilities:
+				if tability2.name==tability.name:
+					hasability=true
+			if !hasability:
+				return_abs.append(tability)
+	return return_abs
+
 func select_ability(ta:res_ability,char:res_entity):
 	var selected_ability=ta #abilities.pick_random()
 	char.cclass.ability_pool.erase(selected_ability)
@@ -29,7 +44,8 @@ func select_ability(ta:res_ability,char:res_entity):
 
 func present_ability_options(char:res_entity):
 	var abilities=[]
-	var abpool=char.cclass.ability_pool.duplicate()
+	#var abpool=char.cclass.ability_pool.duplicate()
+	var abpool=get_available_abilitites(char)
 	ability_selector_container.show()
 	Autoload.blockesc=true
 	#for i in 3:
@@ -51,6 +67,7 @@ func add_attr_button(tname:String,charsheet:res_entity):
 	button.text="+"
 	button.custom_maximum_size.y=15
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.mouse_filter=Control.MOUSE_FILTER_PASS
 	button.pressed.connect(charsheet.gain_stat_from_apoint.bind(tname))
 	button.pressed.connect(display_character.bind(charsheet))
 	return button
@@ -67,7 +84,7 @@ func display_character(charsheet:res_entity):
 		ability_select_button.hide()
 	char.set_up_char(charsheet)
 	charmarker.add_child(char)
-	var charname=Label.new()
+	var charname:=Label.new()
 	charname.text=charsheet.name
 	if charsheet.cclass!=null:
 		charname.text+="\n"+charsheet.cclass.name

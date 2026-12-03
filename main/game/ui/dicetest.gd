@@ -19,7 +19,7 @@ func set_up_dice():
 	#dice_roller_control=DiceRollerControl.new()
 	dice_roller_control.position=olcontr.position
 	dice_roller_control.dice_set.clear()
-	for dface in [4,12,20,6]:
+	for dface in [4,12,20,6,8,12,10,"10x10"]:
 		var dice=DiceDef.new()
 		print("D"+str(dface))
 		dice.shape=DiceShape.new("D"+str(dface))

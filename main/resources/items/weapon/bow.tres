@@ -8,11 +8,9 @@
 script = ExtResource("1_ubdt5")
 name = "shoot"
 resource_cost = 1
-damage_bonus = -1
 range = 7
 primary_stat = 1
-dices = 2
-sides = 4
+sides = 12
 crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

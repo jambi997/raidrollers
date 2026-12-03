@@ -4,6 +4,10 @@ func activation_start():
 	super.activation_start()
 	return true
 	
+func _ready() -> void:
+	super._ready()
+	sprite.modulate.r+=randf_range(-0.01,0.01)
+	
 func smart_ability_use(ab:res_ability):
 	if ab==null:
 		return false
@@ -50,6 +54,10 @@ func turn_actions():
 	await smart_ability_use(ab)
 	ab =get_available_abilities().pick_random()
 	await smart_ability_use(ab)
+	#if movement>0: #and !Autoload.current_map.get_target_in_range(global_position,ab.range,1):
+		#target=map.get_allies().pick_random()
+		#path = map.calc_path_macro(global_position,target.global_position,self)
+		#await map.walk_path(path,self)
 	#targets=Autoload.current_map.get_target_in_range(global_position,1,1)
 	#if len(targets)>0:
 		#attack(targets.pick_random(),get_available_abilities().pick_random())

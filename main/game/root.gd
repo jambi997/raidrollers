@@ -34,6 +34,14 @@ func go_next_room():
 	Autoload.ui_handler.start_new_round()
 	pass
 
+func load_room(room:res_room):
+	#var room:res_room =Autoload.current_dungeon.move_deeper()
+	if room==null:
+		return
+	var troomi:base_map=load(room.scene).instantiate()
+	troomi.room_enemies=room.enemies
+	game_layer.add_child(troomi)
+	Autoload.ui_handler.start_new_round()
 
 func _on_tree_exiting() -> void:
 	Autoload.save_party()

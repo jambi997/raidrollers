@@ -6,10 +6,9 @@
 
 [sub_resource type="Resource" id="Resource_3oxvn"]
 script = ExtResource("1_ktrsq")
-name = "Sneak attack"
+name = "Knife slash"
 primary_stat = 1
-sides = 4
-crit_bonus_dice = 3
+crit_bonus_dice = 2
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 

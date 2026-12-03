@@ -25,7 +25,7 @@ func _input(event: InputEvent) -> void:
 			return
 		if !visible:
 			#if Autoload.character_menu.
-			if Autoload.current_dungeon!=null and Autoload.character_menu.visible:
+			if Autoload.current_map!=null and Autoload.character_menu.visible:
 				Autoload.character_menu.hide()
 				return
 			Autoload.character_menu.hide()
@@ -66,7 +66,15 @@ func _on_visibility_changed() -> void:
 
 
 func _on_continue_pressed() -> void:
-	Autoload.next_dungeon()
+	if Autoload.current_map!=null:
+		hide()
+		return
+	if Autoload.current_dungeon==null:
+		Autoload.next_dungeon()
+		hide()
+		return
+	Autoload.current_dungeon.player_pos-=1
+	Autoload.root_scene.go_next_room()
 	hide()
 	pass # Replace with function body.
 

@@ -9,7 +9,7 @@ var highlight_orientation = {}
 
 const dice_size := 2.0
 const dice_density := 10.0
-const ANGULAR_VELOCITY_THRESHOLD := 10.
+const ANGULAR_VELOCITY_THRESHOLD := 20.
 const LINEAR_VELOCITY_THRESHOLD := 0.2 * dice_size
 ## If the center of the dice stops above this elevation it is considered mounted
 const mounted_elevation = 0.8 * dice_size
@@ -76,7 +76,7 @@ func roll():
 	lock_rotation = false
 	roll_time = 0
 	rolling = true
-	var timpulse=1
+	var timpulse=2
 	apply_torque_impulse( mass * TAU * Vector3(
 		randf_range(-timpulse,+timpulse), 0, randf_range(-timpulse,+timpulse)
 	))
@@ -87,9 +87,10 @@ func roll():
 
 func shake(reason: String):
 	"""Move a bad rolled dice"""
+	#show_face()
 	#print("Dice {0}: Reshaking {1}".format([name, reason]))
 	apply_impulse(
-		mass * 10. * Vector3(0,1,0),
+		mass * 2. * Vector3(0,1,0),
 		dice_size * Vector3(randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)),
 	)
 
@@ -107,10 +108,12 @@ func _process(_delta):
 		return
 	# Almost stopped but...
 	if position.y > mounted_elevation:
-		return shake("mounted")
+		#return shake("mounted")
+		pass
 	var side = upper_side()
 	if side == null:
 		return shake("tilted")
+		pass
 
 	#print("Dice %s solved [%s] - %.02fs"%([name, side, roll_time]))
 	freeze = true

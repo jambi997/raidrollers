@@ -24,6 +24,7 @@ func purge_abilities():
 
 func win():
 	print("game won")
+	Autoload.save_party()
 	Autoload.warband.gain_items(Autoload.current_dungeon.current_room.get_reward_loot())
 	Autoload.warband.distribute_xp(Autoload.current_dungeon.current_room.get_reward_xp())
 	await Util.wait_until(1)
@@ -33,6 +34,7 @@ func win():
 	pass
 
 func lose():
+	Autoload.save_party()
 	#await Util.wait_until(1)
 	Autoload.current_dungeon=null
 	Autoload.current_map.queue_free()
@@ -86,7 +88,8 @@ func round_end():
 	pass
 	
 func start_new_round():
-	monster_turn()
+	#monster_turn()
+	player_turn()
 	
 func wpath():
 	if current_char==null or current_playing==2:
@@ -156,7 +159,7 @@ func select_target(trg:base_character,force=false):
 			await current_char.attack(trg,current_ability)
 			spawn_data(current_char)
 			#select_target(current_char,true)
-			if current_ability.keywords.has(Autoload.keywords.slow):
+			if current_ability!=null and (current_ability.keywords.has(Autoload.keywords.slow)or (current_char.action_used and current_char.quick_action_used)):
 				_on_button_pressed()
 			Autoload.current_map.clear_markers()
 			if Autoload.current_map.check_for_clear_room():

@@ -46,6 +46,7 @@ text = "infoas dasd asdas dasdasdadsa"
 
 [node name="Button" type="Button" parent="GridContainer" unique_id=790657002]
 layout_mode = 2
+mouse_filter = 1
 text = "Select"
 
 [connection signal="pressed" from="GridContainer/Button" to="." method="_on_button_pressed"]

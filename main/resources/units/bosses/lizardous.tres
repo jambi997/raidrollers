@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="Resource_dfhvp"]
 script = ExtResource("1_jrgm7")
 name = "claw"
+hit_bonus = -1
 primary_stat = 1
 keywords = Array[int]([0, 2])
 overtime_effect = "uid://cax3vxd26klub"
@@ -18,7 +19,8 @@ script = ExtResource("1_jrgm7")
 name = "maul"
 resource_cost = 4
 hit_bonus = 2
-dices = 4
+dices = 2
+crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -47,9 +49,9 @@ name = "Lizardous"
 cclass = ExtResource("2_wxjg0")
 abilities = Array[ExtResource("1_jrgm7")]([SubResource("Resource_dfhvp"), SubResource("Resource_m8xn1"), SubResource("Resource_wxjg0"), SubResource("Resource_ochf1")])
 lvl = 20
-strength = 20
+strength = 15
 dexterity = 10
-resilience = 40
+resilience = 30
 size = 2
 body = "uid://dac66oh6a8ccq"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

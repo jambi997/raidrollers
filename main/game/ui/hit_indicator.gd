@@ -22,10 +22,11 @@ func spawn_d6():
 	diceplace.add_child(d6)
 	pass
 
-func display_dicerolling(dices:Array[int],pos:Vector2):
+func display_dicerolling(dices:Array[int],pos:Vector2,speed=1):
 	#print(dices)
 	labelcont.hide()
-	#global_position=pos
+	global_position=pos
+	#position.y-=30
 	diceroller.show()
 	diceroller.dice_set.clear()
 	print(dices," dices")
@@ -33,10 +34,10 @@ func display_dicerolling(dices:Array[int],pos:Vector2):
 		var dice=DiceDef.new()
 		print("D"+str(dface))
 		dice.shape=DiceShape.new("D"+str(dface))
-		dice.color=Color.AQUA
+		dice.color=Color.LIGHT_GRAY
 		diceroller.dice_set.append(dice)
 	diceroller.set_up()
-	if Util.dice(3)==1:
+	if speed==1:
 		diceroller.roll()
 	else:
 		diceroller.quick_roll()
@@ -52,6 +53,7 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
 	#rotation_degrees+=randi_range(-10,10)
 	show()
+	labelcont.show()
 	diceroller.hide()
 	label.text=""
 	var val=0
@@ -73,6 +75,7 @@ func display_hit(hit_array:Array[int],pos:Vector2):
 	queue_free()
 
 func display_text(text:String,pos:Vector2):
+	labelcont.show()
 	global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
 	#rotation_degrees+=randi_range(-10,10)
 	global_position=pos

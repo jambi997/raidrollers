@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dac66oh6a8ccq"]
 
-[ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/heroes/goblin.gd" id="1_m8xn1"]
+[ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/mobs/goblin.gd" id="1_m8xn1"]
 [ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/bosses/lizardous.tres" id="2_m8xn1"]
 [ext_resource type="Texture2D" uid="uid://b5ckqokpsdp28" path="res://art/lizardmonster.png" id="3_m8xn1"]
 
@@ -14,7 +14,7 @@ character_sheet = ExtResource("2_m8xn1")
 col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
 sprite = NodePath("Sprite2D")
-max_exhaust_count = 5
+max_exhaust_count = 4
 wmarkers = [NodePath("Marker2D"), NodePath("Marker2D2")]
 passives = NodePath("Passives")
 metadata/_custom_type_script = "uid://jed5uxrpacod"

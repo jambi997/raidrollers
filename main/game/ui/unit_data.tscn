@@ -24,7 +24,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 script = ExtResource("1_1i21c")
 title = NodePath("PanelContainer/GridContainer/Label")
 data = NodePath("PanelContainer/GridContainer/Label2")
@@ -42,12 +42,13 @@ offset_right = 22.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1i21c")
 
 [node name="GridContainer" type="GridContainer" parent="PanelContainer" unique_id=1866422205]
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="PanelContainer/GridContainer" unique_id=1849756210]
 layout_mode = 2

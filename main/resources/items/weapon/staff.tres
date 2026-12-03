@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="Resource_m7xl4"]
 script = ExtResource("1_m7xl4")
 name = "hit"
-hit_bonus = 1
 primary_stat = 1
+dices = 2
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]

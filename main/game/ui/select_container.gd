@@ -19,7 +19,8 @@ func display_ability_selector(tability:res_ability,tchar:res_entity):
 		text.text+="radious: "+str(tability.radious)+"\n"
 	if tability.resource_cost>0:
 		text.text+="cost: "+str(tability.resource_cost) +"\n"
-	text.text+="hit dice +"+str(tability.hit_bonus)+"\n"
+	if tability.hit_bonus!=0:
+		text.text+="hit dice +"+str(tability.hit_bonus)+"\n"
 	text.text+="attack dice: "+str(tability.dices)+"d"+str(tability.sides)
 	if tability.damage_bonus>0:
 		text.text +=" + "+str(tability.damage_bonus)+"d"+str(tability.sides)

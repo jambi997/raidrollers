@@ -8,7 +8,6 @@
 script = ExtResource("1_s02jj")
 name = "shield bash"
 primary_stat = 2
-sides = 4
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 

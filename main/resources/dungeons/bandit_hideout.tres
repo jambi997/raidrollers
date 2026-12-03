@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="res_dungeon" format=3 uid="uid://djqc3p85uctm3"]
+
+[ext_resource type="Script" uid="uid://yv0jpt1hbrib" path="res://main/resources/dungeons/room.gd" id="1_121qk"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_4f3xk"]
+[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblins/goblin_boss.tres" id="3_ds3u6"]
+[ext_resource type="Resource" uid="uid://dfgim23a22oin" path="res://main/resources/units/bandits/bandit_assassin.tres" id="3_j5fsn"]
+[ext_resource type="Resource" uid="uid://6mvbayjsjm4t" path="res://main/resources/units/bandits/bandit.tres" id="4_70t54"]
+[ext_resource type="Resource" uid="uid://drke1h2ohvrj6" path="res://main/resources/units/goblins/goblin_shaman.tres" id="4_idcew"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="5_h58l2"]
+[ext_resource type="Resource" uid="uid://hnbxqkogbcnq" path="res://main/resources/units/bandits/bandit_barbarian.tres" id="6_j5fsn"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="6_qbddi"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="7_10s6e"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="8_3thtj"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="9_cpcnb"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblins/goblin.tres" id="13_evg4x"]
+[ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="14_t0t5o"]
+
+[sub_resource type="Resource" id="Resource_121qk"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("3_j5fsn"), ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("6_j5fsn")])
+loot_amount = 1
+xp = 20
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_j5fsn"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("6_j5fsn"), ExtResource("3_ds3u6"), ExtResource("4_idcew"), ExtResource("4_idcew")])
+loot_amount = 1
+xp = 20
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_pryal"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("6_j5fsn"), ExtResource("3_j5fsn"), ExtResource("4_70t54"), ExtResource("3_j5fsn"), ExtResource("6_j5fsn"), ExtResource("3_j5fsn")])
+loot = Array[ExtResource("5_h58l2")]([ExtResource("6_qbddi"), ExtResource("7_10s6e"), ExtResource("8_3thtj"), ExtResource("9_cpcnb")])
+loot_amount = 1
+xp = 50
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_70t54"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("4_70t54")])
+xp = 10
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_1wgbx"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("3_j5fsn"), ExtResource("3_j5fsn"), ExtResource("4_70t54"), ExtResource("4_70t54")])
+xp = 10
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_4f3xk"]
+script = ExtResource("1_121qk")
+enemies = Array[ExtResource("2_4f3xk")]([ExtResource("13_evg4x"), ExtResource("4_70t54"), ExtResource("4_70t54"), ExtResource("13_evg4x"), ExtResource("13_evg4x"), ExtResource("13_evg4x"), ExtResource("13_evg4x")])
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[resource]
+script = ExtResource("14_t0t5o")
+rooms = Array[ExtResource("1_121qk")]([SubResource("Resource_70t54"), SubResource("Resource_1wgbx"), SubResource("Resource_4f3xk")])
+boss_rooms = Array[ExtResource("1_121qk")]([SubResource("Resource_121qk"), SubResource("Resource_j5fsn")])
+final_boss_room = SubResource("Resource_pryal")
+deepness = 10
+metadata/_custom_type_script = "uid://dlnnnbfywg51v"

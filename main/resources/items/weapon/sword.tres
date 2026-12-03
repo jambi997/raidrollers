@@ -7,13 +7,13 @@
 [sub_resource type="Resource" id="Resource_g1uj0"]
 script = ExtResource("1_tfoe4")
 name = "slash"
-hit_bonus = 1
-sides = 8
+sides = 12
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]
 script = ExtResource("1_8csol")
 name = "sword"
+armor = 1
 ability = SubResource("Resource_g1uj0")
 required_hand = 1
 requirement = Dictionary[String, int]({

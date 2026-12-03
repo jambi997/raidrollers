@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_55uqr")
 name = "Word of Doom"
-resource_cost = 4
-hit_bonus = 3
+resource_cost = 5
+hit_bonus = 2
 damage_bonus = -1
 range = 36
 primary_stat = 4

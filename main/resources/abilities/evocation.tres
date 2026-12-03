@@ -8,5 +8,6 @@ name = "evocation"
 hit_bonus = 1
 range = 0
 primary_stat = 4
+sides = 8
 keywords = Array[int]([6, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

@@ -17,14 +17,12 @@
 script = ExtResource("1_4px2b")
 name = "Gods Fire"
 resource_cost = 3
-hit_bonus = 2
-range = 10
 primary_stat = 5
-overtime_effect = "uid://b406aqsge1yhq"
-radious = 30
-dices = 2
+radious = 6
 sides = 4
+damage_type = 1
 keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_suol4"]

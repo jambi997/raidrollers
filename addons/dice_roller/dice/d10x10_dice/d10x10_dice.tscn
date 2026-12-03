@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://dqpuvv2b7bh45"]
+[gd_scene format=3 uid="uid://dqpuvv2b7bh45"]
 
 [ext_resource type="PackedScene" uid="uid://rqxyk2x0ijet" path="res://addons/dice_roller/dice/d10_dice/d10.glb" id="1_ddrfd"]
 [ext_resource type="Script" uid="uid://bs6iho2avnsqr" path="res://addons/dice_roller/dice/d10x10_dice/d10x10_dice.gd" id="2_p302q"]
 [ext_resource type="Texture2D" uid="uid://sry3ys55ayhh" path="res://addons/dice_roller/dice/d10x10_dice/d10x10-texture.png" id="3_65h65"]
+[ext_resource type="Material" uid="uid://bnftce1gwphdn" path="res://main/misc/dicehighlight.tres" id="4_jif76"]
 [ext_resource type="Material" uid="uid://df72api08qe5j" path="res://addons/dice_roller/dice/highlight_material.tres" id="4_t7plm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr3pl"]
@@ -13,20 +14,26 @@ points = PackedVector3Array(-0.225261, -0.0269682, -0.777325, 0.0448571, 0, 0.80
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_flf8q"]
 
-[node name="d10x10" instance=ExtResource("1_ddrfd")]
+[node name="d10x10" unique_id=1117488618 instance=ExtResource("1_ddrfd")]
 script = ExtResource("2_p302q")
 
-[node name="DiceMesh" parent="." index="0"]
+[node name="DiceMesh" parent="." index="0" unique_id=1985944596]
 transform = Transform3D(1.571, 0, 0, 0, 1.571, 0, 0, 0, 1.571, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_vr3pl")
 
-[node name="Collider" type="CollisionShape3D" parent="." index="1"]
+[node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=632257188]
 transform = Transform3D(1.57, 0, 0, 0, 1.57, 0, 0, 0, 1.57, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_8eeak")
 
-[node name="FaceHighligth" type="Node3D" parent="." index="2"]
+[node name="FaceHighligth" type="Node3D" parent="." index="2" unique_id=1356800314]
 
-[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0"]
+[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=212143710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.8)
+material_override = ExtResource("4_jif76")
+ignore_occlusion_culling = true
+mesh = SubResource("ArrayMesh_flf8q")
+
+[node name="Mesh2" type="MeshInstance3D" parent="FaceHighligth" index="1" unique_id=1504851546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.8)
 material_override = ExtResource("4_t7plm")
 ignore_occlusion_culling = true

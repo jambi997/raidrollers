@@ -13,6 +13,7 @@ class_name res_ability
 @export var dices:int=1
 @export var sides:int=6
 @export var crit_bonus_dice=1
+@export var damage_type:Autoload.damage_types=0
 @export var keywords:Array[Autoload.keywords]=[0]
 @export_file("*.tscn") var overtime_effect=""
 @export_file("*.tscn") var summonable=""

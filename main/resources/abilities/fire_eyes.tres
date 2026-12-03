@@ -6,10 +6,10 @@
 script = ExtResource("1_ygiy1")
 name = "Fire Eyes"
 resource_cost = 1
-hit_bonus = 2
+hit_bonus = 1
 damage_bonus = -1
 range = 8
 primary_stat = 4
 sides = 12
-crit_bonus_dice = 3
+crit_bonus_dice = 2
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
