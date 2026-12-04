@@ -69,6 +69,15 @@ func player_turn():
 	#Autoload.current_map.turn()
 	pass
 
+func check_end_counditions():
+	if Autoload.current_map.check_for_clear_room():
+		win()
+		return true
+	if Autoload.current_map.check_for_player_lost():
+		lose()
+		return true
+	return false
+
 func monster_turn():
 	if Autoload.current_map==null:
 		return
@@ -84,7 +93,9 @@ func monster_turn():
 	pass
 	
 func round_end():
-	Autoload.current_map.round_ends()
+	await Autoload.current_map.round_ends()
+	if check_end_counditions():
+		return
 	#player_turn()
 	start_new_round()
 	pass

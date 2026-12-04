@@ -38,7 +38,7 @@ enum damage_types {
 	ice=2,
 	poison=3,
 	holy=4,
-	darkness=5,
+	dark=5,
 	bleed=6
 }
 

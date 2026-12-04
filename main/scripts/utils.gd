@@ -30,7 +30,8 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 		advantagous=false
 		advantage*=-1
 	var hind:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
-	Autoload.current_map.add_child(hind)
+	if Autoload.current_map!=null:
+		Autoload.current_map.add_child(hind)
 	var all_dices:Array[int]=[]
 	var calc_dices:Array[int]=[]
 	#for i in dices+advantage:

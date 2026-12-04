@@ -50,15 +50,18 @@ var roller: DiceRoller = null
 @export var viewport: SubViewport = null
 
 func _init():
-	# Expand the viewport to cover the control
 	stretch = true
+	pass
+	# Expand the viewport to cover the control
+func _ready():
+	#set_up()
+	pass
 
-#func _ready():
 func set_up():
 	if viewport==null:
 		viewport = SubViewport.new()
 	#viewport.size*=5
-	add_child(viewport)
+		add_child(viewport)
 	roller = dice_roller_scene.instantiate()
 	viewport.add_child(roller)
 	roller.roll_finnished.connect(

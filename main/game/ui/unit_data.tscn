@@ -16,7 +16,7 @@ expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
-[node name="UnitData" type="Control" unique_id=1851217287 node_paths=PackedStringArray("title", "data")]
+[node name="UnitData" type="Control" unique_id=1851217287 node_paths=PackedStringArray("title", "data", "stats1", "stats2")]
 z_index = 100
 layout_mode = 3
 anchors_preset = 8
@@ -31,6 +31,8 @@ theme = SubResource("Theme_1i21c")
 script = ExtResource("1_1i21c")
 title = NodePath("PanelContainer/GridContainer/Label")
 data = NodePath("PanelContainer/GridContainer/Label2")
+stats1 = NodePath("PanelContainer/GridContainer/GridContainer/Label")
+stats2 = NodePath("PanelContainer/GridContainer/GridContainer/Label2")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1793006327]
 layout_mode = 1
@@ -39,10 +41,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -20.0
-offset_right = 22.0
-offset_bottom = 20.0
+offset_left = -68.5
+offset_top = -104.5
+offset_right = 91.5
+offset_bottom = 78.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -61,3 +63,28 @@ text = "name"
 layout_mode = 2
 text = "Health: 20/30
 mana: 20/40"
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/GridContainer" unique_id=255050035]
+clip_contents = true
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/GridContainer" unique_id=1108740441]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Physical: 20
+Fire:
+Ice:
+Posion:"
+autowrap_trim_flags = 0
+
+[node name="Label2" type="Label" parent="PanelContainer/GridContainer/GridContainer" unique_id=1950385212]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Holy: 15
+Dark: 20
+Bleed:"
+horizontal_alignment = 3
+autowrap_trim_flags = 0

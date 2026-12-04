@@ -62,7 +62,8 @@ resistances = Dictionary[int, int]({
 2: 3,
 3: 6,
 4: 0,
-5: 0
+5: 0,
+6: 0
 })
 body = "uid://dac66oh6a8ccq"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

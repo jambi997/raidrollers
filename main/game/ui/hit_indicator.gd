@@ -4,7 +4,7 @@ class_name base_hit_indicator
 @export var label:Label
 @export var labelcont:PanelContainer
 #@export var diceworld:Node3D
-@export var diceplace:Node3D
+#@export var diceplace:Node3D
 var d6path=preload("res://main/game/ui/dices/d6.tscn")
 @export var diceroller:DiceRollerControl
 # Called when the node enters the scene tree for the first time.
@@ -14,13 +14,13 @@ func _ready() -> void:
 
 #func clean_dice
 
-func spawn_d6():
-	var d6:base_d6=d6path.instantiate().duplicate()
-	var spawnpos:float=3
-	d6.global_position.x+=randf_range(-spawnpos,spawnpos)
-	d6.global_position.z+=randf_range(-spawnpos,spawnpos)
-	diceplace.add_child(d6)
-	pass
+#func spawn_d6():
+	#var d6:base_d6=d6path.instantiate().duplicate()
+	#var spawnpos:float=3
+	#d6.global_position.x+=randf_range(-spawnpos,spawnpos)
+	#d6.global_position.z+=randf_range(-spawnpos,spawnpos)
+	#diceplace.add_child(d6)
+	#pass
 
 func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.damage_types=0):
 	#print(dices)
@@ -37,17 +37,17 @@ func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.dam
 		if dtype==Autoload.damage_types.physical:
 			dice.color=Color.LIGHT_GRAY
 		if dtype==Autoload.damage_types.fire:
-			dice.color=Color.RED
+			dice.color=Color.CRIMSON
 		if dtype==Autoload.damage_types.ice:
 			dice.color=Color.SKY_BLUE
 		if dtype==Autoload.damage_types.poison:
 			dice.color=Color.PALE_GREEN
 		if dtype==Autoload.damage_types.holy:
-			dice.color=Color.YELLOW
-		if dtype==Autoload.damage_types.darkness:
+			dice.color=Color.GOLD
+		if dtype==Autoload.damage_types.dark:
 			dice.color=Color.MEDIUM_PURPLE
 		if dtype==Autoload.damage_types.bleed:
-			dice.color=Color.CRIMSON
+			dice.color=Color.MEDIUM_VIOLET_RED
 		diceroller.dice_set.append(dice)
 	diceroller.set_up()
 	if speed==1:

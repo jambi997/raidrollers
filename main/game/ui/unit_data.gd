@@ -3,6 +3,9 @@ class_name base_unit_data
 
 @export var title:Label
 @export var data:Label
+@export var stats1:Label
+@export var stats2:Label
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -14,7 +17,7 @@ func show_data(trg:base_character):
 	#var screen_pos= trg.global_position #trg.get_global_transform_with_canvas().origin
 	screen_pos+=Autoload.root_scene.sviewportcontainer.global_position
 	global_position=screen_pos#trg.global_position
-	var diff=110
+	var diff=120
 	if trg.global_position.x>=0:
 		position.x+=diff
 	else:
@@ -23,9 +26,20 @@ func show_data(trg:base_character):
 	data.text="LvL: "+str(trg.character_sheet.lvl)+"\n"
 	data.text+="Health: "+str(trg.health)+"/"+str(trg.max_health)+"\n"
 	data.text+= Autoload.ui_handler.get_res_name(trg.character_sheet.resource_type)+": "+str(trg.resource)+"/"+str(trg.max_resource)+"\n"
-	data.text+="Evasion: "+str(trg.evasion)+"\n"
+	data.text+="Evasion: "+str(trg.evasion)#+"\n"
+	var i =0
+	stats1.text=""
+	stats2.text=""
 	for res in trg.armor.keys():
-		data.text+=str(Autoload.damage_types.keys()[res])+" resistance: "+str(trg.armor[res])+"\n"
+		if trg.armor[res]!=0:
+			if i%2==0:
+				stats1.text+=str(Autoload.damage_types.keys()[res])+": "+str(trg.armor[res])+"\n"
+			else:
+				stats2.text+=str(Autoload.damage_types.keys()[res])+": "+str(trg.armor[res])+"\n"
+			i+=1
+	if stats1.text!="":
+		data.text+="\nResistances:"
+		
 	show()
 	await trg.stats_changed
 	show_data(trg)

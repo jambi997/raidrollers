@@ -7,7 +7,6 @@ script = ExtResource("1_nka2d")
 name = "Flash Heal"
 resource_cost = 1
 hit_bonus = -1
-damage_bonus = -1
 range = 8
 primary_stat = 5
 damage_type = 4

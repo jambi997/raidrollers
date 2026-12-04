@@ -10,5 +10,5 @@ hit_bonus = 1
 range = 7
 primary_stat = 3
 sides = 8
-overtime_effect = "uid://b406aqsge1yhq"
+damage_type = 1
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

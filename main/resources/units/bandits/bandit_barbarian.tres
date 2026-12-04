@@ -36,13 +36,5 @@ wisdom = 10
 inteligence = 5
 charisma = 5
 items = Array[ExtResource("5_77pj7")]([ExtResource("5_j38hd"), ExtResource("6_xrwco"), ExtResource("7_t8n2m")])
-resistances = Dictionary[int, int]({
-0: 4,
-1: 4,
-2: 4,
-3: 4,
-4: 0,
-5: 0
-})
 body = "uid://cviymay61c68c"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

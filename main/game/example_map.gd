@@ -126,7 +126,9 @@ func get_available_enemies()->Array[base_character]:
 
 func round_ends():
 	for unit:base_character in unit_pool.get_children():
-		unit.round_ends()
+		if unit!=null:
+			await unit.round_ends()
+	return true
 	pass
 
 func check_for_available_friends():

@@ -13,13 +13,5 @@ strength = 2
 dexterity = 5
 resilience = 2
 items = Array[ExtResource("3_w06yh")]([ExtResource("4_ofxsp")])
-resistances = Dictionary[int, int]({
-0: 0,
-1: 0,
-2: 0,
-3: 1,
-4: 0,
-5: 0
-})
 body = "uid://c475ajyvdpr2a"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -37,11 +37,12 @@ charisma = 5
 items = Array[ExtResource("3_7a6dl")]([ExtResource("4_ug2u6"), ExtResource("5_ids0b"), ExtResource("7_7a6dl"), ExtResource("8_ug2u6")])
 resistances = Dictionary[int, int]({
 0: 0,
-1: 5,
-2: 5,
-3: 5,
-4: 5,
-5: 5
+1: 0,
+2: 0,
+3: 1,
+4: 0,
+5: 0,
+6: 0
 })
 body = "uid://cviymay61c68c"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

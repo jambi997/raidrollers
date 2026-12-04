@@ -64,7 +64,7 @@ func add_new_character():
 	classes.erase(rand_class)
 	new_char_sheet.cclass= load(rand_class)#.duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
-	new_char_sheet.atribute_point=10
+	new_char_sheet.atribute_point=5
 	new_char_sheet.skill_point=1
 	#for i in 2:
 		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()

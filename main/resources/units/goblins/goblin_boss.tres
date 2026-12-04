@@ -25,5 +25,14 @@ dexterity = 6
 resilience = 25
 wisdom = 3
 items = Array[ExtResource("2_oh647")]([ExtResource("3_84s6g")])
+resistances = Dictionary[int, int]({
+0: 2,
+1: 0,
+2: 0,
+3: 0,
+4: 0,
+5: 0,
+6: 0
+})
 body = "uid://c6yu7bb0m5ash"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

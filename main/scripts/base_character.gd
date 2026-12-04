@@ -81,7 +81,8 @@ func add_overtime_effect(effect:base_overtime_effect):
 
 func turn_over_time_effects():
 	for ovt:base_overtime_effect in dots.get_children():
-		ovt.turn_effect(self)
+		await ovt.turn_effect(self)
+	return true
 
 func activation_start():
 	action_used=false
@@ -108,7 +109,8 @@ func lose_mark():
 func activation_ends():
 	action_used=false
 	quick_action_used=false
-	movement=max_movement
+	gain_movement(max_movement-movement)
+	#movement=max_movement
 	exhaust(1)
 	Autoload.current_map.activation_ended()
 	pass
@@ -198,8 +200,8 @@ func get_all_abilites(trg:base_character=self)->Array[res_ability]:
 
 func round_ends():
 	action_used=false
-	movement=max_movement
-	turn_over_time_effects()
+	#movement=max_movement
+	await turn_over_time_effects()
 	#exhaust_count=max_exhaust_count
 	gain_exhc(max_exhaust_count)
 	#modulate.g=1
@@ -213,6 +215,7 @@ func round_ends():
 		if Util.dice(20)==20:
 			gain_resource(1)
 	turn_ended.emit()
+	return true
 
 func turn_starts():
 	pass
@@ -291,7 +294,7 @@ func set_up_char(tcs:res_entity=character_sheet):
 	evasion=int(tcs.dexterity/20)-(tcs.size-1)
 	#armor[0] +=int(tcs.strength/50)
 	for res in character_sheet.resistances.keys():
-		armor[res]+=character_sheet.resistances[res]+int(character_sheet.resilience/30)
+		armor[res]+=character_sheet.resistances[res]+int(character_sheet.resilience/20)
 	exhaust_count=max_exhaust_count
 	#ac=tcs.dexterity
 	max_resource=2+int(tcs.lvl/5+tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
@@ -359,8 +362,9 @@ func heal_action(target:base_character,ability:res_ability):
 			var ot:=ability.get_overtime_effect()
 			if ot!=null:
 				ttarget.add_overtime_effect(ot)
-			var theal_dices=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
+			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
 			var theal = Util.calc_dice_result(theal_dices)
+			theal+=calc_stat_bonus(ability.primary_stat,5)
 			ttarget.take_heal(theal)
 			#print("healed",ttarget.health)
 			#print(tdamage_dices," damage",)
@@ -431,9 +435,11 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 	pass
 
 func gain_movement(amount):
+	if amount<0:
+		return
 	movement+=amount
-	if movement>max_movement:
-		movement=max_movement
+	if movement>max_movement*2:
+		movement=max_movement*2
 	movement_gained.emit()
 
 func use_action(target:base_character,ability:res_ability):
@@ -475,7 +481,7 @@ func attack(target:base_character,ability:res_ability):
 		quick_action_used=true
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
 	var rollspeed=1
-	if len(cas)>1:
+	if len(cas)>1 or ability.keywords.has(Autoload.keywords.quick):
 		rollspeed=2
 	for ttarget in cas:
 		#ttarget
@@ -551,7 +557,7 @@ func death():
 	rotation_degrees=90
 	dies.emit()
 	#await Util.wait_until(0.1)
-	if health<-max_health:
+	if health<-max_health*0.9:
 		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
 		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
 		queue_free()

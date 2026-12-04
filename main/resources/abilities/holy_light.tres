@@ -6,7 +6,6 @@
 script = ExtResource("1_41ai2")
 name = "Holy Light"
 resource_cost = 2
-damage_bonus = -1
 range = 4
 primary_stat = 5
 damage_type = 4
