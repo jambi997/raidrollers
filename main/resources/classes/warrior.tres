@@ -14,30 +14,28 @@
 script = ExtResource("1_237h6")
 name = "Second Wind"
 resource_cost = 2
-damage_bonus = -1
+hit_bonus = 1
 range = 0
 primary_stat = 4
-dices = 2
-keywords = Array[int]([1, 3])
+sides = 8
+damage_type = 1
+keywords = Array[int]([1])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_fgn7y"]
 script = ExtResource("1_237h6")
 name = "Slam"
 resource_cost = 2
-hit_bonus = 2
-dices = 4
-sides = 4
+dices = 3
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_0q3b0"]
 script = ExtResource("1_237h6")
 name = "Whirlwind"
 resource_cost = 1
-hit_bonus = -1
-damage_bonus = -1
+primary_stat = 1
 radious = 3
-sides = 12
+sides = 8
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -45,10 +43,10 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_237h6")
 name = "Giant Slam"
 resource_cost = 3
-hit_bonus = 2
 damage_bonus = -1
 radious = 1
 dices = 4
+sides = 8
 crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
@@ -57,8 +55,17 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_237h6")
 name = "Stunning Strike"
 resource_cost = 2
+primary_stat = 1
 sides = 8
 keywords = Array[int]([0, 8, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_s16j8"]
+script = ExtResource("1_237h6")
+name = "bleed"
+resource_cost = 1
+primary_stat = 1
+overtime_effect = "uid://dtxi465jv653f"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_wwquc"]
@@ -71,7 +78,7 @@ script = ExtResource("3_cw2s2")
 name = "Warrior"
 resource_type = 1
 available_subclasses = Array[ExtResource("2_mck1m")]([SubResource("Resource_wwquc")])
-ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y"), SubResource("Resource_0q3b0"), SubResource("Resource_l1aug"), SubResource("Resource_57a8r")])
+ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y"), SubResource("Resource_0q3b0"), SubResource("Resource_l1aug"), SubResource("Resource_57a8r"), SubResource("Resource_s16j8")])
 starting_equipment = Array[ExtResource("4_qlx5n")]([ExtResource("7_fgn7y"), ExtResource("9_s16j8"), ExtResource("9_fgn7y"), ExtResource("9_0q3b0")])
 primary_stats = Array[int]([0, 1, 2, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

@@ -6,3 +6,4 @@
 script = ExtResource("1_ac5dx")
 sides = 6
 exit_dice_sides = 6
+damage_type = 3

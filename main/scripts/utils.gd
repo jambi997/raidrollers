@@ -24,7 +24,7 @@ static func roll_hit(advantage:int=0,dsides=6,dices=2)->Array[int]:
 			all_dices.erase(tmin)
 	return calc_dices
 
-static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vector2(0,0),rollspeed=1)->Array[int]:
+static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vector2(0,0),rollspeed=1,dtype:Autoload.damage_types=0)->Array[int]:
 	var advantagous=true
 	if advantage<0:
 		advantagous=false
@@ -37,7 +37,7 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 	var tdicearr:Array[int]=[]
 	for i in advantage+dices:
 		tdicearr.append(dsides)
-	var tresult = await hind.display_dicerolling(tdicearr,tposition,rollspeed)
+	var tresult = await hind.display_dicerolling(tdicearr,tposition,rollspeed,dtype)
 	for res in tresult:
 		print("res ",tresult[res])
 		all_dices.append(tresult[res])

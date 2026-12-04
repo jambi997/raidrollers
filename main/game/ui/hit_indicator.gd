@@ -22,7 +22,7 @@ func spawn_d6():
 	diceplace.add_child(d6)
 	pass
 
-func display_dicerolling(dices:Array[int],pos:Vector2,speed=1):
+func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.damage_types=0):
 	#print(dices)
 	labelcont.hide()
 	global_position=pos
@@ -34,7 +34,20 @@ func display_dicerolling(dices:Array[int],pos:Vector2,speed=1):
 		var dice=DiceDef.new()
 		print("D"+str(dface))
 		dice.shape=DiceShape.new("D"+str(dface))
-		dice.color=Color.LIGHT_GRAY
+		if dtype==Autoload.damage_types.physical:
+			dice.color=Color.LIGHT_GRAY
+		if dtype==Autoload.damage_types.fire:
+			dice.color=Color.RED
+		if dtype==Autoload.damage_types.ice:
+			dice.color=Color.SKY_BLUE
+		if dtype==Autoload.damage_types.poison:
+			dice.color=Color.PALE_GREEN
+		if dtype==Autoload.damage_types.holy:
+			dice.color=Color.YELLOW
+		if dtype==Autoload.damage_types.darkness:
+			dice.color=Color.MEDIUM_PURPLE
+		if dtype==Autoload.damage_types.bleed:
+			dice.color=Color.CRIMSON
 		diceroller.dice_set.append(dice)
 	diceroller.set_up()
 	if speed==1:

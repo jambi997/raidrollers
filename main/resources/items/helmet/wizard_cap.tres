@@ -6,6 +6,14 @@
 [resource]
 script = ExtResource("1_lrjy6")
 name = "wizard cap"
+armor = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 0,
+3: 0,
+4: 1,
+5: 1
+})
 requirement = Dictionary[String, int]({
 "charisma": 0,
 "dexterity": 0,

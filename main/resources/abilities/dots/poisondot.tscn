@@ -4,4 +4,6 @@
 
 [node name="Poison" type="Node2D" unique_id=798475516]
 script = ExtResource("1_iax30")
-exit_dice_sides = 20
+sides = 6
+exit_dice_sides = 12
+damage_type = 3

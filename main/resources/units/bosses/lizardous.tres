@@ -31,6 +31,7 @@ resource_cost = 6
 hit_bonus = 2
 primary_stat = 4
 dices = 2
+damage_type = 3
 keywords = Array[int]([1])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -39,6 +40,7 @@ script = ExtResource("1_jrgm7")
 name = "Venom bite"
 resource_cost = 3
 sides = 4
+damage_type = 3
 keywords = Array[int]([0, 3])
 overtime_effect = "uid://cxer8xy8e37q2"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
@@ -48,10 +50,19 @@ script = ExtResource("3_wxjg0")
 name = "Lizardous"
 cclass = ExtResource("2_wxjg0")
 abilities = Array[ExtResource("1_jrgm7")]([SubResource("Resource_dfhvp"), SubResource("Resource_m8xn1"), SubResource("Resource_wxjg0"), SubResource("Resource_ochf1")])
-lvl = 20
+lvl = 30
 strength = 15
 dexterity = 10
-resilience = 30
+resilience = 40
+inteligence = 2
 size = 2
+resistances = Dictionary[int, int]({
+0: 5,
+1: -1,
+2: 3,
+3: 6,
+4: 0,
+5: 0
+})
 body = "uid://dac66oh6a8ccq"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

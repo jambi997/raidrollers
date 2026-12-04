@@ -6,3 +6,4 @@
 script = ExtResource("1_ochf1")
 dices = 2
 sides = 6
+damage_type = 3

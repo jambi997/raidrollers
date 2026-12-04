@@ -19,9 +19,13 @@ func show_data(trg:base_character):
 		position.x+=diff
 	else:
 		position.x-=diff
-	data.text="Health: "+str(trg.health)+"/"+str(trg.max_health)+"\n"
+	position.y-=trg.global_position.y/2
+	data.text="LvL: "+str(trg.character_sheet.lvl)+"\n"
+	data.text+="Health: "+str(trg.health)+"/"+str(trg.max_health)+"\n"
 	data.text+= Autoload.ui_handler.get_res_name(trg.character_sheet.resource_type)+": "+str(trg.resource)+"/"+str(trg.max_resource)+"\n"
-	data.text+="Armor: "+str(trg.armor)+"\nEvasion: "+str(trg.evasion)
+	data.text+="Evasion: "+str(trg.evasion)+"\n"
+	for res in trg.armor.keys():
+		data.text+=str(Autoload.damage_types.keys()[res])+" resistance: "+str(trg.armor[res])+"\n"
 	show()
 	await trg.stats_changed
 	show_data(trg)

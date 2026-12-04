@@ -65,6 +65,7 @@ func get_free_tile(side: String) -> Vector2i:
 	return column.pick_random()
 
 func spawn_a_mob(tent:res_entity,team:int)->base_character:
+	tent=tent.duplicate()
 	var body:base_character = load(tent.body).instantiate()
 	body.team=team
 	var cell
@@ -72,6 +73,9 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 		cell = get_free_tile("left")
 	else:
 		cell = get_free_tile("right")
+		var ally:res_entity=Autoload.warband.units.pick_random()
+		if tent.lvl<ally.lvl:
+			tent.lvl+=(ally.lvl-tent.lvl)/2
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	body.global_position= to_global(tilemarkers.map_to_local(cell))
 	body.global_position.y+=5

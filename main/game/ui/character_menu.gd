@@ -64,7 +64,7 @@ func add_new_character():
 	classes.erase(rand_class)
 	new_char_sheet.cclass= load(rand_class)#.duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
-	new_char_sheet.atribute_point=5
+	new_char_sheet.atribute_point=10
 	new_char_sheet.skill_point=1
 	#for i in 2:
 		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
@@ -73,11 +73,11 @@ func add_new_character():
 	new_char_sheet.items=new_char_sheet.cclass.starting_equipment
 	#new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
 	var stats=Autoload.stats.keys()
-	for i in 5:
+	for i in 3:
 		new_char_sheet[stats.pick_random()]+=1
 	for i in len(new_char_sheet.cclass.primary_stats):
 		var stat=new_char_sheet.cclass.primary_stats[i]
-		new_char_sheet[stats[stat]]+=int(10/(i+1))
+		new_char_sheet[stats[stat]]+=int(3/(i+1))
 	#print(new_char_sheet.strength)
 	var chardisplay:ui_character_sheet=charsheet_loc.instantiate()
 	chardisplay.display_character(new_char_sheet)

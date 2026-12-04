@@ -36,6 +36,8 @@ func win():
 func lose():
 	Autoload.save_party()
 	#await Util.wait_until(1)
+	#Autoload.current_adventure.placing-=1
+	Autoload.current_adventure=null
 	Autoload.current_dungeon=null
 	Autoload.current_map.queue_free()
 	Autoload.current_map=null

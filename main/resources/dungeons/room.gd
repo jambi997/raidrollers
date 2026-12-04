@@ -8,8 +8,11 @@ class_name res_room
 @export var xp:int=1
 
 func get_reward_xp():
+	var txp=0
+	for en in enemies:
+		txp+=en.lvl
 	#var reward_xp
-	return xp
+	return txp
 	
 func get_reward_loot():
 	var rew:Array[res_item]=[]

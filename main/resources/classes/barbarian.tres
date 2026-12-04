@@ -14,10 +14,9 @@
 script = ExtResource("1_32rhg")
 name = "axe throw"
 resource_cost = 1
-hit_bonus = -1
 range = 6
 primary_stat = 1
-sides = 4
+sides = 10
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -25,9 +24,9 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_32rhg")
 name = "Raging blow"
 resource_cost = 2
-hit_bonus = 5
+hit_bonus = 1
 sides = 20
-crit_bonus_dice = 3
+crit_bonus_dice = 2
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -35,11 +34,11 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_32rhg")
 name = "Gentle Song"
 resource_cost = 3
-damage_bonus = -1
-range = 3
+range = 0
 primary_stat = 5
 radious = 8
-sides = 4
+sides = 8
+damage_type = 1
 keywords = Array[int]([1])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -48,6 +47,7 @@ script = ExtResource("1_32rhg")
 name = "Death"
 resource_cost = 5
 hit_bonus = 1
+primary_stat = 4
 dices = 3
 sides = 20
 keywords = Array[int]([0, 3])
@@ -56,11 +56,11 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 [sub_resource type="Resource" id="Resource_pryal"]
 script = ExtResource("1_32rhg")
 name = "Heart of fire"
-resource_cost = 1
+resource_cost = 2
 hit_bonus = 1
 primary_stat = 4
-radious = 3
-sides = 4
+radious = 4
+damage_type = 1
 overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 

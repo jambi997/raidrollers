@@ -17,6 +17,7 @@ hit_bonus = 1
 damage_bonus = -1
 primary_stat = 4
 radious = 5
+damage_type = 1
 keywords = Array[int]([0, 3])
 overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
@@ -26,7 +27,7 @@ script = ExtResource("10_4u5l8")
 name = "Rager"
 cclass = ExtResource("3_t8n2m")
 abilities = Array[ExtResource("1_t8n2m")]([ExtResource("2_xrwco"), SubResource("Resource_dl35m")])
-lvl = 10
+lvl = 15
 resource_type = 1
 strength = 20
 dexterity = 10
@@ -35,5 +36,13 @@ wisdom = 10
 inteligence = 5
 charisma = 5
 items = Array[ExtResource("5_77pj7")]([ExtResource("5_j38hd"), ExtResource("6_xrwco"), ExtResource("7_t8n2m")])
+resistances = Dictionary[int, int]({
+0: 4,
+1: 4,
+2: 4,
+3: 4,
+4: 0,
+5: 0
+})
 body = "uid://cviymay61c68c"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

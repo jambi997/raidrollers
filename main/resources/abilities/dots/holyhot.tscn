@@ -4,3 +4,5 @@
 
 [node name="Holylight" type="Node2D" unique_id=798475516]
 script = ExtResource("1_xxbl2")
+sides = 6
+damage_type = 4

@@ -6,7 +6,14 @@
 [resource]
 script = ExtResource("1_3e2wb")
 name = "Forest Armor"
-armor = 1
+armor = Dictionary[int, int]({
+0: 1,
+1: 0,
+2: 0,
+3: 3,
+4: 0,
+5: 0
+})
 evasion = 1
 requirement = Dictionary[String, int]({
 "charisma": 0,

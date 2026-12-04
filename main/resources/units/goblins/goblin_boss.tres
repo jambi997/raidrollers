@@ -4,15 +4,26 @@
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_oh647"]
 [ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="3_84s6g"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_2xpj8"]
-[ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/weapon/dagger.tres" id="4_oh647"]
+
+[sub_resource type="Resource" id="Resource_fsnpp"]
+script = ExtResource("1_84s6g")
+name = "Poison Breath"
+range = 3
+primary_stat = 4
+radious = 1
+damage_type = 3
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]
 script = ExtResource("4_2xpj8")
 name = "Goblin"
+abilities = Array[ExtResource("1_84s6g")]([SubResource("Resource_fsnpp")])
+lvl = 10
 resource_type = 1
 strength = 10
 dexterity = 6
-resilience = 10
-items = Array[ExtResource("2_oh647")]([ExtResource("3_84s6g"), ExtResource("4_oh647")])
+resilience = 25
+wisdom = 3
+items = Array[ExtResource("2_oh647")]([ExtResource("3_84s6g")])
 body = "uid://c6yu7bb0m5ash"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

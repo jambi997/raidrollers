@@ -10,9 +10,8 @@
 [sub_resource type="Resource" id="Resource_o4igh"]
 script = ExtResource("1_jkefy")
 name = "Sucker Punch"
-hit_bonus = 2
 primary_stat = 1
-sides = 4
+sides = 8
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -20,12 +19,10 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_jkefy")
 name = "Dragon Storm"
 resource_cost = 3
-hit_bonus = 2
-damage_bonus = -2
+hit_bonus = 3
 primary_stat = 1
-dices = 6
-sides = 4
-crit_bonus_dice = 2
+dices = 4
+crit_bonus_dice = 4
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -44,21 +41,24 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_jkefy")
 name = "Sacred Technique"
 resource_cost = 4
-hit_bonus = -1
+hit_bonus = 1
 damage_bonus = 1
 primary_stat = 4
 dices = 2
 sides = 20
+damage_type = 4
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_0gdd3"]
 script = ExtResource("1_jkefy")
 name = "Rejuvination"
 resource_cost = 2
+hit_bonus = 2
 range = 0
 primary_stat = 4
 radious = 1
-sides = 4
+sides = 8
+damage_type = 4
 keywords = Array[int]([1, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -70,7 +70,42 @@ damage_bonus = 2
 primary_stat = 1
 radious = 1
 dices = 2
+damage_type = 1
 keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_hg7hy"]
+script = ExtResource("1_jkefy")
+name = "Iron nails"
+resource_cost = 3
+dices = 2
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://dtxi465jv653f"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_5tmqu"]
+script = ExtResource("1_jkefy")
+name = "Focus"
+resource_cost = 2
+hit_bonus = 1
+damage_bonus = 1
+primary_stat = 4
+keywords = Array[int]([6])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_uhqr1"]
+script = ExtResource("1_jkefy")
+name = "Corrupted heart"
+resource_cost = 4
+hit_bonus = 1
+primary_stat = 4
+dices = 2
+sides = 8
+crit_bonus_dice = 2
+damage_type = 5
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://b4krphbs5re46"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_y2bhg"]
@@ -82,7 +117,7 @@ metadata/_custom_type_script = "uid://bh16kyofa3dn4"
 script = ExtResource("3_keg6u")
 name = "Monk"
 available_subclasses = Array[ExtResource("2_y2bhg")]([SubResource("Resource_y2bhg")])
-ability_pool = Array[ExtResource("1_jkefy")]([SubResource("Resource_o4igh"), SubResource("Resource_jkefy"), SubResource("Resource_n1x0t"), SubResource("Resource_q1qj3"), SubResource("Resource_0gdd3"), SubResource("Resource_keg6u")])
+ability_pool = Array[ExtResource("1_jkefy")]([SubResource("Resource_o4igh"), SubResource("Resource_jkefy"), SubResource("Resource_n1x0t"), SubResource("Resource_q1qj3"), SubResource("Resource_0gdd3"), SubResource("Resource_keg6u"), SubResource("Resource_hg7hy"), SubResource("Resource_5tmqu"), SubResource("Resource_uhqr1")])
 starting_equipment = Array[ExtResource("4_n1x0t")]([ExtResource("6_y2bhg"), ExtResource("6_jkefy")])
 primary_stats = Array[int]([1, 4, 0, 4])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

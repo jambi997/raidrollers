@@ -27,7 +27,7 @@ script = ExtResource("7_shdrr")
 name = "Assassin"
 cclass = ExtResource("3_cog33")
 abilities = Array[ExtResource("1_cqbst")]([SubResource("Resource_0gdd3"), ExtResource("3_ug2u6")])
-lvl = 10
+lvl = 15
 strength = 5
 dexterity = 20
 resilience = 8
@@ -35,5 +35,13 @@ wisdom = 5
 inteligence = 15
 charisma = 5
 items = Array[ExtResource("3_7a6dl")]([ExtResource("4_ug2u6"), ExtResource("5_ids0b"), ExtResource("7_7a6dl"), ExtResource("8_ug2u6")])
+resistances = Dictionary[int, int]({
+0: 0,
+1: 5,
+2: 5,
+3: 5,
+4: 5,
+5: 5
+})
 body = "uid://cviymay61c68c"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

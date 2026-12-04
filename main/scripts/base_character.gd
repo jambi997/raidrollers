@@ -10,7 +10,15 @@ class_name base_character
 @onready var exhaust_count=max_exhaust_count
 var max_health:int=0
 var health:int=0
-var armor:int=0
+var armor:Dictionary[Autoload.damage_types,int]={
+	0:0,
+	1:0,
+	2:0,
+	3:0,
+	4:0,
+	5:0,
+	6:0
+}
 var alive=true
 var evasion:int=0
 var max_movement=4
@@ -277,17 +285,19 @@ func set_up_char(tcs:res_entity=character_sheet):
 	if tcs.texture:
 		sprite.texture=tcs.texture
 	col_shape.scale= Vector2(tcs.size,tcs.size)
-	max_health=tcs.resilience+tcs.strength/10+character_sheet.lvl/2
+	max_health=tcs.resilience+tcs.strength/5+character_sheet.lvl/2
 	damage_bonus_dice=0#int(tcs.strength/10)
 	hit_bonus_dice=int(tcs.lvl/30)#+int(tcs.dexterity/10)
 	evasion=int(tcs.dexterity/20)-(tcs.size-1)
-	armor=int(tcs.strength/50)
+	#armor[0] +=int(tcs.strength/50)
+	for res in character_sheet.resistances.keys():
+		armor[res]+=character_sheet.resistances[res]+int(character_sheet.resilience/30)
 	exhaust_count=max_exhaust_count
 	#ac=tcs.dexterity
-	max_resource=1+int(tcs.lvl/5+tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
+	max_resource=2+int(tcs.lvl/5+tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
 	#if tcs.resource_type==Autoload.resource_types.mana:
 		#max_resource*=2
-	max_movement=4+int(tcs.dexterity/5)
+	max_movement=4+int(tcs.dexterity/5)+int(tcs.strength/15)
 	for item in tcs.items:
 		item.set_up(self)
 	movement=max_movement
@@ -349,7 +359,7 @@ func heal_action(target:base_character,ability:res_ability):
 			var ot:=ability.get_overtime_effect()
 			if ot!=null:
 				ttarget.add_overtime_effect(ot)
-			var theal_dices=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2)
+			var theal_dices=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
 			var theal = Util.calc_dice_result(theal_dices)
 			ttarget.take_heal(theal)
 			#print("healed",ttarget.health)
@@ -372,7 +382,7 @@ func evocation_action(target:base_character,ability:res_ability):
 		quick_action_used=true
 	if Util.calc_dice_result(hit)>=6:
 		#var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
-		var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices,target.global_position))
+		var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices,target.global_position,ability.damage_type))
 		gain_resource(rh)
 		spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
 		return true
@@ -393,7 +403,7 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
 	for ttarget in cas:
 		#ttarget
-		var hit:Array[int]= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice,6,2,ttarget.global_position)
+		var hit:Array[int]= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice,6,2,ttarget.global_position,ability.damage_type)
 		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
 			var crit_bonus:int=0
 			if Util.is_crit(hit,6):
@@ -402,7 +412,7 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 			##roll damage
 			#print(tdamage_dices," damage",)
 			#var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
-			var tresult_dices= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position)
+			var tresult_dices= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,ability.damage_type)
 			var tresult = Util.calc_dice_result(tresult_dices)
 			#ttarget.callv(exfunc,[tresult])
 			ttarget[exfunc].call(tresult)
@@ -471,10 +481,10 @@ func attack(target:base_character,ability:res_ability):
 		#ttarget
 		if ttarget==null or ttarget==self:
 			continue
-		var hit:Array[int]=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,rollspeed)
+		var hit:Array[int]=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,rollspeed,ability.damage_type)
 		if ttarget==null or ttarget==self:
 			continue
-		if !ttarget.alive or Util.calc_dice_result(hit)>=6:
+		if !ttarget.alive or Util.calc_dice_result(hit)>=7:
 			#if !(Util.calc_dice_result(hit)>=6):
 				#continue
 			if ttarget==null:
@@ -494,11 +504,11 @@ func attack(target:base_character,ability:res_ability):
 			if ability.keywords.has(Autoload.keywords.stun):
 				target.exhaust(1+crit_bonus)
 			#var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
-			var tdamage_dices: = await Util.roll_hit_vis(ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,rollspeed)
+			var tdamage_dices: = await Util.roll_hit_vis(ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,rollspeed,ability.damage_type)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
 			if ability.damage_type==Autoload.damage_types.physical:
-				tdamage-=ttarget.armor
-			tdamage+=calc_stat_bonus(ability.primary_stat)
+				tdamage-=ttarget.armor[ability.damage_type]
+			tdamage+=calc_stat_bonus(ability.primary_stat,5)
 			print(ability.damage_type,ttarget.armor,tdamage,"damage things")
 			if ttarget==null:
 				continue
@@ -541,7 +551,7 @@ func death():
 	rotation_degrees=90
 	dies.emit()
 	#await Util.wait_until(0.1)
-	if health<-max_health/2:
+	if health<-max_health:
 		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
 		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
 		queue_free()

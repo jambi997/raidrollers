@@ -39,6 +39,11 @@ func _on_party_pressed() -> void:
 	Autoload.warband=res_warband.new()
 	Autoload.character_menu.show()
 	Autoload.character_menu.create_party()
+	Autoload.current_adventure=null
+	if Autoload.current_map!=null:
+		Autoload.current_map.queue_free()
+		Autoload.current_map=null
+	Autoload.current_dungeon=null
 	hide()
 	pass # Replace with function body.
 

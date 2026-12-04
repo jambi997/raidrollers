@@ -6,7 +6,15 @@
 [resource]
 script = ExtResource("1_xgrqm")
 name = "Thoga"
-evasion = 2
+armor = Dictionary[int, int]({
+0: 0,
+1: 2,
+2: 0,
+3: 0,
+4: 2,
+5: 2
+})
+evasion = 1
 requirement = Dictionary[String, int]({
 "charisma": 0,
 "dexterity": 15,

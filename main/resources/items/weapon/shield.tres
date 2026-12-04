@@ -14,7 +14,6 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 [resource]
 script = ExtResource("2_8ij3r")
 name = "shield"
-armor = 1
 ability = SubResource("Resource_8ij3r")
 required_hand = 1
 texture = ExtResource("3_8ij3r")

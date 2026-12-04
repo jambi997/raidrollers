@@ -38,13 +38,15 @@ enum damage_types {
 	ice=2,
 	poison=3,
 	holy=4,
-	darkness,
-	
+	darkness=5,
+	bleed=6
 }
 
 func start_adventure():
-	var adv:res_adventure=load("res://main/resources/dungeons/maps/adventure.tres")
+	var adv:res_adventure=load("res://main/resources/dungeons/maps/adventure.tres").duplicate()
+	adv.placing=0
 	Autoload.current_adventure=adv
+	
 	next_dungeon()
 	pass
 

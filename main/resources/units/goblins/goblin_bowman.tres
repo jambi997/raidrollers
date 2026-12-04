@@ -8,7 +8,9 @@
 [resource]
 script = ExtResource("4_etwbo")
 name = "Goblin"
+lvl = 3
 dexterity = 5
+resilience = 2
 inteligence = 5
 items = Array[ExtResource("2_1yors")]([ExtResource("3_vlhwk")])
 body = "uid://c475ajyvdpr2a"

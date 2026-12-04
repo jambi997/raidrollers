@@ -6,10 +6,9 @@
 script = ExtResource("1_0krbq")
 name = "War cry"
 resource_cost = 3
-hit_bonus = 1
-damage_bonus = -1
 range = 3
 primary_stat = 5
 radious = 8
-keywords = Array[int]([0, 3])
+damage_type = 5
+keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

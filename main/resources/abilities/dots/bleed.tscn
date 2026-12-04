@@ -4,4 +4,5 @@
 
 [node name="bleed" type="Node2D" unique_id=798475516]
 script = ExtResource("1_cndlt")
-sides = 8
+sides = 12
+damage_type = 6
