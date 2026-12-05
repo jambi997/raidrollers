@@ -7,6 +7,10 @@ class_name ui_selector
 #func display_info(title,)
 signal done
 
+func display_passive_selector(tpassive:base_passive,tchar:res_entity):
+	title.text=tpassive.name
+	text.text=tpassive.details
+
 func display_ability_selector(tability:res_ability,tchar:res_entity):
 	title.text = tability.name
 	text.text=""

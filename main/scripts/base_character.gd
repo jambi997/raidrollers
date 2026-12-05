@@ -53,7 +53,7 @@ var marked=false
 @export var wmarkers: Array[Marker2D]
 @export var helmet_marker:Marker2D
 @export var armor_marker:Marker2D
-
+@export var dual_wielder=false
 @export var passives:Node2D
 var dots:Node2D
 
@@ -198,10 +198,18 @@ func get_all_abilites(trg:base_character=self)->Array[res_ability]:
 	abis +=trg.character_sheet.abilities.duplicate()
 	return abis
 
+func turn_passive_effects():
+	if len(passives.get_children())==0:
+		return
+	for tpassive:base_passive in passives.get_children():
+		await tpassive.turn_end(self)
+	return true
+
 func round_ends():
 	action_used=false
 	#movement=max_movement
 	await turn_over_time_effects()
+	await turn_passive_effects()
 	#exhaust_count=max_exhaust_count
 	gain_exhc(max_exhaust_count)
 	#modulate.g=1
@@ -309,6 +317,10 @@ func set_up_char(tcs:res_entity=character_sheet):
 	else:
 		resource=max_resource
 	health=max_health
+	for tpassive in tcs.passives:
+		var ps:base_passive=load(tpassive).instantiate()
+		passives.add_child(ps)
+		ps.set_up(self)
 
 func gain_resource(amount=1):
 	resource+=amount
@@ -465,6 +477,9 @@ func attack(target:base_character,ability:res_ability):
 	elif global_position.x<target.global_position.x:
 		scale.x=1
 	
+	var temp_hit_bonus=0
+	if (action_used or quick_action_used) and !dual_wielder:
+		temp_hit_bonus=-1
 	if !ability.keywords.has(Autoload.keywords.attack):
 		await use_action(target,ability)
 		return false
@@ -487,7 +502,7 @@ func attack(target:base_character,ability:res_ability):
 		#ttarget
 		if ttarget==null or ttarget==self:
 			continue
-		var hit:Array[int]=await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,rollspeed,ability.damage_type)
+		var hit:Array[int]=await Util.roll_hit_vis(temp_hit_bonus+ calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,rollspeed,ability.damage_type)
 		if ttarget==null or ttarget==self:
 			continue
 		if !ttarget.alive or Util.calc_dice_result(hit)>=7:

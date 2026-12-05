@@ -15,7 +15,7 @@ col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
 sprite = NodePath("Sprite2D")
 wmarkers = [NodePath("Marker2D"), NodePath("Marker2D3"), NodePath("Marker2D2")]
-passives = NodePath(".")
+passives = NodePath("Passives")
 metadata/_custom_type_script = "uid://jed5uxrpacod"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270834432]

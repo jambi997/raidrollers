@@ -4,6 +4,7 @@ class_name ui_character_sheet
 @export var charmarker:Marker2D
 @export var infocontainer:GridContainer
 @export var ability_select_button:Button
+#@export var passive_select_button:Button
 @export var ability_selector_container:GridContainer
 @onready var selector=load("res://main/game/ui/select_container.tscn")
 var dchar:res_entity
@@ -30,22 +31,65 @@ func get_available_abilitites(char:res_entity):
 				return_abs.append(tability)
 	return return_abs
 
+func get_available_passives(char:res_entity):
+	var tclass:res_class=load(char.cclass.resource_path)
+	var returnpassives:Array[String]=[]
+	for tpass in tclass.passive_pool:
+		if !char.passives.has(tpass):
+			returnpassives.append(tpass)
+	return returnpassives
+
 func select_ability(ta:res_ability,char:res_entity):
 	var selected_ability=ta #abilities.pick_random()
 	char.cclass.ability_pool.erase(selected_ability)
 	char.abilities.append(selected_ability)
 	char.skill_point-=1
-	if char.skill_point<1:
+	if char.skill_point<1 and char.passive_point<1:
 		ability_select_button.hide()
 	for child in ability_selector_container.get_children():
 		child.queue_free()
 	ability_selector_container.hide()
 	Autoload.blockesc=false
 
+func select_passive(tb:String,char:res_entity):
+	var selected_passive=tb
+	char.cclass.passive_pool.erase(selected_passive)
+	char.passives.append(selected_passive)
+	char.passive_point-=1
+	if char.skill_point<1 and char.passive_point<1:
+		ability_select_button.hide()
+	for child in ability_selector_container.get_children():
+		child.queue_free()
+	ability_selector_container.hide()
+	Autoload.blockesc=false
+	pass
+
+func present_passive_options(char:res_entity):
+	var passives=[]
+	var passivepool=get_available_passives(char)
+	if len(passivepool)<=0:
+		ability_select_button.hide()
+		return
+	ability_selector_container.show()
+	Autoload.blockesc=true
+	for i in clamp(3,0,len(passivepool)):
+		var pb:String=passivepool.pick_random()
+		var loaded_passive:base_passive=load(pb).instantiate()
+		passivepool.erase(pb)
+		passives.append(pb)
+		var tselector:ui_selector=selector.instantiate()
+		tselector.select_button.pressed.connect(select_passive.bind(pb,char))
+		ability_selector_container.add_child(tselector)
+		tselector.display_passive_selector(loaded_passive,char)
+	pass
+
 func present_ability_options(char:res_entity):
 	var abilities=[]
 	#var abpool=char.cclass.ability_pool.duplicate()
 	var abpool=get_available_abilitites(char)
+	if len(abpool)<=0:
+		ability_select_button.hide()
+		return
 	ability_selector_container.show()
 	Autoload.blockesc=true
 	#for i in 3:
@@ -78,7 +122,7 @@ func display_character(charsheet:res_entity):
 	var char:base_character= charsheet.get_body()
 	dchar=charsheet
 	char.scale*=3
-	if charsheet.skill_point>0:
+	if charsheet.skill_point>0 or charsheet.passive_point>0:
 		ability_select_button.show()
 	else:
 		ability_select_button.hide()
@@ -118,6 +162,13 @@ func display_character(charsheet:res_entity):
 
 
 func _on_ability_select_pressed() -> void:
-	present_ability_options(dchar)
+	if dchar.skill_point>0:
+		present_ability_options(dchar)
+		return
+	elif dchar.passive_point>0:
+		present_passive_options(dchar)
+		return
+	else:
+		ability_select_button.hide()
 	print("helo")
 	pass # Replace with function body.

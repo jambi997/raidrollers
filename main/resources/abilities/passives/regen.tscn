@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bci55udmqf01b"]
+
+[ext_resource type="Script" uid="uid://bgclwlwrwmuqv" path="res://main/resources/abilities/passives/regen.gd" id="1_t3t7w"]
+
+[node name="Regen" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_t3t7w")
+details = "Regenerates at the end of each turn"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

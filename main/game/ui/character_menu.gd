@@ -66,6 +66,7 @@ func add_new_character():
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
 	new_char_sheet.atribute_point=5
 	new_char_sheet.skill_point=1
+	new_char_sheet.passive_point=1
 	#for i in 2:
 		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
 		#new_char_sheet.cclass.ability_pool.erase(given_ability)

@@ -4,6 +4,7 @@ class_name res_entity
 @export var name:String="Unnamed"
 @export var cclass:res_class
 @export var abilities:Array[res_ability]=[]
+@export_file("*.tscn") var passives:Array[String]=[]
 #@export var max_health:int=10
 @export var lvl=1
 var xp =0
@@ -32,6 +33,7 @@ var armor_limit=1
 @export var trinket_limit=3
 @export var consumable_limit=2
 @export var skill_point=0
+@export var passive_point=0
 @export var atribute_point=0
 
 func gain_stat(stat:String,amount=1):
@@ -49,8 +51,10 @@ func lvl_up(amount):
 	if lvl>=60:
 		return
 	lvl+=1
-	if lvl%3==0:
+	if lvl%6==0:
 		skill_point+=1
+	elif lvl%3==0:
+		passive_point+=1
 	#else:
 	atribute_point+=1
 

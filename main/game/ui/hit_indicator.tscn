@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="2_wy6um"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_1vivr"]
-viewport_path = NodePath("SubViewport")
+; viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gdd3"]
 bg_color = Color(0, 0, 0, 0)
@@ -44,7 +44,7 @@ scale = Vector2(0.3, 0.3)
 stretch = true
 script = ExtResource("2_wy6um")
 roller_color = Color(0, 0.050708726, 0, 0)
-roller_size = Vector3(20, 10, 15)
+roller_size = Vector3(30, 15, 20)
 interactive = false
 viewport = NodePath("SubViewport")
 metadata/_custom_type_script = "uid://dsiemp3pev01o"

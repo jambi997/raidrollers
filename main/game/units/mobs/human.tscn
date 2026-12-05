@@ -6,7 +6,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
 
-[node name="Goblin" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "helmet_marker", "armor_marker", "passives")]
+[node name="Human" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "helmet_marker", "armor_marker", "passives")]
 z_index = 10
 y_sort_enabled = true
 script = ExtResource("1_ja0ck")
@@ -17,7 +17,7 @@ sprite = NodePath("Sprite2D")
 wmarkers = [NodePath("Marker2D"), NodePath("Marker2D3"), NodePath("Marker2D2")]
 helmet_marker = NodePath("Marker2D4")
 armor_marker = NodePath("Marker2D5")
-passives = NodePath(".")
+passives = NodePath("Passives")
 metadata/_custom_type_script = "uid://jed5uxrpacod"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270834432]

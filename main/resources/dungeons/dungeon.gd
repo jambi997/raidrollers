@@ -5,7 +5,7 @@ class_name res_dungeon
 @export var boss_rooms:Array[res_room]
 @export var final_boss_room:res_room
 @export var deepness:int=3
-var player_pos=0
+var player_pos=1
 var boss_room_entered=false
 var current_room:res_room
 
