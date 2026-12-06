@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdlcuj7ujncyp"]
+
+[ext_resource type="Script" uid="uid://bu3mx3cgry74l" path="res://main/resources/abilities/passives/extra_armor.gd" id="1_0sqog"]
+
+[node name="Extra armor" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_0sqog")
+details = "Gain an extra resistance for each types"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

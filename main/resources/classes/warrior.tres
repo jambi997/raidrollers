@@ -79,6 +79,7 @@ name = "Warrior"
 resource_type = 1
 available_subclasses = Array[ExtResource("2_mck1m")]([SubResource("Resource_wwquc")])
 ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y"), SubResource("Resource_0q3b0"), SubResource("Resource_l1aug"), SubResource("Resource_57a8r"), SubResource("Resource_s16j8")])
+passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://bi4bdhtp23e2e", "uid://tkm7sdpee7yr", "uid://c0701g23244hi", "uid://buma7ob837cw0", "uid://bdlcuj7ujncyp"])
 starting_equipment = Array[ExtResource("4_qlx5n")]([ExtResource("7_fgn7y"), ExtResource("9_s16j8"), ExtResource("9_fgn7y"), ExtResource("9_0q3b0")])
 primary_stats = Array[int]([0, 1, 2, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

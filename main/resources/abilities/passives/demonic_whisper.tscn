@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://3s2vh6krmxo2"]
+
+[ext_resource type="Script" uid="uid://brdpsbkcyy3u2" path="res://main/resources/abilities/passives/demonic_whisper.gd" id="1_2wisx"]
+
+[node name="Demonic whisper" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_2wisx")
+details = "Deals dark damange to a random enemy at the end of each round"
+damage_type = 5
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

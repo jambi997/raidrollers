@@ -22,6 +22,7 @@ metadata/_custom_type_script = "uid://bh16kyofa3dn4"
 script = ExtResource("5_rmh5c")
 name = "Warlock"
 available_subclasses = Array[ExtResource("3_6v653")]([SubResource("Resource_wwquc"), SubResource("Resource_l1aug")])
+passive_pool = Array[String](["uid://b46cr007dh50l", "uid://8agcjewy6ts3", "uid://bbwthorjre4cx", "uid://3s2vh6krmxo2"])
 starting_equipment = Array[ExtResource("6_ku16l")]([ExtResource("6_a816i"), ExtResource("7_wnjlm"), ExtResource("8_wnjlm")])
 primary_stats = Array[int]([5, 3, 1, 4])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

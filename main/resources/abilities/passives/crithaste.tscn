@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://buma7ob837cw0"]
+
+[ext_resource type="Script" uid="uid://df66hc41y4eax" path="res://main/resources/abilities/passives/crithaste.gd" id="1_y8i5v"]
+
+[node name="Crit haste" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_y8i5v")
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

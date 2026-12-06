@@ -40,9 +40,10 @@ text = "Title"
 horizontal_alignment = 1
 
 [node name="Text" type="Label" parent="GridContainer" unique_id=379667793]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(230, 100)
 layout_mode = 2
 text = "infoas dasd asdas dasdasdadsa"
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="GridContainer" unique_id=790657002]
 layout_mode = 2

@@ -116,6 +116,7 @@ name = "Wizard"
 resource_type = 2
 available_subclasses = Array[ExtResource("2_jlajr")]([SubResource("Resource_237h6")])
 ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m"), SubResource("Resource_wdg1h"), SubResource("Resource_pdjqi"), SubResource("Resource_yvlu1"), SubResource("Resource_raesx"), SubResource("Resource_d1v3k")])
+passive_pool = Array[String](["uid://u58ryvgvsl6q", "uid://bdlcuj7ujncyp", "uid://3s2vh6krmxo2", "uid://tkm7sdpee7yr", "uid://b46cr007dh50l"])
 starting_equipment = Array[ExtResource("4_dh8mh")]([ExtResource("10_iuf1m"), ExtResource("10_wdg1h"), ExtResource("11_wdg1h")])
 primary_stats = Array[int]([3, 4, 5, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

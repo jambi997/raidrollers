@@ -31,21 +31,25 @@ var max_resource=0
 var hit_bonus_dice=0
 var damage_bonus_dice=0
 var hovered=false
-signal attacked
+signal attacked(target:base_character)
+signal attack_missed(target:base_character)
 signal enemy_hitted
-signal critikal_attacked
-signal healed
+signal critikal_attacked(target:base_character)
+signal healed(amount:int)
 signal rage_gained
 signal resource_gained
 signal critical_healed
 signal buffed
 signal debuffed
-signal damage_taken
+signal got_hit(attacker:base_character)
+signal got_hit_melee(attacker:base_character)
+signal dot_received
+signal damage_taken(amount:int)
 signal stats_changed
-signal movement_gained
+signal movement_gained(amount:int)
 signal dies
 signal over_healed
-signal evaded
+signal evaded(attacker:base_character)
 #signal blocked
 signal turn_ended
 var moving=false
@@ -56,6 +60,12 @@ var marked=false
 @export var dual_wielder=false
 @export var passives:Node2D
 var dots:Node2D
+
+func get_enemy_team():
+	if team==1:
+		return 2
+	if team==2:
+		return 1
 
 func call_stats_changed():
 	stats_changed.emit()
@@ -81,8 +91,11 @@ func add_overtime_effect(effect:base_overtime_effect):
 
 func turn_over_time_effects():
 	for ovt:base_overtime_effect in dots.get_children():
-		await ovt.turn_effect(self)
-	return true
+		if is_instance_valid(self):
+			if is_instance_valid(ovt):
+				await ovt.turn_effect(self)
+	if is_instance_valid(self):
+		return true
 
 func activation_start():
 	action_used=false
@@ -107,12 +120,14 @@ func lose_mark():
 	modulate.r=1
 
 func activation_ends():
+	await turn_passive_effects()
 	action_used=false
 	quick_action_used=false
 	gain_movement(max_movement-movement)
 	#movement=max_movement
 	exhaust(1)
 	Autoload.current_map.activation_ended()
+	return true
 	pass
 
 func teleport_to(dest:Vector2):
@@ -205,12 +220,18 @@ func turn_passive_effects():
 		await tpassive.turn_end(self)
 	return true
 
+func round_end_passive_effects():
+	if len(passives.get_children())==0:
+		return false
+	for tpassive:base_passive in passives.get_children():
+		if tpassive!=null:
+			await tpassive.round_end(self)
+	if is_instance_valid(self):
+		return true
+	
 func round_ends():
 	action_used=false
 	#movement=max_movement
-	await turn_over_time_effects()
-	await turn_passive_effects()
-	#exhaust_count=max_exhaust_count
 	gain_exhc(max_exhaust_count)
 	#modulate.g=1
 	#modulate.b=1
@@ -223,7 +244,14 @@ func round_ends():
 		if Util.dice(20)==20:
 			gain_resource(1)
 	turn_ended.emit()
-	return true
+	if !is_instance_valid(self):
+		return 
+	await round_end_passive_effects()
+	if !is_instance_valid(self):
+		return 
+	await turn_over_time_effects()
+	if is_instance_valid(self):
+		return true
 
 func turn_starts():
 	pass
@@ -494,6 +522,9 @@ func attack(target:base_character,ability:res_ability):
 		if quick_action_used:
 			action_used=true
 		quick_action_used=true
+	if ability.keywords.has(Autoload.keywords.slow):
+		action_used=true
+		quick_action_used=true
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
 	var rollspeed=1
 	if len(cas)>1 or ability.keywords.has(Autoload.keywords.quick):
@@ -502,7 +533,7 @@ func attack(target:base_character,ability:res_ability):
 		#ttarget
 		if ttarget==null or ttarget==self:
 			continue
-		var hit:Array[int]=await Util.roll_hit_vis(temp_hit_bonus+ calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,rollspeed,ability.damage_type)
+		var hit:Array[int]=await Util.roll_hit_vis(temp_hit_bonus+ calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice-ttarget.evasion,6,2,ttarget.global_position,2,ability.damage_type)
 		if ttarget==null or ttarget==self:
 			continue
 		if !ttarget.alive or Util.calc_dice_result(hit)>=7:
@@ -514,7 +545,8 @@ func attack(target:base_character,ability:res_ability):
 			var crit_bonus:int=0
 			if Util.is_crit(hit,6):
 				crit_bonus+=ability.crit_bonus_dice
-				critikal_attacked.emit()
+				if ttarget==target:
+					critikal_attacked.emit(target)
 				spawn_text_ind("critiacal",self.global_position)
 				gain_rage(1)
 			##roll damage
@@ -527,22 +559,27 @@ func attack(target:base_character,ability:res_ability):
 			#var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
 			var tdamage_dices: = await Util.roll_hit_vis(ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,rollspeed,ability.damage_type)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
-			if ability.damage_type==Autoload.damage_types.physical:
-				tdamage-=ttarget.armor[ability.damage_type]
+			#if ability.damage_type==Autoload.damage_types.physical:
+				#tdamage-=ttarget.armor[ability.damage_type]
 			tdamage+=calc_stat_bonus(ability.primary_stat,5)
 			print(ability.damage_type,ttarget.armor,tdamage,"damage things")
 			if ttarget==null:
 				continue
 			tdamage=clamp(tdamage,1, 999999)
-			ttarget.take_damage(tdamage)
-			spawn_text_ind(str(tdamage),ttarget.global_position)
+			ttarget.take_damage(tdamage,ability.damage_type)
+			if target==ttarget:
+				target.got_hit.emit(self)
+				if ability.range==1:
+					target.got_hit_melee.emit(self)
+			#spawn_text_ind(str(tdamage),ttarget.global_position)
 			#spawn_hit_ind(tdamage_dices,ttarget.global_position)
 			#if Util.dice(tdamage)>1:
 			gain_rage(1+int(tdamage/10))
 		else:
 			#print("evaded")
+			attack_missed.emit(ttarget)
 			spawn_text_ind("miss",ttarget.global_position)
-			ttarget.evaded.emit()
+			ttarget.evaded.emit(self)
 		#return false
 	return true
 	pass
@@ -557,12 +594,14 @@ func take_heal(theal):
 		rotation_degrees=0
 	healed.emit()
 
-func take_damage(damage:int):
+func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.physical):
+	damage-=armor[type]
 	damage=clamp(damage,1,max_health)
 	health-=damage
 	if is_res_rage():
 		gain_rage(int(damage/5))
-	damage_taken.emit()
+	damage_taken.emit(damage)
+	spawn_text_ind(str(damage),global_position)
 	if health<=0:
 		death()
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bi4bdhtp23e2e"]
+
+[ext_resource type="Script" uid="uid://6vwbs2sqvg55" path="res://main/resources/abilities/passives/reflective_skin.gd" id="1_xhef5"]
+
+[node name="Reflective Skin" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_xhef5")
+details = "1d6 chance to deal damage to melee attackers"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

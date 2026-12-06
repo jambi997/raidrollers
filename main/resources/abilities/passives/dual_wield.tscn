@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bbwthorjre4cx"]
+
+[ext_resource type="Script" uid="uid://daaiodogv722y" path="res://main/resources/abilities/passives/dual_wield.gd" id="1_mt4mv"]
+
+[node name="Dual Wield" type="Node2D" unique_id=1054664271]
+script = ExtResource("1_mt4mv")
+details = "Negates the offhand hitpenalty"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

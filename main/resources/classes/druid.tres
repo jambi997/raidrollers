@@ -112,6 +112,7 @@ name = "Druid"
 resource_type = 2
 available_subclasses = Array[ExtResource("2_0jpr5")]([SubResource("Resource_237h6")])
 ability_pool = Array[ExtResource("1_xclry")]([SubResource("Resource_poe6y"), SubResource("Resource_xclry"), SubResource("Resource_0jpr5"), SubResource("Resource_vc81d"), SubResource("Resource_733ia"), SubResource("Resource_f57c5"), SubResource("Resource_c6pyd"), SubResource("Resource_ds82d")])
+passive_pool = Array[String](["uid://b46cr007dh50l", "uid://bi4bdhtp23e2e", "uid://bdlcuj7ujncyp", "uid://c0701g23244hi", "uid://bci55udmqf01b", "uid://tkm7sdpee7yr"])
 starting_equipment = Array[ExtResource("4_733ia")]([ExtResource("5_xclry"), ExtResource("6_0jpr5"), ExtResource("7_0jpr5")])
 primary_stats = Array[int]([4, 1, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

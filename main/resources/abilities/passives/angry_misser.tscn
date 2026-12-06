@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://tkm7sdpee7yr"]
+
+[ext_resource type="Script" uid="uid://bvvvxqcs25k58" path="res://main/resources/abilities/passives/angry_misser.gd" id="1_37gaa"]
+
+[node name="Angry misser" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_37gaa")
+details = "Gains a resource when an attack is missed"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

@@ -106,6 +106,7 @@ func start_new_round():
 	
 func wpath():
 	if current_char==null or current_playing==2:
+		print("happened the movement issue")
 		return
 	Autoload.current_map.clear_markers()
 	await Autoload.current_map.walk_path()
@@ -172,7 +173,7 @@ func select_target(trg:base_character,force=false):
 			await current_char.attack(trg,current_ability)
 			spawn_data(current_char)
 			#select_target(current_char,true)
-			if current_ability!=null and (current_ability.keywords.has(Autoload.keywords.slow)or (current_char.action_used and current_char.quick_action_used)):
+			if current_ability!=null and  ((current_char.action_used and current_char.quick_action_used)):
 				_on_button_pressed()
 			Autoload.current_map.clear_markers()
 			if Autoload.current_map.check_for_clear_room():
@@ -226,7 +227,7 @@ func spawn_data(trg:base_character):
 func _on_button_pressed() -> void:
 	if current_char==null:
 		return
-	current_char.activation_ends()
+	await current_char.activation_ends()
 	current_char=null
 	#current_char.exhaust()
 	Autoload.current_map.activation_ended()

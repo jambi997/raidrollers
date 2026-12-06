@@ -12,12 +12,12 @@
 [ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="6_pryal"]
 [ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="7_psool"]
 [ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="8_r5ae0"]
+[ext_resource type="Resource" uid="uid://dfgim23a22oin" path="res://main/resources/units/bandits/bandit_assassin.tres" id="9_ieta1"]
 [ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="10_bp0hv"]
-[ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/bosses/lizardous.tres" id="12_ieta1"]
 
 [sub_resource type="Resource" id="Resource_ieta1"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2"), ExtResource("6_4ssn6"), ExtResource("6_4ssn6"), ExtResource("6_4ssn6")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2")])
 loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("6_pryal"), ExtResource("7_psool"), ExtResource("8_r5ae0")])
 loot_amount = 1
 xp = 10
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_mu608"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("4_coeo2"), ExtResource("3_coeo2"), ExtResource("4_coeo2"), ExtResource("4_coeo2"), ExtResource("3_coeo2")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("9_ieta1"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt"), ExtResource("3_mtlpt")])
 loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("8_r5ae0"), ExtResource("7_psool"), ExtResource("10_bp0hv"), ExtResource("6_pryal")])
 loot_amount = 2
 xp = 20
@@ -33,10 +33,10 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_pryal"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("12_ieta1")])
-loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("6_pryal"), ExtResource("7_psool"), ExtResource("8_r5ae0")])
-loot_amount = 1
-xp = 30
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2"), ExtResource("3_coeo2"), ExtResource("3_mtlpt"), ExtResource("4_coeo2"), ExtResource("6_4ssn6")])
+loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("8_r5ae0"), ExtResource("7_psool"), ExtResource("10_bp0hv"), ExtResource("6_pryal")])
+loot_amount = 2
+xp = 20
 metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_llwpp"]

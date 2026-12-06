@@ -124,9 +124,10 @@ func get_available_enemies()->Array[base_character]:
 			enemies.append(en)
 	return enemies
 
+#ISSUE for some reason units cant move after getting back their turn
 func round_ends():
 	for unit:base_character in unit_pool.get_children():
-		if unit!=null:
+		if unit!=null and is_instance_valid(unit):
 			await unit.round_ends()
 	return true
 	pass

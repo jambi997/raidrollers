@@ -3,6 +3,7 @@ class_name base_hit_indicator
 
 @export var label:Label
 @export var labelcont:PanelContainer
+@export var timer:Timer
 #@export var diceworld:Node3D
 #@export var diceplace:Node3D
 var d6path=preload("res://main/game/ui/dices/d6.tscn")
@@ -57,8 +58,8 @@ func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.dam
 	#diceroller.quick_roll()
 	await diceroller.roll_finnished
 	await Util.wait_until(0.3)
-	print(diceroller.per_dice_result())
-	queue_free()
+	#print(diceroller.per_dice_result())
+	timer.start()
 	return diceroller.per_dice_result()
 	pass
 
@@ -100,3 +101,8 @@ func display_text(text:String,pos:Vector2):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_timer_timeout() -> void:
+	queue_free()
+	pass # Replace with function body.
