@@ -9,5 +9,6 @@ hit_bonus = 1
 range = 0
 primary_stat = 4
 sides = 8
+damage_type = 7
 keywords = Array[int]([6, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

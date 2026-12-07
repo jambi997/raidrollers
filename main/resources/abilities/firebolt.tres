@@ -6,7 +6,6 @@
 script = ExtResource("1_36nj1")
 name = "firebolt"
 resource_cost = 1
-hit_bonus = 1
 range = 7
 primary_stat = 3
 sides = 8

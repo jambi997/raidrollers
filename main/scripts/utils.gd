@@ -24,6 +24,11 @@ static func roll_hit(advantage:int=0,dsides=6,dices=2)->Array[int]:
 			all_dices.erase(tmin)
 	return calc_dices
 
+static func spawn_text_ind(text:String, tpos:Vector2):
+	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
+	Autoload.ui_handler.add_child(thi)
+	await thi.display_text(text,tpos) 
+
 static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vector2(0,0),rollspeed=1,dtype:Autoload.damage_types=0)->Array[int]:
 	var advantagous=true
 	if advantage<0:
@@ -31,7 +36,8 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 		advantage*=-1
 	var hind:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
 	if Autoload.current_map!=null:
-		Autoload.current_map.add_child(hind)
+		Autoload.ui_handler.add_child(hind)
+		#Autoload.current_map.add_child(hind)
 	var all_dices:Array[int]=[]
 	var calc_dices:Array[int]=[]
 	#for i in dices+advantage:
@@ -53,6 +59,8 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 			all_dices.erase(tmin)
 	#hind.queue_free()
 	#print(tresult)
+	
+	#spawn_text_ind(str(calc_dice_result(calc_dices)),tposition)
 	return calc_dices
 	pass
 	pass

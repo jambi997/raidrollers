@@ -116,6 +116,7 @@ func wpath():
 	Autoload.current_map.clear_markers()
 	await Autoload.current_map.walk_path()
 	Autoload.current_map.movement_line.clear_points()
+	Autoload.current_map.current_path.clear()
 	select_target(current_char,true)
 
 func add_movement_button(trg:base_character):

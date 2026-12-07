@@ -17,7 +17,8 @@ var armor:Dictionary[Autoload.damage_types,int]={
 	3:0,
 	4:0,
 	5:0,
-	6:0
+	6:0,
+	7:0
 }
 var alive=true
 var evasion:int=0
@@ -369,18 +370,20 @@ func gain_rage(amount=1):
 		gain_resource(amount)
 
 func spawn_text_ind(text:String, pos:Vector2):
-	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
-	Autoload.current_map.add_child(thi)
+	Util.spawn_text_ind(text,pos)
+	#var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
 	#Autoload.ui_handler.add_child(thi)
-	pos.y-=30
-	thi.display_text(text,pos) 
+	#thi.display_text(text,pos) 
+	#Autoload.current_map.add_child(thi)
+	#Autoload.ui_handler.add_child(thi)
+	#pos.y-=30
 
 func spawn_hit_ind(dices:Array[int],pos:Vector2):
 	var thi:base_hit_indicator=load("res://main/game/ui/hit_indicator.tscn").instantiate()
-	Autoload.current_map.add_child(thi)
-	#Autoload.ui_handler.add_child(thi)
-	pos.y-=30
+	#Autoload.current_map.add_child(thi)
+	Autoload.ui_handler.add_child(thi)
 	thi.display_hit(dices,pos) 
+	#pos.y-=30
 
 func heal_action(target:base_character,ability:res_ability):
 	resource-=ability.resource_cost

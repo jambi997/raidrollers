@@ -39,7 +39,8 @@ enum damage_types {
 	poison=3,
 	holy=4,
 	dark=5,
-	bleed=6
+	bleed=6,
+	magic=7
 }
 
 func start_adventure():

@@ -15,37 +15,35 @@
 [sub_resource type="Resource" id="Resource_lbm23"]
 script = ExtResource("1_61pd6")
 name = "Magic Missile"
-resource_cost = 2
-hit_bonus = 3
+resource_cost = 3
+hit_bonus = 2
 range = 8
 primary_stat = 4
 dices = 3
-sides = 4
-crit_bonus_dice = 3
+damage_type = 7
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_ds82d"]
 script = ExtResource("1_61pd6")
 name = "ice knife"
-resource_cost = 3
-hit_bonus = 1
-range = 7
+resource_cost = 2
+range = 4
 primary_stat = 3
 sides = 8
 damage_type = 2
-keywords = Array[int]([0, 8, 2])
+keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_iuf1m"]
 script = ExtResource("1_61pd6")
-name = "Bomb"
+name = "Magic bomb"
 resource_cost = 4
 damage_bonus = -1
 range = 6
 primary_stat = 3
-radious = 3
-sides = 20
-damage_type = 1
+radious = 2
+sides = 12
+damage_type = 7
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -57,6 +55,7 @@ hit_bonus = 2
 range = 6
 primary_stat = 4
 radious = 3
+damage_type = 7
 keywords = Array[int]([7])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -68,16 +67,16 @@ hit_bonus = 1
 primary_stat = 4
 dices = 3
 sides = 20
+damage_type = 5
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_yvlu1"]
 script = ExtResource("1_61pd6")
 name = "Slow"
 resource_cost = 2
-hit_bonus = 1
 range = 4
 primary_stat = 4
-damage_type = 5
+damage_type = 7
 keywords = Array[int]([0, 8])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
@@ -86,6 +85,7 @@ script = ExtResource("1_61pd6")
 name = "Poison Rain"
 resource_cost = 4
 hit_bonus = 2
+damage_bonus = -2
 range = 10
 primary_stat = 3
 radious = 30

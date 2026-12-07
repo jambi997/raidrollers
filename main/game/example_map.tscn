@@ -59,10 +59,11 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_kovxv")
 
-[node name="Example_map" type="Node2D" unique_id=988726027 node_paths=PackedStringArray("tilemap", "tilemarkers", "movement_line", "unit_pool")]
+[node name="Example_map" type="Node2D" unique_id=988726027 node_paths=PackedStringArray("tilemap", "tilemarkers", "camera_2d", "movement_line", "unit_pool")]
 script = ExtResource("1_30wv5")
 tilemap = NodePath("map")
 tilemarkers = NodePath("markers")
+camera_2d = NodePath("Camera2D")
 raiding_party = Array[ExtResource("2_nmh4i")]([ExtResource("3_pvhw7"), ExtResource("4_y0o5j"), ExtResource("5_kovxv"), ExtResource("6_qh0nh"), ExtResource("7_1dqmc")])
 room_enemies = Array[ExtResource("2_nmh4i")]([ExtResource("4_pvhw7"), ExtResource("4_pvhw7"), ExtResource("4_pvhw7"), ExtResource("7_k4eyx")])
 movement_line = NodePath("Line2D")

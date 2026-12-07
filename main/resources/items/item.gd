@@ -9,7 +9,8 @@ class_name res_item
 	3:0,
 	4:0,
 	5:0,
-	6:0
+	6:0,
+	7:0,
 }
 @export var evasion=0
 @export var ability:res_ability

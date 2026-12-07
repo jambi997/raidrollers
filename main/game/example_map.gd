@@ -3,6 +3,7 @@ class_name base_map
 
 @export var tilemap:TileMapLayer
 @export var tilemarkers:TileMapLayer
+@export var camera_2d: Camera2D 
 
 @export var raiding_party:Array[res_entity]
 @export var room_enemies:Array[res_entity]
@@ -13,6 +14,7 @@ var current_path:Array[Vector2]=[]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#camera_2d.zoom=Vector2(1.6667,1.6667)
 	raiding_party=Autoload.warband.units
 	Autoload.current_map=self
 	place_markers()
@@ -78,7 +80,7 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 			tent.lvl+=(ally.lvl-tent.lvl)/2
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	body.global_position= to_global(tilemarkers.map_to_local(cell))
-	body.global_position.y+=5
+	#body.global_position.y+=5
 	unit_pool.add_child(body)
 	body.set_up_char(tent)
 	return body
@@ -116,6 +118,15 @@ func get_enemies()->Array[base_character]:
 		if tent.team!=1:
 			enemies.append(tent)
 	return enemies
+
+func find_character(pos:Vector2)->base_character:
+	for char:base_character in get_characters():
+		if char.global_position==pos:
+			return char
+	return null
+
+func get_characters():#->Array[base_character]:
+	return unit_pool.get_children()
 
 func get_available_enemies()->Array[base_character]:
 	var enemies:Array[base_character]=[]

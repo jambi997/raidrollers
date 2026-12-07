@@ -6,7 +6,6 @@
 script = ExtResource("1_bdoq5")
 name = "fireball"
 resource_cost = 2
-hit_bonus = 1
 range = 6
 primary_stat = 3
 radious = 1
