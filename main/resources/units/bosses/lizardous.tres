@@ -50,6 +50,7 @@ script = ExtResource("3_wxjg0")
 name = "Lizardous"
 cclass = ExtResource("2_wxjg0")
 abilities = Array[ExtResource("1_jrgm7")]([SubResource("Resource_dfhvp"), SubResource("Resource_m8xn1"), SubResource("Resource_wxjg0"), SubResource("Resource_ochf1")])
+passives = Array[String](["uid://bi4bdhtp23e2e", "uid://bci55udmqf01b", "uid://b46cr007dh50l"])
 lvl = 30
 strength = 15
 dexterity = 10
