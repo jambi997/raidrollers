@@ -81,7 +81,7 @@ hit_bonus = -1
 damage_bonus = -1
 range = 6
 primary_stat = 3
-radious = 3
+radious = 2
 keywords = Array[int]([0, 8, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 

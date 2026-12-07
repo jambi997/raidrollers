@@ -52,9 +52,9 @@ func lvl_up(amount):
 		return
 	lvl+=1
 	if lvl%6==0:
-		skill_point+=1
-	elif lvl%3==0:
 		passive_point+=1
+	elif lvl%3==0:
+		skill_point+=1
 	#else:
 	atribute_point+=1
 

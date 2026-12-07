@@ -6,6 +6,7 @@ class_name base_ui_handler
 @export var action_tab:PanelContainer
 var current_char:base_character=null
 var current_playing:int=0
+var won=false
 #@export var
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,12 +24,16 @@ func purge_abilities():
 
 
 func win():
+	if won:
+		return
+	won=true
 	print("game won")
 	Autoload.save_party()
 	Autoload.warband.gain_items(Autoload.current_dungeon.current_room.get_reward_loot())
 	Autoload.warband.distribute_xp(Autoload.current_dungeon.current_room.get_reward_xp())
 	await Util.wait_until(1)
 	Autoload.root_scene.go_next_room()
+	won=false
 	#Autoload.current_map.room_enemies+=Autoload.current_map.room_enemies
 	#Autoload.current_map.spawn_enemies()
 	pass
@@ -204,6 +209,9 @@ func update_stats(trg=base_character):
 		buttoncontainer.add_child(add_movement_button(trg))
 		for ability in get_all_abilites(trg):
 			var button := Button.new()
+			#button.get_tooltip()
+			#button
+			button.tooltip_text=str(ability.dices)+"d"+str(ability.sides)+"+"+str(ability.hit_bonus)
 			button.text=ability.name
 			buttoncontainer.add_child(button)
 			set_up_ability(button,ability)

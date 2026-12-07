@@ -93,6 +93,7 @@ metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 script = ExtResource("1_xclry")
 name = "Leaf Dance"
 resource_cost = 3
+damage_bonus = -1
 range = 5
 primary_stat = 4
 radious = 4

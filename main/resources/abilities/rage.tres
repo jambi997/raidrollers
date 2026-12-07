@@ -7,5 +7,5 @@ script = ExtResource("1_s53fb")
 name = "Rage"
 range = 0
 primary_stat = 4
-keywords = Array[int]([6, 3])
+keywords = Array[int]([6, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

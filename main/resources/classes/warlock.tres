@@ -1,12 +1,94 @@
 [gd_resource type="Resource" script_class="res_class" format=3 uid="uid://qjn6h0j2ies8"]
 
 [ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_ooibb"]
+[ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="2_ooibb"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_6v653"]
+[ext_resource type="Resource" uid="uid://bgcu1krbdo1wd" path="res://main/resources/abilities/fire_eyes.tres" id="3_au0tm"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_rmh5c"]
 [ext_resource type="Resource" uid="uid://cg7utnl87cp74" path="res://main/resources/items/armor/grey_robes.tres" id="6_a816i"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_ku16l"]
 [ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/weapon/dagger.tres" id="7_wnjlm"]
 [ext_resource type="Resource" uid="uid://dv44gmlrvf0ws" path="res://main/resources/items/helmet/mask.tres" id="8_wnjlm"]
+
+[sub_resource type="Resource" id="Resource_uhqr1"]
+script = ExtResource("1_ooibb")
+name = "Poison bolt"
+resource_cost = 1
+range = 4
+primary_stat = 4
+sides = 8
+damage_type = 3
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_ooibb"]
+script = ExtResource("1_ooibb")
+name = "Death touch"
+resource_cost = 4
+hit_bonus = 1
+primary_stat = 5
+dices = 3
+sides = 12
+crit_bonus_dice = 3
+damage_type = 5
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://b4krphbs5re46"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_au0tm"]
+script = ExtResource("1_ooibb")
+name = "Firetouch"
+resource_cost = 2
+hit_bonus = 1
+primary_stat = 5
+dices = 2
+crit_bonus_dice = 2
+damage_type = 1
+overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_6v653"]
+script = ExtResource("1_ooibb")
+name = "Freezing presence"
+resource_cost = 4
+range = 2
+primary_stat = 5
+radious = 3
+damage_type = 2
+keywords = Array[int]([0, 3, 8])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_ke8gi"]
+script = ExtResource("1_ooibb")
+name = "Dark bolt"
+resource_cost = 2
+range = 6
+primary_stat = 4
+dices = 2
+sides = 8
+damage_type = 5
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_rmh5c"]
+script = ExtResource("1_ooibb")
+name = "Scaphism"
+resource_cost = 3
+range = 3
+primary_stat = 5
+sides = 12
+damage_type = 6
+overtime_effect = "uid://dtxi465jv653f"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_gvf5v"]
+script = ExtResource("1_ooibb")
+name = "Plague"
+resource_cost = 4
+range = 12
+primary_stat = 4
+radious = 1
+damage_type = 3
+overtime_effect = "uid://de8ait3qyqj38"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_wwquc"]
 script = ExtResource("3_6v653")
@@ -22,7 +104,8 @@ metadata/_custom_type_script = "uid://bh16kyofa3dn4"
 script = ExtResource("5_rmh5c")
 name = "Warlock"
 available_subclasses = Array[ExtResource("3_6v653")]([SubResource("Resource_wwquc"), SubResource("Resource_l1aug")])
-passive_pool = Array[String](["uid://b46cr007dh50l", "uid://8agcjewy6ts3", "uid://bbwthorjre4cx", "uid://3s2vh6krmxo2"])
+ability_pool = Array[ExtResource("1_ooibb")]([SubResource("Resource_uhqr1"), ExtResource("2_ooibb"), ExtResource("3_au0tm"), SubResource("Resource_ooibb"), SubResource("Resource_au0tm"), SubResource("Resource_6v653"), SubResource("Resource_ke8gi"), SubResource("Resource_rmh5c"), SubResource("Resource_gvf5v")])
+passive_pool = Array[String](["uid://b46cr007dh50l", "uid://8agcjewy6ts3", "uid://bbwthorjre4cx", "uid://3s2vh6krmxo2", "uid://c0701g23244hi", "uid://u58ryvgvsl6q"])
 starting_equipment = Array[ExtResource("6_ku16l")]([ExtResource("6_a816i"), ExtResource("7_wnjlm"), ExtResource("8_wnjlm")])
-primary_stats = Array[int]([5, 3, 1, 4])
+primary_stats = Array[int]([5, 4, 1, 4])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

@@ -23,7 +23,9 @@ func refresh_classes():
 "res://main/resources/classes/barbarian.tres",
 "res://main/resources/classes/wizard.tres",
 "res://main/resources/classes/druid.tres",
-"res://main/resources/classes/paladin.tres"
+"res://main/resources/classes/paladin.tres",
+"res://main/resources/classes/warlock.tres"
+
 ]
 var names:Array[String]=["Pete","Joe","Karn","Fred"]
 
@@ -38,8 +40,9 @@ func clean():
 		char.queue_free()
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("inventory") and Autoload.current_map!=null:
+	if Input.is_action_just_pressed("inventory") and Autoload.current_map!=null:
 		visible=!visible
+		#show()
 
 #func present_ability_options(char:res_entity):
 	#var abilities=[]

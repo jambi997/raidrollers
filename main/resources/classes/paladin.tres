@@ -23,7 +23,17 @@ radious = 3
 dices = 2
 damage_type = 1
 keywords = Array[int]([0, 3])
-overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_5w8yn"]
+script = ExtResource("1_4px2b")
+name = "Retribution"
+resource_cost = 3
+hit_bonus = 1
+sides = 20
+crit_bonus_dice = 2
+damage_type = 4
+keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_suol4"]
@@ -41,8 +51,8 @@ script = ExtResource("5_3u58f")
 name = "Paladin"
 resource_type = 2
 available_subclasses = Array[ExtResource("3_nbp7s")]([SubResource("Resource_suol4"), SubResource("Resource_4px2b")])
-ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f"), ExtResource("5_nbp7s"), ExtResource("6_5w8yn"), SubResource("Resource_3u58f")])
-passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://8agcjewy6ts3", "uid://dykaw5v763r45", "uid://bi4bdhtp23e2e", "uid://bci55udmqf01b", "uid://c0701g23244hi", "uid://bdlcuj7ujncyp", "uid://u58ryvgvsl6q"])
+ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f"), ExtResource("5_nbp7s"), ExtResource("6_5w8yn"), SubResource("Resource_3u58f"), SubResource("Resource_5w8yn")])
+passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://8agcjewy6ts3", "uid://dykaw5v763r45", "uid://bi4bdhtp23e2e", "uid://bci55udmqf01b", "uid://c0701g23244hi", "uid://bdlcuj7ujncyp", "uid://u58ryvgvsl6q", "uid://blg0csulb2itb"])
 starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv"), ExtResource("10_7tgmb")])
 primary_stats = Array[int]([0, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

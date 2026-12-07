@@ -51,8 +51,8 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 			var tmin = all_dices.min()
 			calc_dices.append(tmin)
 			all_dices.erase(tmin)
-	hind.queue_free()
-	print(tresult)
+	#hind.queue_free()
+	#print(tresult)
 	return calc_dices
 	pass
 	pass
@@ -76,7 +76,7 @@ static func wait_until(sec:float=1):
 	#if Autoload.root_scene:
 		#Autoload.root_scene.add_child(timer)
 	#else:
-	Autoload.add_child(timer)
+	Autoload.root_scene.add_child(timer)
 	timer.start()
 	await timer.timeout
 	timer.queue_free()

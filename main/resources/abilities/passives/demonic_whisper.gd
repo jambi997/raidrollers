@@ -17,6 +17,6 @@ func round_end(char:base_character):
 	#targets.erase(char)
 	var target=targets.pick_random()
 	if target!=null:
-		var damage=await Util.roll_hit_vis(0,20,1,target.global_position,2,damage_type)
+		var damage=await Util.roll_hit_vis(0,6,1,target.global_position,2,damage_type)
 		target.take_damage(Util.calc_dice_result(damage),damage_type)
 	return true

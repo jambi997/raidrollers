@@ -57,9 +57,10 @@ func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.dam
 		diceroller.quick_roll()
 	#diceroller.quick_roll()
 	await diceroller.roll_finnished
-	await Util.wait_until(0.3)
+	await Util.wait_until(0.2)
 	#print(diceroller.per_dice_result())
 	timer.start()
+	#queue_free()
 	return diceroller.per_dice_result()
 	pass
 

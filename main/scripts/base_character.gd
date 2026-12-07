@@ -86,8 +86,9 @@ func add_overtime_effect(effect:base_overtime_effect):
 	for dot in dots.get_children():
 		if dot.name==effect.name:
 			print("returned")
-			return
+			return false
 	dots.add_child(effect)
+	return true
 
 func turn_over_time_effects():
 	for ovt:base_overtime_effect in dots.get_children():
@@ -244,12 +245,10 @@ func round_ends():
 		if Util.dice(20)==20:
 			gain_resource(1)
 	turn_ended.emit()
-	if !is_instance_valid(self):
-		return 
-	await round_end_passive_effects()
-	if !is_instance_valid(self):
-		return 
-	await turn_over_time_effects()
+	if is_instance_valid(self):
+		await round_end_passive_effects()
+	if is_instance_valid(self):
+		await turn_over_time_effects()
 	if is_instance_valid(self):
 		return true
 
@@ -394,7 +393,7 @@ func heal_action(target:base_character,ability:res_ability):
 	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,team)
 	for ttarget in cas:
 		var hit:Array[int]=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice,6,2)
-		if Util.calc_dice_result(hit)>=3:
+		if Util.calc_dice_result(hit)>=4:
 			var crit_bonus:int=0
 			if Util.is_crit(hit,6):
 				crit_bonus+=ability.crit_bonus_dice
@@ -402,13 +401,15 @@ func heal_action(target:base_character,ability:res_ability):
 			var ot:=ability.get_overtime_effect()
 			if ot!=null:
 				ttarget.add_overtime_effect(ot)
+			if target.health>=target.max_health:
+				continue
 			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
 			var theal = Util.calc_dice_result(theal_dices)
 			theal+=calc_stat_bonus(ability.primary_stat,5)
 			ttarget.take_heal(theal)
 			#print("healed",ttarget.health)
 			#print(tdamage_dices," damage",)
-			spawn_hit_ind(theal_dices,ttarget.global_position)
+			#spawn_hit_ind(theal_dices,ttarget.global_position)
 		else:
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
@@ -424,17 +425,21 @@ func evocation_action(target:base_character,ability:res_ability):
 		if quick_action_used:
 			action_used=true
 		quick_action_used=true
-	if Util.calc_dice_result(hit)>=6:
-		#var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
-		var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices,target.global_position,ability.damage_type))
-		gain_resource(rh)
-		spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
-		return true
-	else:
-		#print("evaded")
-		spawn_text_ind("miss",target.global_position)
-		target.evaded.emit()
-		return false
+	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,team)
+	for ttarget in cas:
+		if ttarget.resource>=ttarget.max_resource:
+			continue
+		if Util.calc_dice_result(hit)>=6:
+			#var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
+			var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices,target.global_position,ability.damage_type))
+			ttarget.gain_resource(rh)
+			spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
+			return true
+		else:
+			#print("evaded")
+			spawn_text_ind("miss",ttarget.global_position)
+			ttarget.evaded.emit()
+			return false
 
 func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:String):
 	resource-=ability.resource_cost
@@ -585,7 +590,12 @@ func attack(target:base_character,ability:res_ability):
 	pass
 
 func take_heal(theal):
-	health+=theal
+	#if health>=max_health:
+		#return
+	if theal+health>max_health:
+		theal=max_health-health
+	health+=clamp(theal,0,9999)
+	spawn_text_ind(str(theal),global_position)
 	if health>max_health:
 		health=max_health
 		over_healed.emit()
@@ -596,7 +606,7 @@ func take_heal(theal):
 
 func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.physical):
 	damage-=armor[type]
-	damage=clamp(damage,1,max_health)
+	damage=clamp(damage,1,9999999)#max_health)
 	health-=damage
 	if is_res_rage():
 		gain_rage(int(damage/5))
@@ -605,15 +615,18 @@ func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.
 	if health<=0:
 		death()
 
+func check_to_remove():
+	if health<-max_health*0.9:
+		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
+		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
+		queue_free()
+
 func death():
 	alive=false
 	#hide()
 	rotation_degrees=90
 	dies.emit()
 	#await Util.wait_until(0.1)
-	if health<-max_health*0.9:
-		var tile =Autoload.current_map.get_selected_mark_tile(global_position)
-		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
-		queue_free()
+	#if health<-max_health*0.9:
 		
 	

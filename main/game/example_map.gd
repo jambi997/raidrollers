@@ -129,6 +129,9 @@ func round_ends():
 	for unit:base_character in unit_pool.get_children():
 		if unit!=null and is_instance_valid(unit):
 			await unit.round_ends()
+	await Util.wait_until(0.1)
+	for unit:base_character in unit_pool.get_children():
+		unit.check_to_remove()
 	return true
 	pass
 

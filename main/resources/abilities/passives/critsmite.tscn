@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blg0csulb2itb"]
+
+[ext_resource type="Script" uid="uid://bpq8gq2ms3oqj" path="res://main/resources/abilities/passives/critsmite.gd" id="1_wm42r"]
+
+[node name="Warriors smite" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_wm42r")
+details = "Deal high holy damage to target upon a crit"
+damage_type = 4
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

@@ -45,16 +45,9 @@ enemies = Array[ExtResource("2_suetp")]([ExtResource("10_c5wod"), ExtResource("1
 xp = 5
 metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
-[sub_resource type="Resource" id="Resource_r5ae0"]
-script = ExtResource("1_yvw7e")
-scene = "uid://dym0shyse7kde"
-enemies = Array[ExtResource("2_suetp")]([ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006"), ExtResource("13_wx006")])
-xp = 10
-metadata/_custom_type_script = "uid://yv0jpt1hbrib"
-
 [resource]
 script = ExtResource("14_v1dyc")
-rooms = Array[ExtResource("1_yvw7e")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool"), SubResource("Resource_r5ae0")])
+rooms = Array[ExtResource("1_yvw7e")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool")])
 boss_rooms = Array[ExtResource("1_yvw7e")]([SubResource("Resource_5betq")])
 final_boss_room = SubResource("Resource_pryal")
 deepness = 10
