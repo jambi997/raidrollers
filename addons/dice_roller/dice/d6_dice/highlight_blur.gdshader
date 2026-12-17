@@ -7,4 +7,5 @@ void fragment() {
 		+ 0.2 * cos(frequency * PI * TIME + density * UV.x) * cos(density * UV.y)
 		+ 0.2 * cos(-frequency * PI * TIME + density * UV.x) * cos(density * UV.y)
 	;
+	
 }

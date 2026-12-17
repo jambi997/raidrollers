@@ -24,7 +24,11 @@ func _ready() -> void:
 	#pass
 
 func get_pos(pos:Vector2):
+	if Autoload.current_map==null:
+		return null
 	var trg=Autoload.current_map.find_character(pos)
+	if !is_instance_valid(trg) or trg==null:
+		return null
 	var screen_pos=trg.get_global_transform_with_canvas().origin
 	screen_pos=screen_pos/Vector2( Autoload.root_scene.sviewport.size)*Autoload.root_scene.sviewportcontainer.size
 	screen_pos+=Autoload.root_scene.sviewportcontainer.global_position
@@ -33,6 +37,8 @@ func get_pos(pos:Vector2):
 func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.damage_types=0):
 	#print(dices)
 	labelcont.hide()
+	if get_pos(pos)==null:
+		return null
 	global_position=get_pos(pos)
 	#global_position=pos/Autoload.current_map.camera_2d.scale.x
 	#position.y-=30
@@ -79,7 +85,7 @@ func display_dicerolling(dices:Array[int],pos:Vector2,speed=1,dtype:Autoload.dam
 func display_text(text:String,pos:Vector2):
 	global_position=get_pos(pos)
 	labelcont.show()
-	position+=Vector2(randi_range(-15,15),-50)
+	position+=Vector2(randi_range(-15,15),randf_range(-40,-60))
 	#global_position=pos+Vector2(randi_range(-10,10),0)#randi_range(1,-1))
 	#rotation_degrees+=randi_range(-10,10)
 	show()

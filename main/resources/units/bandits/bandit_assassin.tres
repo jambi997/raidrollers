@@ -14,7 +14,7 @@
 script = ExtResource("1_cqbst")
 name = "Assassination"
 resource_cost = 4
-hit_bonus = 3
+hit_bonus = 2
 damage_bonus = -1
 primary_stat = 1
 sides = 20
@@ -27,7 +27,7 @@ script = ExtResource("7_shdrr")
 name = "Assassin"
 cclass = ExtResource("3_cog33")
 abilities = Array[ExtResource("1_cqbst")]([SubResource("Resource_0gdd3"), ExtResource("3_ug2u6")])
-passives = Array[String](["uid://buma7ob837cw0", "uid://bbwthorjre4cx", "uid://tkm7sdpee7yr", "uid://bi4bdhtp23e2e"])
+passives = Array[String](["uid://buma7ob837cw0", "uid://bbwthorjre4cx", "uid://bi4bdhtp23e2e", "uid://6lwq57ulnakw"])
 lvl = 15
 strength = 5
 dexterity = 20

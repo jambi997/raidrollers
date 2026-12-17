@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://d14ltrqcgxge0" path="res://main/resources/dungeons/goblin_cave.tres" id="2_hiqle"]
 [ext_resource type="Resource" uid="uid://bnxvnpnqxhuwg" path="res://main/resources/dungeons/snakepit.tres" id="3_esywv"]
 [ext_resource type="Resource" uid="uid://djqc3p85uctm3" path="res://main/resources/dungeons/bandit_hideout.tres" id="3_hiqle"]
+[ext_resource type="Resource" uid="uid://chm5836js7xas" path="res://main/resources/dungeons/Bonepit.tres" id="5_esywv"]
 
 [resource]
 script = ExtResource("1_oegcs")
-dungeons = Array[ExtResource("1_ehfu7")]([ExtResource("2_hiqle"), ExtResource("3_hiqle"), ExtResource("3_esywv")])
+dungeons = Array[ExtResource("1_ehfu7")]([ExtResource("2_hiqle"), ExtResource("3_esywv"), ExtResource("3_hiqle"), ExtResource("5_esywv")])
 metadata/_custom_type_script = "uid://do8anybeiju3f"

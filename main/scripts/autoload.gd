@@ -45,7 +45,8 @@ enum damage_types {
 
 func start_adventure():
 	var adv:res_adventure=load("res://main/resources/dungeons/maps/adventure.tres").duplicate()
-	adv.placing=0
+	Autoload.warband.lives=3
+	#adv.placing=0
 	Autoload.current_adventure=adv
 	
 	next_dungeon()

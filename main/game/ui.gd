@@ -7,6 +7,7 @@ class_name base_ui_handler
 var current_char:base_character=null
 var current_playing:int=0
 var won=false
+@onready var ability_button:=preload("res://main/game/ui/abilty_button.tscn")
 #@export var
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,6 +25,7 @@ func purge_abilities():
 
 
 func win():
+	await Util.wait_until(1)
 	if won:
 		return
 	won=true
@@ -39,13 +41,17 @@ func win():
 	pass
 
 func lose():
-	Autoload.save_party()
+	if Autoload.warband.defeat():
+		Autoload.root_scene.reload_room()
+		Autoload.save_party()
+		return
 	#await Util.wait_until(1)
 	#Autoload.current_adventure.placing-=1
 	Autoload.current_adventure=null
 	Autoload.current_dungeon=null
 	Autoload.current_map.queue_free()
 	Autoload.current_map=null
+	Autoload.save_party()
 	#Autoload.root_scene.start_dungeon(load("res://main/resources/dungeons/goblin_cave.tres"))
 	Autoload.menu.show()
 	#Autoload.current_map.queue_redraw()
@@ -119,8 +125,13 @@ func wpath():
 	Autoload.current_map.current_path.clear()
 	select_target(current_char,true)
 
+func _input(event: InputEvent) -> void:
+	if Autoload.current_map!=null and !Autoload.current_map.check_for_available_friends() and current_playing==1:
+		monster_turn()
+		return
+
 func add_movement_button(trg:base_character):
-	var mbutton = Button.new()
+	var mbutton= Button.new()
 	mbutton.text="move "+str(trg.movement)
 	var st:Shortcut=Shortcut.new()
 	var eact := InputEventAction.new()
@@ -149,12 +160,16 @@ func mark_targets(ta:res_ability):
 	if len(targets)>0:
 		current_ability=ta
 	for tt:base_character in targets:
-		tt.marked=true
-		tt.modulate.r=10
+		if ta.keywords.has(Autoload.keywords.attack):
+			tt.marking()
+		else:
+			tt.mark_for_heal()
+		#tt.marked=true
+		#tt.modulate.r=10
 		#print("marked")
 
-func set_up_ability(button:Button, ta:res_ability):
-	button.pressed.connect(mark_targets.bind(ta))
+func set_up_ability(button:ui_ability_button, ta:res_ability):
+	button.button.pressed.connect(mark_targets.bind(ta))
 	pass
 
 
@@ -190,10 +205,11 @@ func select_target(trg:base_character,force=false):
 		current_char=trg
 		Autoload.current_map.movement_calc_start()
 		purge_abilities()
-		buttoncontainer.add_child(add_movement_button(trg))
+		#buttoncontainer.add_child(add_movement_button(trg))
 		for ability in get_all_abilites(trg):
-			var button := Button.new()
-			button.text=ability.name
+			var button:ui_ability_button = ability_button.duplicate().instantiate() # #:= Button.new()
+			#button.text=ability.name
+			button.set_up(ability,trg)
 			buttoncontainer.add_child(button)
 			set_up_ability(button,ability)
 			spawn_data(trg)
@@ -205,20 +221,21 @@ func select_target(trg:base_character,force=false):
 	pass
 
 func update_stats(trg=base_character):
-	if trg==current_char:
-		purge_abilities()
-		buttoncontainer.add_child(add_movement_button(trg))
-		for ability in get_all_abilites(trg):
-			var button := Button.new()
-			#button.get_tooltip()
-			#button
-			button.tooltip_text=str(ability.dices)+"d"+str(ability.sides)+"+"+str(ability.hit_bonus)
-			button.text=ability.name
-			buttoncontainer.add_child(button)
-			set_up_ability(button,ability)
-			spawn_data(trg)
-		await trg.stats_changed
-		update_stats(trg)
+	return
+	#if trg==current_char:
+		#purge_abilities()
+		#buttoncontainer.add_child(add_movement_button(trg))
+		#for ability in get_all_abilites(trg):
+			#var button := Button.new()
+			##button.get_tooltip()
+			##button
+			#button.tooltip_text=str(ability.dices)+"d"+str(ability.sides)+"+"+str(ability.hit_bonus)
+			#button.text=ability.name
+			#buttoncontainer.add_child(button)
+			#set_up_ability(button,ability)
+			#spawn_data(trg)
+		#await trg.stats_changed
+		#update_stats(trg)
 
 func get_res_name(res:Autoload.resource_types)->String:
 	var tname =Autoload.resource_types.keys()[res]
@@ -227,6 +244,7 @@ func get_res_name(res:Autoload.resource_types)->String:
 func spawn_data(trg:base_character):
 	for child in datacontainer.get_children():
 		child.queue_free()
+	datacontainer.add_child(add_movement_button(trg))
 	var data=Label.new()
 	data.text="health: "+str(trg.health)+"/"+str(trg.max_health)+" "
 	data.text+=get_res_name(trg.character_sheet.resource_type)+": "+str(trg.resource)+"/"+str(trg.max_resource)

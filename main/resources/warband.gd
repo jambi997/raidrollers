@@ -3,8 +3,15 @@ class_name res_warband
 
 @export var units:Array[res_entity]=[]
 @export var items:Array[res_item]=[]
+@export var lives=3
 #@export var 
 #@export var limit
+
+func defeat():
+	lives-=1
+	if lives<0:
+		return false
+	return true
 
 func add_unit_to_wb(unit:res_entity):
 	units.append(unit)

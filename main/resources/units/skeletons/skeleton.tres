@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://bf82o7jbsl4iv"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_pqh87"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_6kuu2"]
+[ext_resource type="Texture2D" uid="uid://dvdde3g8eb2qn" path="res://art/skeleton.png" id="4_hnqxq"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/weapon/sword.tres" id="5_7uxir"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="9_bhjjh"]
+
+[resource]
+script = ExtResource("9_bhjjh")
+name = "skeleton"
+passives = Array[String](["uid://cixqmnnga1jtp", "uid://u0pqfcwmxfie"])
+lvl = 5
+resource_type = 2
+resilience = 2
+items = Array[ExtResource("4_6kuu2")]([ExtResource("5_7uxir")])
+body = "uid://cviymay61c68c"
+texture = ExtResource("4_hnqxq")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

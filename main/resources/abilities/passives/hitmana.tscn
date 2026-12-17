@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cmnmq76kv57hd"]
+
+[ext_resource type="Script" uid="uid://b0mctveu7nqw8" path="res://main/resources/abilities/passives/hitmana.gd" id="1_o6ccr"]
+
+[node name="Mana skin" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_o6ccr")
+details = "Gain 1 mana when you take damage"
+damage_type = 7
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

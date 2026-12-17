@@ -1,13 +1,14 @@
 extends base_passive
 
-func reflect(char:base_character,target:base_character):
-	if Util.dice(6)==6:
-		var damage=await Util.roll_hit_vis(0,6,1,target.global_position,2,0)
+func reflect(target:base_character,char:base_character,):
+	if Util.dice(6)>4:
+		var damage=await Util.roll_hit_vis(0,8,1,target.global_position,2,0)
 		target.take_damage(Util.calc_dice_result(damage),damage_type)
+		Util.spawn_text_ind("reflected",char.global_position)
 	return true
 
 func set_up(char:base_character):
-	char.got_hit_melee.connect(reflect)
+	char.got_hit_melee.connect(reflect.bind(char))
 	pass
 	await super.set_up(char)
 	return true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://d2jrlbw7iegfo"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_qslfu"]
+
+[resource]
+script = ExtResource("1_qslfu")
+name = "Assassination"
+resource_cost = 3
+hit_bonus = 1
+primary_stat = 1
+sides = 20
+crit_bonus_dice = 4
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

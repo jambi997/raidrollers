@@ -1,29 +1,54 @@
 [gd_scene format=3 uid="uid://dac66oh6a8ccq"]
 
 [ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/mobs/goblin.gd" id="1_m8xn1"]
-[ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/bosses/lizardous.tres" id="2_m8xn1"]
+[ext_resource type="Material" uid="uid://dbmwbbejwcvfr" path="res://main/game/ui/outline_mat.tres" id="1_xicfo"]
+[ext_resource type="Resource" uid="uid://c0ncaom341u71" path="res://main/resources/units/lizards/lizardous.tres" id="2_m8xn1"]
 [ext_resource type="Texture2D" uid="uid://b5ckqokpsdp28" path="res://art/lizardmonster.png" id="3_m8xn1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
 
-[node name="Lizard" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "passives")]
+[sub_resource type="Gradient" id="Gradient_m8xn1"]
+offsets = PackedFloat32Array(0, 0.70388347, 1)
+colors = PackedColorArray(0, 0, 0, 0.6431373, 0, 0, 0, 0.32941177, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xicfo"]
+gradient = SubResource("Gradient_m8xn1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.7, 0.4)
+metadata/_snap_enabled = true
+
+[node name="Lizard" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "canvas_group", "wmarkers", "passives")]
 z_index = 10
 y_sort_enabled = true
+material = ExtResource("1_xicfo")
 script = ExtResource("1_m8xn1")
 character_sheet = ExtResource("2_m8xn1")
 col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
-sprite = NodePath("Sprite2D")
-max_exhaust_count = 4
-wmarkers = [NodePath("Marker2D"), NodePath("Marker2D2")]
+sprite = NodePath("CanvasGroup/Sprite2D")
+canvas_group = NodePath("CanvasGroup")
+wmarkers = [NodePath("CanvasGroup/Marker2D"), NodePath("CanvasGroup/Marker2D2")]
 passives = NodePath("Passives")
 metadata/_custom_type_script = "uid://jed5uxrpacod"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270834432]
-modulate = Color(1.0829283, 0.7845589, 1.0829283, 1)
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=925382261]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1270834432]
 y_sort_enabled = true
+use_parent_material = true
 position = Vector2(2, -15)
 texture = ExtResource("3_m8xn1")
+
+[node name="Marker2D" type="Marker2D" parent="CanvasGroup" unique_id=328609273]
+use_parent_material = true
+position = Vector2(23, -6)
+rotation = 1.0471976
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasGroup" unique_id=1116480663]
+use_parent_material = true
+position = Vector2(5, -8)
+rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1918482577]
 shape = SubResource("RectangleShape2D_l6uog")
@@ -37,12 +62,9 @@ offset_right = 16.0
 offset_bottom = 5.0
 mouse_filter = 1
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=328609273]
-position = Vector2(23, -6)
-rotation = 1.0471976
-
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=1116480663]
-position = Vector2(5, -8)
-rotation = 1.5707964
-
 [node name="Passives" type="Node2D" parent="." unique_id=1123460368]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1265805065]
+z_index = -1
+scale = Vector2(2, 1.6)
+texture = SubResource("GradientTexture2D_xicfo")

@@ -5,7 +5,18 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0vrg"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Menu" type="Control" unique_id=1089059202 node_paths=PackedStringArray("start_button", "continue_button", "show_party")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+expand_margin_left = 30.0
+expand_margin_top = 30.0
+expand_margin_right = 30.0
+expand_margin_bottom = 30.0
+
+[node name="Menu" type="Control" unique_id=1089059202 node_paths=PackedStringArray("start_button", "continue_button", "show_party", "how_to_play")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +28,7 @@ script = ExtResource("1_i0vrg")
 start_button = NodePath("GridContainer/Start")
 continue_button = NodePath("GridContainer/Continue")
 show_party = NodePath("GridContainer/Eparty")
+how_to_play = NodePath("Container")
 
 [node name="Panel" type="Panel" parent="." unique_id=1751788081]
 layout_mode = 1
@@ -63,14 +75,57 @@ layout_mode = 2
 mouse_filter = 1
 text = "Edit party"
 
+[node name="HTP" type="Button" parent="GridContainer" unique_id=2005980323]
+layout_mode = 2
+text = "How to play"
+
 [node name="Exit" type="Button" parent="GridContainer" unique_id=1213085524]
 layout_mode = 2
 mouse_filter = 1
 text = "Exit"
+
+[node name="Container" type="PanelContainer" parent="." unique_id=2042116256]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1vivr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Container" unique_id=2136832861]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+text = "How to play
+
+first select create party to generate a party. If you dont like the classes you can generate a different one. Then click new game to start the climb through the dungeons. When you start new game you have 3 lifes that you lose on a defeat. Defeating the final boss of a dungeon grants a life
+
+When in a room, to play click on a character that isnt gray, click on the ground to visualize a path they can move, press W or the move button to move them, then select an ability and its target to cast it, then press the end turn button or space. Defeat all enemies to win.
+
+
+in the party viewer you can add new spells and attribute points to the character upon pressing the + button on their character sheet
+
+have fun"
+fit_content = true
+
+[node name="Closehtp" type="Button" parent="Container" unique_id=1749244392]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Close"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="GridContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="GridContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="GridContainer/party" to="." method="_on_party_pressed"]
 [connection signal="pressed" from="GridContainer/Eparty" to="." method="_on_eparty_pressed"]
+[connection signal="pressed" from="GridContainer/HTP" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="GridContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Container/Closehtp" to="." method="_on_closehtp_pressed"]

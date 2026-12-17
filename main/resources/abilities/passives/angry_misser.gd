@@ -1,6 +1,6 @@
 extends base_passive
 
-func gain_resource(char:base_character):
+func gain_resource(target:base_character,char:base_character):
 	char.gain_resource(1)
 	#char.spawn_text_ind("1 ")
 

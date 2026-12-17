@@ -24,6 +24,9 @@ func show_data(trg:base_character):
 		position.x-=diff
 	position.y-=trg.global_position.y/2
 	data.text="LvL: "+str(trg.character_sheet.lvl)+"\n"
+	for passive:base_passive in trg.passives.get_children():
+		data.text+=passive.name+"\n"
+		pass
 	data.text+="Health: "+str(trg.health)+"/"+str(trg.max_health)+"\n"
 	data.text+= Autoload.ui_handler.get_res_name(trg.character_sheet.resource_type)+": "+str(trg.resource)+"/"+str(trg.max_resource)+"\n"
 	data.text+="Evasion: "+str(trg.evasion)#+"\n"

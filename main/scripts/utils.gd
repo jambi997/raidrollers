@@ -45,6 +45,8 @@ static func roll_hit_vis(advantage:int=0,dsides=6,dices=2,tposition:Vector2=Vect
 	for i in advantage+dices:
 		tdicearr.append(dsides)
 	var tresult = await hind.display_dicerolling(tdicearr,tposition,rollspeed,dtype)
+	if tresult==null:
+		return [0]
 	for res in tresult:
 		print("res ",tresult[res])
 		all_dices.append(tresult[res])
@@ -84,7 +86,7 @@ static func wait_until(sec:float=1):
 	#if Autoload.root_scene:
 		#Autoload.root_scene.add_child(timer)
 	#else:
-	Autoload.root_scene.add_child(timer)
+	Autoload.add_child(timer)
 	timer.start()
 	await timer.timeout
 	timer.queue_free()
@@ -92,3 +94,27 @@ static func wait_until(sec:float=1):
 
 static func dice(sides=6,smallest=1):
 	return randi_range(smallest,sides)
+
+
+static func create_dice(sides=6,damage_type:Autoload.damage_types=0)->DiceDef:
+	var tdice=DiceDef.new()
+	print("D"+str(sides))
+	tdice.shape=DiceShape.new("D"+str(sides))
+	var dtype=damage_type
+	if dtype==Autoload.damage_types.physical:
+		tdice.color=Color.LIGHT_GRAY
+	if dtype==Autoload.damage_types.fire:
+		tdice.color=Color.CRIMSON
+	if dtype==Autoload.damage_types.ice:
+		tdice.color=Color.LIGHT_SKY_BLUE #SKY_BLUE
+	if dtype==Autoload.damage_types.poison:
+		tdice.color=Color.PALE_GREEN
+	if dtype==Autoload.damage_types.holy:
+		tdice.color=Color.GOLD
+	if dtype==Autoload.damage_types.dark:
+		tdice.color=Color.MEDIUM_PURPLE
+	if dtype==Autoload.damage_types.bleed:
+		tdice.color=Color.MEDIUM_VIOLET_RED
+	if dtype==Autoload.damage_types.magic:
+		tdice.color=Color.ROYAL_BLUE
+	return tdice

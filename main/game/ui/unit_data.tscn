@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ds8a6u6dq1rej" path="res://main/game/ui/unit_data.gd" id="1_1i21c"]
 
 [sub_resource type="Theme" id="Theme_1i21c"]
+Label/font_sizes/font_size = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1i21c"]
 bg_color = Color(0, 0, 0, 0.735)

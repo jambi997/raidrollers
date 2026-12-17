@@ -90,3 +90,6 @@ y_sort_enabled = true
 [node name="Line2D" type="Line2D" parent="." unique_id=1112240964]
 position = Vector2(7, -3)
 width = 5.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1589458297]
+color = Color(0.89492244, 0.89492244, 0.8949224, 1)

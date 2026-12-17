@@ -4,7 +4,7 @@ class_name base_map
 @export var tilemap:TileMapLayer
 @export var tilemarkers:TileMapLayer
 @export var camera_2d: Camera2D 
-
+@export var room_data:res_room
 @export var raiding_party:Array[res_entity]
 @export var room_enemies:Array[res_entity]
 var calc_state=rest
@@ -75,14 +75,21 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 		cell = get_free_tile("left")
 	else:
 		cell = get_free_tile("right")
+		tent.lvl=Autoload.current_dungeon.dungeon_level
 		var ally:res_entity=Autoload.warband.units.pick_random()
 		if tent.lvl<ally.lvl:
-			tent.lvl+=(ally.lvl-tent.lvl)/2
+			tent.lvl+=(ally.lvl-tent.lvl)
+			if room_data.boss_room:
+				tent.lvl+=5
+			if room_data.final_boss_room:
+				tent.lvl+=5
+			#if Autoload.current_map
+		#if tent.
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	body.global_position= to_global(tilemarkers.map_to_local(cell))
 	#body.global_position.y+=5
-	unit_pool.add_child(body)
 	body.set_up_char(tent)
+	unit_pool.add_child(body)
 	return body
 	pass
 
@@ -195,7 +202,8 @@ func activation_ended():
 
 func remove_markers():
 	for unit:base_character in unit_pool.get_children():
-		unit.marked=false
+		#unit.marked=false
+		unit.lose_mark()
 	
 
 func movement_calc_start():
@@ -291,7 +299,7 @@ func walk_path(tpath:Array[Vector2]=current_path,walker:base_character=Autoload.
 			walker.scale.x=1
 		walker.global_position=tp
 		walker.movement-=1
-		await Util.wait_until(0.2)
+		await Util.wait_until(0.15)
 	cell=tilemarkers.local_to_map(tilemarkers.to_local(tpath[len(tpath)-1]))
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	walker.moving=false

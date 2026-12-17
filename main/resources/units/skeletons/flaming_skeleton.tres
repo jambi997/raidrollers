@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://c0qht7i8uegor"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_o1rqw"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_61kms"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="3_61kms"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="4_k6e44"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_qmqy0"]
+[ext_resource type="Texture2D" uid="uid://dvdde3g8eb2qn" path="res://art/skeleton.png" id="5_k4eum"]
+
+[sub_resource type="Resource" id="Resource_0a3dn"]
+script = ExtResource("1_o1rqw")
+name = "set ablaze"
+resource_cost = 4
+range = 3
+primary_stat = 3
+sides = 4
+damage_type = 1
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_qmqy0")
+name = "Flaming skeleton"
+abilities = Array[ExtResource("1_o1rqw")]([SubResource("Resource_0a3dn")])
+passives = Array[String](["uid://8agcjewy6ts3", "uid://6lwq57ulnakw", "uid://cixqmnnga1jtp"])
+lvl = 15
+resource_type = 2
+strength = 20
+dexterity = 10
+resilience = 30
+wisdom = 5
+items = Array[ExtResource("2_61kms")]([ExtResource("3_61kms"), ExtResource("4_k6e44")])
+resistances = Dictionary[int, int]({
+0: 0,
+1: 10,
+2: -5,
+3: 0,
+4: 0,
+5: 5,
+6: 0,
+7: 0
+})
+body = "uid://b0u1vlt3575ma"
+texture = ExtResource("5_k4eum")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -1,7 +1,8 @@
 extends Resource
 class_name res_adventure
 
-var placing=0
+@export var name:String="Adventure"
+@export var placing=0
 @export var dungeons:Array[res_dungeon]
 
 # Called when the node enters the scene tree for the first time.
@@ -12,6 +13,7 @@ func get_next_dungeon()->res_dungeon:
 	if placing>=len(dungeons):
 		return dungeons.pick_random()
 	var dung=dungeons[placing]
+	Autoload.warband.lives+=1
 	placing+=1
 	return dung
 

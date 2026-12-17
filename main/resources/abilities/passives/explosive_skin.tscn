@@ -4,4 +4,5 @@
 
 [node name="Explosive skin" type="Node2D" unique_id=1870174261]
 script = ExtResource("1_oteij")
+details = "1d8 chance to deal 1d8 fire damage to all nearby targets on taking damage"
 metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

@@ -34,10 +34,11 @@ func turn_actions():
 		return true
 	if await smart_ability_use(ab):
 		await Util.wait_until(0.1)
-		ab =get_available_abilities().pick_random()
-		await smart_ability_use(ab)
-		activation_ends()
-		return true
+		if len(get_available_abilities())>0:
+			ab =get_available_abilities().pick_random()
+			await smart_ability_use(ab)
+			activation_ends()
+			return true
 	#var targets:=Autoload.current_map.get_target_in_range(global_position,ab.range,1)
 	#if len(targets)>0:
 		#attack(targets.pick_random(),ab)

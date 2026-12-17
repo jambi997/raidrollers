@@ -22,6 +22,7 @@ func start_dungeon(dung:res_dungeon):
 	dung.start_dungeon()
 	go_next_room()
 
+
 func go_next_room():
 	if Autoload.current_map!=null:
 		Autoload.current_map.queue_free()
@@ -31,16 +32,26 @@ func go_next_room():
 	if room==null:
 		return
 	var troomi:base_map=load(room.scene).instantiate()
+	troomi.room_data=room
 	troomi.room_enemies=room.enemies
 	game_layer.add_child(troomi)
 	Autoload.ui_handler.start_new_round()
 	pass
+func reload_room():
+	var trm := Autoload.current_map.room_data
+	
+	#var troomi=Autoload.current_map.duplicate()
+	Autoload.current_map.queue_free()
+	load_room(trm)
+	#game_layer.add_child(troomi)
+	#Autoload.ui_handler.start_new_round()
 
 func load_room(room:res_room):
 	#var room:res_room =Autoload.current_dungeon.move_deeper()
 	if room==null:
 		return
 	var troomi:base_map=load(room.scene).instantiate()
+	troomi.room_data=room
 	troomi.room_enemies=room.enemies
 	game_layer.add_child(troomi)
 	Autoload.ui_handler.start_new_round()

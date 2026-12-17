@@ -9,6 +9,7 @@ class_name res_entity
 @export var lvl=1
 var xp =0
 @export var resource_type:Autoload.resource_types
+#@export var extra_exhaustion=0
 @export var strength:int=1
 @export var dexterity:int=1
 @export var resilience:int=1

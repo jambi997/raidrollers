@@ -8,6 +8,7 @@ class_name base_character
 @export var sprite:Sprite2D
 @export var max_exhaust_count=1
 @onready var exhaust_count=max_exhaust_count
+@export var canvas_group:CanvasGroup
 var max_health:int=0
 var health:int=0
 var armor:Dictionary[Autoload.damage_types,int]={
@@ -34,7 +35,7 @@ var damage_bonus_dice=0
 var hovered=false
 signal attacked(target:base_character)
 signal attack_missed(target:base_character)
-signal enemy_hitted
+signal enemy_hitted(target:base_character)
 signal critikal_attacked(target:base_character)
 signal healed(amount:int)
 signal rage_gained
@@ -68,10 +69,16 @@ func get_enemy_team():
 	if team==2:
 		return 1
 
-func call_stats_changed():
+func call_stats_changed(damage:int):
 	stats_changed.emit()
 
 func _ready() -> void:
+	if canvas_group==null:
+		Autoload.save_party()
+		printerr("no cg ",name,character_sheet.name,Autoload.current_dungeon.name)
+	canvas_group.material=load("res://main/game/ui/joinedoutline.tres").duplicate() as ShaderMaterial
+	canvas_group.material.resource_local_to_scene=true
+	canvas_group.material.shader.resource_local_to_scene=true
 	dots = Node2D.new()
 	add_child(dots)
 	clicksense.mouse_entered.connect(mouse_in)
@@ -81,6 +88,12 @@ func _ready() -> void:
 	resource_gained.connect(call_stats_changed)
 	movement_gained.connect(call_stats_changed)
 	pass
+
+func takes_damage_type_ot(te:Autoload.damage_types):
+	for dot:base_overtime_effect in dots.get_children():
+		if dot.damage_type ==te:
+			return true
+	return false
 
 func add_overtime_effect(effect:base_overtime_effect):
 	#if dots.get_children().has(effect):
@@ -113,12 +126,32 @@ func is_available():
 		return false
 	return true
 
+func mark_for_heal():
+	marked=true
+	#material.set_shader_parameter("replacement_color",Color.BLUE)
+	canvas_group.material.set_shader_parameter("outline_width",2)
+	canvas_group.material.set_shader_parameter("outline_color",Color.GREEN) #Color.SKY_BLUE)
+
 func marking():
 	marked=true
-	modulate.r=5
+	#material.set_shader_parameter("replacement_color",Color.BLUE)
+	canvas_group.material.set_shader_parameter("outline_width",2)
+	canvas_group.material.set_shader_parameter("outline_color",Color.RED)
+	#material.set_shader_parameter("thickness",1.0)
+	#material.set_shader_parameter("clr",Color.BLUE)
+	#material.set_shader_parameter("type","Square")
+	#modulate.r=5
 
 func lose_mark():
 	marked=false
+	#material.set_shader_parameter("replacement_color",Color.BLACK)
+	
+	canvas_group.material.set_shader_parameter("outline_width",0)
+	canvas_group.material.set_shader_parameter("outline_color",Color.BLACK)
+
+	#material.set_shader_parameter("thickness",0.0)
+	#material.set_shader_parameter("clr",Color.PURPLE)
+	#material.set_shader_parameter("type","Disabled")
 	modulate.r=1
 
 func activation_ends():
@@ -174,10 +207,18 @@ func exhaust(amount=1):
 		modulate.g=0.8
 	print(exhaust_count," ",name)
 
+func gain_exhc_unlimited(amount=max_exhaust_count):
+	exhaust_count+=amount
+	#if exhaust_count>max_exhaust_count:
+		#exhaust_count=max_exhaust_count
+	if exhaust_count>0:
+		modulate.g=1
+		modulate.b=1
+
 func gain_exhc(amount=max_exhaust_count):
 	exhaust_count+=amount
-	if exhaust_count>max_exhaust_count:
-		exhaust_count=max_exhaust_count
+	if exhaust_count>max_exhaust_count*2:
+		exhaust_count=max_exhaust_count*2
 	if exhaust_count>0:
 		modulate.g=1
 		modulate.b=1
@@ -280,6 +321,7 @@ func equip_armor(armor:res_item):
 	if armor_marker==null or armor.texture==null:
 		return
 	var item_text=Sprite2D.new()
+	item_text.use_parent_material=true
 	item_text.texture=armor.texture
 	armor_marker.add_child(item_text)
 	#armor
@@ -291,6 +333,7 @@ func equip_helmet(helmet:res_item):
 	if helmet_marker==null or helmet.texture==null:
 		return
 	var item_text=Sprite2D.new()
+	item_text.use_parent_material=true
 	item_text.texture=helmet.texture
 	helmet_marker.add_child(item_text)
 	#armor
@@ -308,9 +351,12 @@ func equip_items(items:Array[res_item]):
 				var placing =get_weapon_place() #get_weapon_place()
 				if placing==null:
 					return
-				var item_text=Sprite2D.new()
+				var item_text:=Sprite2D.new()
+				#item_text.global_position=placing.global_position
+				item_text.use_parent_material=true
 				item_text.texture=item.texture
 				placing.add_child(item_text)
+				#canvas_group.add_child(item_text)
 		if item.item_type==item.item_types.armor:
 			equip_armor(item)
 		if item.item_type==item.item_types.helmet:
@@ -326,12 +372,11 @@ func set_up_char(tcs:res_entity=character_sheet):
 	col_shape.scale= Vector2(tcs.size,tcs.size)
 	max_health=tcs.resilience+tcs.strength/5+character_sheet.lvl/2
 	damage_bonus_dice=0#int(tcs.strength/10)
-	hit_bonus_dice=int(tcs.lvl/30)#+int(tcs.dexterity/10)
+	hit_bonus_dice=int(tcs.lvl/30)#+intP(tcs.dexterity/10)
 	evasion=int(tcs.dexterity/20)-(tcs.size-1)
 	#armor[0] +=int(tcs.strength/50)
 	for res in character_sheet.resistances.keys():
 		armor[res]+=character_sheet.resistances[res]+int(character_sheet.resilience/20)
-	exhaust_count=max_exhaust_count
 	#ac=tcs.dexterity
 	max_resource=2+int(tcs.lvl/5+tcs.wisdom/5+tcs.inteligence/5+tcs.charisma/5)
 	#if tcs.resource_type==Autoload.resource_types.mana:
@@ -339,16 +384,20 @@ func set_up_char(tcs:res_entity=character_sheet):
 	max_movement=4+int(tcs.dexterity/5)+int(tcs.strength/15)
 	for item in tcs.items:
 		item.set_up(self)
+	for tpassive in tcs.passives:
+		var ps:base_passive=load(tpassive).instantiate()
+		passives.add_child(ps)
+		ps.set_up(self)
 	movement=max_movement
+	exhaust_count=max_exhaust_count
 	if tcs.resource_type==Autoload.resource_types.rage:
 		resource=0
 	else:
 		resource=max_resource
 	health=max_health
-	for tpassive in tcs.passives:
-		var ps:base_passive=load(tpassive).instantiate()
-		passives.add_child(ps)
-		ps.set_up(self)
+
+func get_resource_type_str()->String:
+	return Autoload.resource_types.keys()[character_sheet.resource_type]
 
 func gain_resource(amount=1):
 	resource+=amount
@@ -404,7 +453,7 @@ func heal_action(target:base_character,ability:res_ability):
 			var ot:=ability.get_overtime_effect()
 			if ot!=null:
 				ttarget.add_overtime_effect(ot)
-			if target.health>=target.max_health:
+			if ttarget.health>=ttarget.max_health:
 				continue
 			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
 			var theal = Util.calc_dice_result(theal_dices)
@@ -549,12 +598,12 @@ func attack(target:base_character,ability:res_ability):
 				#continue
 			if ttarget==null:
 				continue
-			enemy_hitted.emit()
+			enemy_hitted.emit(ttarget)
 			var crit_bonus:int=0
 			if Util.is_crit(hit,6):
 				crit_bonus+=ability.crit_bonus_dice
-				if ttarget==target:
-					critikal_attacked.emit(target)
+				#if ttarget==target:
+				critikal_attacked.emit(target)
 				spawn_text_ind("critiacal",self.global_position)
 				gain_rage(1)
 			##roll damage
@@ -570,9 +619,9 @@ func attack(target:base_character,ability:res_ability):
 			#if ability.damage_type==Autoload.damage_types.physical:
 				#tdamage-=ttarget.armor[ability.damage_type]
 			tdamage+=calc_stat_bonus(ability.primary_stat,5)
-			print(ability.damage_type,ttarget.armor,tdamage,"damage things")
 			if ttarget==null:
 				continue
+			#print(ability.damage_type,ttarget.armor,tdamage,"damage things")
 			tdamage=clamp(tdamage,1, 999999)
 			ttarget.take_damage(tdamage,ability.damage_type)
 			if target==ttarget:
@@ -582,7 +631,8 @@ func attack(target:base_character,ability:res_ability):
 			#spawn_text_ind(str(tdamage),ttarget.global_position)
 			#spawn_hit_ind(tdamage_dices,ttarget.global_position)
 			#if Util.dice(tdamage)>1:
-			gain_rage(1+int(tdamage/10))
+			if ttarget==target and ability.radious<1:
+				gain_rage(1+int(tdamage/10))
 		else:
 			#print("evaded")
 			attack_missed.emit(ttarget)
@@ -614,9 +664,11 @@ func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.
 	if is_res_rage():
 		gain_rage(int(damage/5))
 	damage_taken.emit(damage)
-	spawn_text_ind(str(damage),global_position)
+	if damage>0:
+		spawn_text_ind(str(damage),global_position)
 	if health<=0:
 		death()
+	return true
 
 func check_to_remove():
 	if health<-max_health*0.9:
@@ -624,8 +676,12 @@ func check_to_remove():
 		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
 		queue_free()
 
+
+
+
 func death():
 	alive=false
+	activation_ends()
 	#hide()
 	rotation_degrees=90
 	dies.emit()

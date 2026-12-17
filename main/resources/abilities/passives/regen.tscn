@@ -5,4 +5,5 @@
 [node name="Regen" type="Node2D" unique_id=1870174261]
 script = ExtResource("1_t3t7w")
 details = "Regenerates at the end of each turn"
+damage_type = 6
 metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

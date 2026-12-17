@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4krphbs5re46"]
 
 [ext_resource type="Script" uid="uid://bh21urworbiw8" path="res://main/resources/abilities/dots/firedot.gd" id="1_8f38a"]
+[ext_resource type="Texture2D" uid="uid://bekbk2417ncgo" path="res://art/icons/darkness.png" id="2_xba6g"]
 
 [node name="Fire" type="Node2D" unique_id=798475516]
 script = ExtResource("1_8f38a")
@@ -8,3 +9,4 @@ dices = 2
 sides = 8
 exit_dice_sides = 8
 damage_type = 5
+icon = ExtResource("2_xba6g")

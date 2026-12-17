@@ -6,6 +6,7 @@
 bg_color = Color(0, 0, 0, 1)
 
 [node name="Character_menu" type="Control" unique_id=804074766 node_paths=PackedStringArray("char_grid")]
+z_index = 100
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

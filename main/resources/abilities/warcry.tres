@@ -9,6 +9,6 @@ resource_cost = 3
 range = 3
 primary_stat = 5
 radious = 8
-damage_type = 5
+damage_type = 6
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

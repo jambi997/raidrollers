@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="8_r5ae0"]
 [ext_resource type="Resource" uid="uid://dfgim23a22oin" path="res://main/resources/units/bandits/bandit_assassin.tres" id="9_ieta1"]
 [ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="10_bp0hv"]
+[ext_resource type="Resource" uid="uid://dfkcff1nh2how" path="res://main/resources/units/goblins/troll.tres" id="12_pryal"]
 
 [sub_resource type="Resource" id="Resource_ieta1"]
 script = ExtResource("1_j60gt")
@@ -33,7 +34,7 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [sub_resource type="Resource" id="Resource_pryal"]
 script = ExtResource("1_j60gt")
-enemies = Array[ExtResource("2_4b75a")]([ExtResource("3_coeo2"), ExtResource("3_coeo2"), ExtResource("3_mtlpt"), ExtResource("4_coeo2"), ExtResource("6_4ssn6")])
+enemies = Array[ExtResource("2_4b75a")]([ExtResource("12_pryal")])
 loot = Array[ExtResource("4_37tf7")]([ExtResource("5_ieta1"), ExtResource("8_r5ae0"), ExtResource("7_psool"), ExtResource("10_bp0hv"), ExtResource("6_pryal")])
 loot_amount = 2
 xp = 20
@@ -59,8 +60,8 @@ metadata/_custom_type_script = "uid://yv0jpt1hbrib"
 
 [resource]
 script = ExtResource("1_np8si")
+name = "Goblin cave"
 rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_llwpp"), SubResource("Resource_coeo2"), SubResource("Resource_psool")])
 boss_rooms = Array[ExtResource("1_j60gt")]([SubResource("Resource_ieta1"), SubResource("Resource_mu608")])
 final_boss_room = SubResource("Resource_pryal")
-deepness = 5
 metadata/_custom_type_script = "uid://dlnnnbfywg51v"

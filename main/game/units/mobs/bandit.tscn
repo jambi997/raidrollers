@@ -6,22 +6,47 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
 
-[node name="Goblin" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "wmarkers", "passives")]
+[sub_resource type="Gradient" id="Gradient_vsx4e"]
+offsets = PackedFloat32Array(0, 0.70388347, 1)
+colors = PackedColorArray(0, 0, 0, 0.6431373, 0, 0, 0, 0.32941177, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_svvju"]
+gradient = SubResource("Gradient_vsx4e")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.7, 0.4)
+metadata/_snap_enabled = true
+
+[node name="Goblin" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "canvas_group", "wmarkers", "passives")]
 z_index = 10
 y_sort_enabled = true
 script = ExtResource("1_vsx4e")
 character_sheet = ExtResource("2_svvju")
 col_shape = NodePath("CollisionShape2D")
 clicksense = NodePath("Control")
-sprite = NodePath("Sprite2D")
-wmarkers = [NodePath("Marker2D"), NodePath("Marker2D3"), NodePath("Marker2D2")]
+sprite = NodePath("CanvasGroup/Sprite2D")
+canvas_group = NodePath("CanvasGroup")
+wmarkers = [NodePath("CanvasGroup/Marker2D"), NodePath("CanvasGroup/Marker2D3"), NodePath("CanvasGroup/Marker2D2")]
 passives = NodePath("Passives")
 metadata/_custom_type_script = "uid://jed5uxrpacod"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270834432]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1862188039]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1270834432]
 y_sort_enabled = true
 position = Vector2(0, -13)
 texture = ExtResource("3_vsx4e")
+
+[node name="Marker2D" type="Marker2D" parent="CanvasGroup" unique_id=753644369]
+position = Vector2(6, -1)
+
+[node name="Marker2D3" type="Marker2D" parent="CanvasGroup" unique_id=692663434]
+position = Vector2(-6, -1)
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasGroup" unique_id=979869157]
+z_index = -1
+position = Vector2(-5.9999995, -9)
+rotation = 0.5235988
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1918482577]
 shape = SubResource("RectangleShape2D_l6uog")
@@ -35,15 +60,10 @@ offset_right = 14.0
 offset_bottom = 9.0
 mouse_filter = 1
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=753644369]
-position = Vector2(6, -1)
-
-[node name="Marker2D3" type="Marker2D" parent="." unique_id=692663434]
-position = Vector2(-6, -1)
-
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=979869157]
-z_index = -1
-position = Vector2(-5.9999995, -9)
-rotation = 0.5235988
-
 [node name="Passives" type="Node2D" parent="." unique_id=2081828030]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2111956940]
+z_index = -1
+position = Vector2(0, 1)
+scale = Vector2(1, 0.8)
+texture = SubResource("GradientTexture2D_svvju")

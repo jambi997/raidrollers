@@ -15,5 +15,5 @@ func turn_end(char:base_character):
 	pass
 
 func round_end(char:base_character):
-	print(name," round end passive")
+	#print(name," round end passive")
 	return true

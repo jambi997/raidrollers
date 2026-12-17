@@ -8,6 +8,7 @@ class_name ui_character_sheet
 @export var ability_selector_container:GridContainer
 @onready var selector=load("res://main/game/ui/select_container.tscn")
 var dchar:res_entity
+var achar:base_character
 
 func clean():
 	for kids in get_children():
@@ -65,6 +66,8 @@ func select_passive(tb:String,char:res_entity):
 	pass
 
 func present_passive_options(char:res_entity):
+	if Autoload.blockesc:
+		return
 	var passives=[]
 	var passivepool=get_available_passives(char)
 	if len(passivepool)<=0:
@@ -84,6 +87,8 @@ func present_passive_options(char:res_entity):
 	pass
 
 func present_ability_options(char:res_entity):
+	if Autoload.blockesc:
+		return
 	var abilities=[]
 	#var abpool=char.cclass.ability_pool.duplicate()
 	var abpool=get_available_abilitites(char)
@@ -93,14 +98,14 @@ func present_ability_options(char:res_entity):
 	ability_selector_container.show()
 	Autoload.blockesc=true
 	#for i in 3:
-	for i in clamp(3,0,len(abpool)):
+	for i in clamp(6,0,len(abpool)):
 		var ab = abpool.pick_random()
 		abpool.erase(ab)
 		abilities.append(ab)
 		var tselector:ui_selector=selector.instantiate()
 		tselector.select_button.pressed.connect(select_ability.bind(ab,char))
 		ability_selector_container.add_child(tselector)
-		tselector.display_ability_selector(ab,char)
+		tselector.display_ability_selector(ab,char,achar)
 	#var selected_ability#=abilities.pick_random()
 	#char.cclass.ability_pool.erase(selected_ability)
 	#char.abilities.append(selected_ability)
@@ -120,6 +125,7 @@ func add_attr_button(tname:String,charsheet:res_entity):
 func display_character(charsheet:res_entity):
 	clean()
 	var char:base_character= charsheet.get_body()
+	achar=char
 	dchar=charsheet
 	char.scale*=3
 	if charsheet.skill_point>0 or charsheet.passive_point>0:

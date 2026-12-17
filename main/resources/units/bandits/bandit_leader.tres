@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://d1n4vvu7rob46"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_glux7"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="3_gigc6"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="5_8wa71"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="5_glux7"]
+[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="6_bpqke"]
+[ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="6_wrv47"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="7_e5l83"]
+
+[sub_resource type="Resource" id="Resource_glux7"]
+script = ExtResource("1_glux7")
+name = "Bomb"
+resource_cost = 5
+hit_bonus = 1
+range = 6
+primary_stat = 3
+radious = 2
+damage_type = 1
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_bpqke"]
+script = ExtResource("1_glux7")
+name = "Throwing knife"
+resource_cost = 3
+range = 4
+primary_stat = 1
+keywords = Array[int]([0, 2])
+overtime_effect = "uid://dtxi465jv653f"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("7_e5l83")
+name = "Bandit Boss"
+abilities = Array[ExtResource("1_glux7")]([SubResource("Resource_glux7"), SubResource("Resource_bpqke")])
+passives = Array[String](["uid://bi4bdhtp23e2e", "uid://cwyqsdh7axqdp", "uid://c0701g23244hi", "uid://bbwthorjre4cx"])
+lvl = 20
+strength = 20
+dexterity = 20
+resilience = 35
+wisdom = 10
+inteligence = 15
+charisma = 5
+items = Array[ExtResource("3_gigc6")]([ExtResource("6_wrv47"), ExtResource("5_8wa71"), ExtResource("5_glux7"), ExtResource("6_bpqke")])
+resistances = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 0,
+3: 1,
+4: 0,
+5: 0,
+6: 0,
+7: 0
+})
+body = "uid://cviymay61c68c"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

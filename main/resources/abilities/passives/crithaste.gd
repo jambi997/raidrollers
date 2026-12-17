@@ -1,7 +1,10 @@
 extends base_passive
 
-func crit_hit(char:base_character):
-	char.action_used=false
+func crit_hit(target:base_character,char:base_character):
+	#char.action_used=false
+	char.gain_exhc(1)
+	print("exhaust should be gained from crit")
+	
 func set_up(char:base_character):
 	await super.set_up(char)
 	char.critikal_attacked.connect(crit_hit.bind(char))

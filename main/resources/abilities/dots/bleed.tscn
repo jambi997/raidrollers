@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dtxi465jv653f"]
 
 [ext_resource type="Script" uid="uid://bh21urworbiw8" path="res://main/resources/abilities/dots/firedot.gd" id="1_cndlt"]
+[ext_resource type="Texture2D" uid="uid://73k3ju0g8gl2" path="res://art/icons/bleed.png" id="2_gfrfq"]
 
 [node name="bleed" type="Node2D" unique_id=798475516]
 script = ExtResource("1_cndlt")
 sides = 12
 damage_type = 6
+icon = ExtResource("2_gfrfq")

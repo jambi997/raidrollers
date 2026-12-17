@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://6mucshvyegbr"]
 
 [ext_resource type="Script" uid="uid://c6vskcgeop2w7" path="res://main/resources/abilities/dots/holyhot.gd" id="1_ac5dx"]
+[ext_resource type="Texture2D" uid="uid://cvueanuij35kp" path="res://art/icons/leafhot.png" id="2_ylxtw"]
 
 [node name="Leaf" type="Node2D" unique_id=798475516]
 script = ExtResource("1_ac5dx")
-sides = 6
-exit_dice_sides = 6
+exit_dice_sides = 8
 damage_type = 3
+icon = ExtResource("2_ylxtw")

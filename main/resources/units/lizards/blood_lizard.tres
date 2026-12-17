@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://dupa4o8i7cnc7"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_3i163"]
+[ext_resource type="Resource" uid="uid://7plqsdq4t5m" path="res://main/resources/classes/barbarian.tres" id="2_n5q55"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="3_rs55e"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_jpb37"]
+[ext_resource type="Texture2D" uid="uid://cbipdwnw11vrt" path="res://art/lizardmonsterred.png" id="5_n5q55"]
+
+[sub_resource type="Resource" id="Resource_dfhvp"]
+script = ExtResource("1_3i163")
+name = "claw"
+hit_bonus = -1
+primary_stat = 1
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_m8xn1"]
+script = ExtResource("1_3i163")
+name = "maul"
+resource_cost = 5
+hit_bonus = 2
+dices = 2
+sides = 8
+crit_bonus_dice = 2
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_ochf1"]
+script = ExtResource("1_3i163")
+name = "Rupture"
+resource_cost = 3
+damage_type = 6
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://dtxi465jv653f"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_jpb37")
+name = "Blood lizard"
+cclass = ExtResource("2_n5q55")
+abilities = Array[ExtResource("1_3i163")]([SubResource("Resource_dfhvp"), SubResource("Resource_m8xn1"), SubResource("Resource_ochf1")])
+passives = Array[String](["uid://cwyqsdh7axqdp", "uid://bbwthorjre4cx", "uid://u58ryvgvsl6q", "uid://bci55udmqf01b", "uid://tkm7sdpee7yr", "uid://buma7ob837cw0"])
+lvl = 30
+resource_type = 1
+strength = 20
+dexterity = 5
+resilience = 45
+inteligence = 2
+size = 2
+resistances = Dictionary[int, int]({
+0: 5,
+1: -1,
+2: 3,
+3: 6,
+4: 0,
+5: 0,
+6: 0
+})
+body = "uid://dac66oh6a8ccq"
+texture = ExtResource("5_n5q55")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

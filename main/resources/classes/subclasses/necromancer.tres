@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="res_subclass" format=3 uid="uid://dkptxd4bpipx1"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_tg2g5"]
+[ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_eo8tw"]
+
+[resource]
+script = ExtResource("2_eo8tw")
+name = "Necromancer"
+passives = Array[String](["uid://cixqmnnga1jtp", "uid://u0pqfcwmxfie"])
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"

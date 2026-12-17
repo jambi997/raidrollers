@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2lrcg21g8t0b"]
+
+[ext_resource type="Script" uid="uid://dvq3u07fmot61" path="res://main/resources/abilities/passives/steady_hands.gd" id="1_laax7"]
+
+[node name="Steady hands" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_laax7")
+details = "Gain a bonus hit dice for every ability"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

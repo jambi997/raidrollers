@@ -4,6 +4,7 @@ class_name ui_menu
 @export var start_button:Button
 @export var continue_button:Button
 @export var show_party:Button
+@export var how_to_play:PanelContainer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
@@ -21,6 +22,9 @@ func _on_start_pressed() -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("escape"):
+		if how_to_play.visible:
+			how_to_play.hide()
+			return
 		if Autoload.blockesc:
 			return
 		if !visible:
@@ -58,6 +62,7 @@ func _on_exit_pressed() -> void:
 
 func _on_visibility_changed() -> void:
 	continue_button.disabled=true
+	how_to_play.hide()
 	if Autoload.warband==null:
 		start_button.disabled=true
 		show_party.disabled=true
@@ -87,4 +92,14 @@ func _on_continue_pressed() -> void:
 func _on_eparty_pressed() -> void:
 	hide()
 	Autoload.character_menu.show()
+	pass # Replace with function body.
+
+
+func _on_button_pressed() -> void:
+	how_to_play.show()
+	pass # Replace with function body.
+
+
+func _on_closehtp_pressed() -> void:
+	how_to_play.hide()
 	pass # Replace with function body.

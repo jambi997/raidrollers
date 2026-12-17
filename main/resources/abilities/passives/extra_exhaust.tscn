@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://6lwq57ulnakw"]
+
+[ext_resource type="Script" uid="uid://bioq4v2qqu4tc" path="res://main/resources/abilities/passives/extra_exhaust.gd" id="1_eahnx"]
+
+[node name="Fresh" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_eahnx")
+details = "Gets an extra activation every turn"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"
