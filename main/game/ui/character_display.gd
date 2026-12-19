@@ -75,7 +75,7 @@ func present_passive_options(char:res_entity):
 		return
 	ability_selector_container.show()
 	Autoload.blockesc=true
-	for i in clamp(3,0,len(passivepool)):
+	for i in clamp(6,0,len(passivepool)):
 		var pb:String=passivepool.pick_random()
 		var loaded_passive:base_passive=load(pb).instantiate()
 		passivepool.erase(pb)

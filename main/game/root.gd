@@ -3,6 +3,8 @@ class_name Root
 @export var game_layer:Node2D
 @export var sviewportcontainer:SubViewportContainer
 @export var sviewport:SubViewport
+@onready var abbutton=preload("res://main/game/ui/abilty_button.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#OS.shell_open(OS.get_user_data_dir())

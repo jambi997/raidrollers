@@ -83,3 +83,5 @@ z_index = -1
 position = Vector2(0, 1)
 scale = Vector2(1, 0.8)
 texture = SubResource("GradientTexture2D_uhqr1")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1316130321]

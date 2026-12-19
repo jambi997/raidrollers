@@ -3,7 +3,8 @@ extends base_passive
 func reflect(target:base_character,char:base_character,):
 	if Util.dice(6)>4:
 		var damage=await Util.roll_hit_vis(0,8,1,target.global_position,2,0)
-		target.take_damage(Util.calc_dice_result(damage),damage_type)
+		if target!=null:
+			target.take_damage(Util.calc_dice_result(damage),damage_type)
 		Util.spawn_text_ind("reflected",char.global_position)
 	return true
 

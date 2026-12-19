@@ -80,9 +80,9 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 		if tent.lvl<ally.lvl:
 			tent.lvl+=(ally.lvl-tent.lvl)
 			if room_data.boss_room:
-				tent.lvl+=5
+				tent.lvl+=2
 			if room_data.final_boss_room:
-				tent.lvl+=5
+				tent.lvl+=3
 			#if Autoload.current_map
 		#if tent.
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
