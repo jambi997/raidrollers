@@ -6,11 +6,11 @@
 script = ExtResource("1_bdoq5")
 name = "fireball"
 resource_cost = 2
-hit_bonus = 2
-damage_bonus = 2
-range = 5
+range = 6
 primary_stat = 3
 radious = 1
-dices = 3
+sides = 8
+damage_type = 1
 keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

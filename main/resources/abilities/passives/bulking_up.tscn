@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0701g23244hi"]
+
+[ext_resource type="Script" uid="uid://bpl8t7kbacadf" path="res://main/resources/abilities/passives/bulking_up.gd" id="1_n0qjb"]
+
+[node name="Bulking up" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_n0qjb")
+details = "Gain extra physical resistance at the end of every round"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

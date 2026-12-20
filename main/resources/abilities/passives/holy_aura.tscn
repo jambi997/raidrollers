@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dykaw5v763r45"]
+
+[ext_resource type="Script" uid="uid://c1qmllegro2gx" path="res://main/resources/abilities/passives/holy_aura.gd" id="1_bq1im"]
+
+[node name="Holy Aura" type="Node2D" unique_id=13503020]
+script = ExtResource("1_bq1im")
+details = "Heals nearby allies"
+damage_type = 4
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

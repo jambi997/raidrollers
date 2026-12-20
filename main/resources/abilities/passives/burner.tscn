@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://j4q58a5dx7yh"]
+
+[ext_resource type="Script" uid="uid://dorwym06y6jvq" path="res://main/resources/abilities/passives/burner.gd" id="1_g3o8t"]
+
+[node name="Extra burn" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_g3o8t")
+details = "Deals extra 1d8 damage against targets on fire"
+damage_type = 1
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

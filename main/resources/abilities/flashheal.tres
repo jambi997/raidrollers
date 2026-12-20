@@ -6,9 +6,9 @@
 script = ExtResource("1_nka2d")
 name = "Flash Heal"
 resource_cost = 1
-hit_bonus = -2
-range = 12
+hit_bonus = -1
+range = 8
 primary_stat = 5
-sides = 4
+damage_type = 4
 keywords = Array[int]([1, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

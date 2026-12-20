@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://ctxbm155bmonk"]
+
+[ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/mobs/goblin.gd" id="1_3xp4x"]
+[ext_resource type="Texture2D" uid="uid://cf65si032rhht" path="res://art/floatingskull.png" id="3_3xp4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
+
+[sub_resource type="Gradient" id="Gradient_ja0ck"]
+offsets = PackedFloat32Array(0, 0.70388347, 1)
+colors = PackedColorArray(0, 0, 0, 0.6431373, 0, 0, 0, 0.32941177, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c65mi"]
+gradient = SubResource("Gradient_ja0ck")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.7, 0.4)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_3xp4x"]
+colors = PackedColorArray(0.43843707, 0.05469358, 0.054685302, 1, 1, 0.17325619, 0.13570431, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3xp4x"]
+gradient = SubResource("Gradient_3xp4x")
+
+[sub_resource type="Gradient" id="Gradient_mhe22"]
+offsets = PackedFloat32Array(0, 0.99382716)
+colors = PackedColorArray(0.2520276, 0.25202766, 0.25202763, 1, 0.9944871, 0.9196345, 0.2287809, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mhe22"]
+gradient = SubResource("Gradient_mhe22")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1vivr"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 7.09
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -20, 0)
+radial_accel_min = -10.000002
+radial_accel_max = -2.2351742e-06
+scale_min = 2.0
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_mhe22")
+color_initial_ramp = SubResource("GradientTexture1D_3xp4x")
+
+[sub_resource type="Gradient" id="Gradient_vm3bc"]
+colors = PackedColorArray(0.92, 0.03680002, 0.03680002, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1vivr"]
+gradient = SubResource("Gradient_vm3bc")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.90000004, 0.2)
+metadata/_snap_enabled = true
+
+[node name="Floating skull" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "canvas_group", "passives")]
+z_index = 10
+y_sort_enabled = true
+script = ExtResource("1_3xp4x")
+col_shape = NodePath("CollisionShape2D")
+clicksense = NodePath("Control")
+sprite = NodePath("CanvasGroup/Sprite2D")
+canvas_group = NodePath("CanvasGroup")
+passives = NodePath("Passives")
+metadata/_custom_type_script = "uid://jed5uxrpacod"
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1162257830]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1270834432]
+y_sort_enabled = true
+position = Vector2(0, -13)
+texture = ExtResource("3_3xp4x")
+
+[node name="Marker2D" type="Marker2D" parent="CanvasGroup" unique_id=753644369]
+position = Vector2(9, -2)
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasGroup" unique_id=979869157]
+z_index = -1
+position = Vector2(-5.9999995, -9)
+rotation = 0.5235988
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1918482577]
+visible = false
+shape = SubResource("RectangleShape2D_l6uog")
+
+[node name="Control" type="Control" parent="." unique_id=1231603537]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = 9.0
+mouse_filter = 1
+
+[node name="Passives" type="Node2D" parent="." unique_id=2081828030]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=125450568]
+z_index = -1
+position = Vector2(0, 1)
+scale = Vector2(0.8, 0.64)
+texture = SubResource("GradientTexture2D_c65mi")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=227631362]
+z_index = -1
+position = Vector2(0, -11)
+amount = 200
+randomness = 0.79
+process_material = SubResource("ParticleProcessMaterial_1vivr")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="GPUParticles2D" unique_id=2118818716]
+z_index = 5
+amount = 10
+randomness = 0.79
+process_material = SubResource("ParticleProcessMaterial_1vivr")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=689056161]
+position = Vector2(0, -11)
+energy = 0.5
+texture = SubResource("GradientTexture2D_1vivr")

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="res_dungeon" format=3 uid="uid://chm5836js7xas"]
+
+[ext_resource type="Script" uid="uid://yv0jpt1hbrib" path="res://main/resources/dungeons/room.gd" id="1_qrwnt"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_em7vh"]
+[ext_resource type="Resource" uid="uid://pvvx4ux15k08" path="res://main/resources/units/skeletons/flaming_skull.tres" id="3_gg1w2"]
+[ext_resource type="Resource" uid="uid://bf82o7jbsl4iv" path="res://main/resources/units/skeletons/skeleton.tres" id="4_oiwm3"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="5_iok6g"]
+[ext_resource type="Resource" uid="uid://c0qht7i8uegor" path="res://main/resources/units/skeletons/flaming_skeleton.tres" id="6_573c7"]
+[ext_resource type="Script" uid="uid://dlnnnbfywg51v" path="res://main/resources/dungeons/dungeon.gd" id="12_2kn4w"]
+
+[sub_resource type="Resource" id="Resource_3x088"]
+script = ExtResource("1_qrwnt")
+enemies = Array[ExtResource("2_em7vh")]([ExtResource("3_gg1w2"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3")])
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_jtx8o"]
+script = ExtResource("1_qrwnt")
+enemies = Array[ExtResource("2_em7vh")]([ExtResource("6_573c7"), ExtResource("3_gg1w2")])
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_on1wg"]
+script = ExtResource("1_qrwnt")
+enemies = Array[ExtResource("2_em7vh")]([ExtResource("6_573c7"), ExtResource("6_573c7"), ExtResource("3_gg1w2"), ExtResource("3_gg1w2"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3")])
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[sub_resource type="Resource" id="Resource_joryy"]
+script = ExtResource("1_qrwnt")
+enemies = Array[ExtResource("2_em7vh")]([ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3"), ExtResource("4_oiwm3")])
+metadata/_custom_type_script = "uid://yv0jpt1hbrib"
+
+[resource]
+script = ExtResource("12_2kn4w")
+name = "Bonepit"
+rooms = Array[ExtResource("1_qrwnt")]([SubResource("Resource_joryy")])
+boss_rooms = Array[ExtResource("1_qrwnt")]([SubResource("Resource_3x088"), SubResource("Resource_jtx8o")])
+final_boss_room = SubResource("Resource_on1wg")
+deepness = 6
+metadata/_custom_type_script = "uid://dlnnnbfywg51v"

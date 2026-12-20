@@ -4,13 +4,18 @@
 
 [sub_resource type="Theme" id="Theme_0x0eo"]
 
-[node name="Character_display" type="Control" unique_id=286600240 node_paths=PackedStringArray("charmarker", "infocontainer")]
-custom_minimum_size = Vector2(250, 250)
+[node name="Character_display" type="Control" unique_id=286600240 node_paths=PackedStringArray("charmarker", "infocontainer", "ability_select_button", "ability_selector_container")]
+custom_minimum_size = Vector2(250, 310)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 250.0
+mouse_filter = 2
 script = ExtResource("1_0x0eo")
 charmarker = NodePath("Marker2D")
 infocontainer = NodePath("GridContainer")
+ability_select_button = NodePath("AbilitySelect")
+ability_selector_container = NodePath("CanvasLayer/AbSelectCont")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=774106071]
 position = Vector2(48, 112)
@@ -22,11 +27,46 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1710224257]
 layout_mode = 0
-offset_left = 110.0
-offset_top = 15.0
-offset_right = 234.0
-offset_bottom = 226.0
+offset_left = 112.0
+offset_top = 38.0
+offset_right = 236.0
+offset_bottom = 256.0
 theme = SubResource("Theme_0x0eo")
+
+[node name="AbilitySelect" type="Button" parent="." unique_id=2021127380]
+z_index = 20
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -38.0
+offset_bottom = 31.0
+grow_horizontal = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "+"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=821314105]
+layer = 2
+
+[node name="AbSelectCont" type="GridContainer" parent="CanvasLayer" unique_id=1290366629]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 60
+columns = 3
+
+[connection signal="pressed" from="AbilitySelect" to="." method="_on_ability_select_pressed"]

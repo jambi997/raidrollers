@@ -5,12 +5,13 @@
 [resource]
 script = ExtResource("1_55uqr")
 name = "Word of Doom"
-resource_cost = 4
-hit_bonus = 3
+resource_cost = 8
+hit_bonus = 2
 damage_bonus = -1
 range = 36
 primary_stat = 4
 radious = 36
 sides = 12
+damage_type = 5
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dnq0l4worb2yp"]
+
+[ext_resource type="Shader" uid="uid://b1ofo7qhs8way" path="res://main/game/units/heroes/joinedoutline.gdshader" id="1_yj6xp"]
+
+[resource]
+shader = ExtResource("1_yj6xp")
+shader_parameter/outline_width = 2.0000000298024
+shader_parameter/outline_color = Color(0.53412783, 0.798921, 0.8792635, 1)

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://hnbxqkogbcnq"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_t8n2m"]
+[ext_resource type="Resource" uid="uid://7plqsdq4t5m" path="res://main/resources/classes/barbarian.tres" id="3_t8n2m"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="5_77pj7"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="5_j38hd"]
+[ext_resource type="Resource" uid="uid://cfhjrgf77kfvs" path="res://main/resources/items/armor/barbarian_cloths.tres" id="6_xrwco"]
+[ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="7_t8n2m"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="10_4u5l8"]
+
+[sub_resource type="Resource" id="Resource_dl35m"]
+script = ExtResource("1_t8n2m")
+name = "Explosive Rage"
+resource_cost = 3
+hit_bonus = 1
+damage_bonus = -1
+primary_stat = 4
+radious = 2
+damage_type = 1
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("10_4u5l8")
+name = "Rager"
+cclass = ExtResource("3_t8n2m")
+abilities = Array[ExtResource("1_t8n2m")]([SubResource("Resource_dl35m")])
+passives = Array[String](["uid://u58ryvgvsl6q", "uid://bi4bdhtp23e2e", "uid://bdlcuj7ujncyp", "uid://bci55udmqf01b", "uid://6lwq57ulnakw", "uid://blg8cdnd5jaxc"])
+lvl = 15
+resource_type = 1
+strength = 20
+dexterity = 10
+resilience = 25
+wisdom = 10
+inteligence = 5
+charisma = 5
+items = Array[ExtResource("5_77pj7")]([ExtResource("5_j38hd"), ExtResource("6_xrwco"), ExtResource("7_t8n2m")])
+body = "uid://cviymay61c68c"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

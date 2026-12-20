@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://pvvx4ux15k08"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_w7x2b"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_dfq6w"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_27bfu"]
+
+[sub_resource type="Resource" id="Resource_0a3dn"]
+script = ExtResource("1_w7x2b")
+name = "Fire bolt"
+resource_cost = 1
+range = 8
+primary_stat = 3
+sides = 8
+damage_type = 1
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_eyaae"]
+script = ExtResource("1_w7x2b")
+name = "Fire scream"
+resource_cost = 5
+damage_bonus = -2
+range = 6
+primary_stat = 3
+radious = 4
+damage_type = 1
+overtime_effect = "uid://b406aqsge1yhq"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_w7x2b"]
+script = ExtResource("1_w7x2b")
+name = "Wrath"
+resource_cost = 6
+primary_stat = 3
+dices = 4
+damage_type = 1
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_27bfu")
+name = "Flaming skull"
+abilities = Array[ExtResource("1_w7x2b")]([SubResource("Resource_0a3dn"), SubResource("Resource_eyaae"), SubResource("Resource_w7x2b")])
+passives = Array[String](["uid://8agcjewy6ts3", "uid://u58ryvgvsl6q", "uid://cmnmq76kv57hd", "uid://6lwq57ulnakw", "uid://cixqmnnga1jtp"])
+lvl = 15
+resource_type = 2
+dexterity = 10
+resilience = 10
+wisdom = 10
+inteligence = 30
+resistances = Dictionary[int, int]({
+0: 0,
+1: 10,
+2: -5,
+3: 50,
+4: 0,
+5: 10,
+6: 50,
+7: 0
+})
+body = "uid://ctxbm155bmonk"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

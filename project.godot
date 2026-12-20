@@ -23,7 +23,20 @@ Autoload="*uid://ch3mdq8jw2lo3"
 
 window/size/mode=2
 window/size/initial_position_type=3
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dice_roller/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://art/": "pink",
+"res://main/game/": "green",
+"res://main/game/ui/": "yellow",
+"res://main/resources/": "teal"
+}
 
 [input]
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cixqmnnga1jtp"]
+
+[ext_resource type="Script" uid="uid://c3oqme423ax3x" path="res://main/resources/abilities/passives/skeletal_fortitude.gd" id="1_b7qbp"]
+
+[node name="Skeletal fortitude" type="Node2D" unique_id=13503020]
+script = ExtResource("1_b7qbp")
+details = "ads massive resistance to poison and bleeding, due to lack of blood"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b46cr007dh50l"]
+
+[ext_resource type="Script" uid="uid://5vawqueaksdh" path="res://main/resources/abilities/passives/fire_aura.gd" id="1_bo4gu"]
+
+[node name="Pestilent Aura" type="Node2D" unique_id=13503020]
+script = ExtResource("1_bo4gu")
+dot = "uid://cax3vxd26klub"
+range = 3
+details = "Infects units in an aura of range 3"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cxer8xy8e37q2"]
+
+[ext_resource type="Script" uid="uid://bh21urworbiw8" path="res://main/resources/abilities/dots/firedot.gd" id="1_ochf1"]
+[ext_resource type="Texture2D" uid="uid://g4bxjq8ve58e" path="res://art/icons/venom.png" id="2_csxbs"]
+
+[node name="Venom" type="Node2D" unique_id=798475516]
+script = ExtResource("1_ochf1")
+dices = 2
+exit_dice_sides = 8
+damage_type = 3
+icon = ExtResource("2_csxbs")

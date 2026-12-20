@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="res_item" format=3 uid="uid://pvfaipwlvfmw"]
+
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="1_xgrqm"]
+[ext_resource type="Texture2D" uid="uid://crn5m4rp5ayvp" path="res://art/armors/monkthoga.png" id="2_xgrqm"]
+
+[resource]
+script = ExtResource("1_xgrqm")
+name = "Thoga"
+armor = Dictionary[int, int]({
+0: 0,
+1: 2,
+2: 0,
+3: 0,
+4: 2,
+5: 2
+})
+evasion = 1
+requirement = Dictionary[String, int]({
+"charisma": 0,
+"dexterity": 15,
+"inteligence": 0,
+"resilience": 0,
+"strength": 0,
+"wisdom": 0
+})
+item_type = 1
+texture = ExtResource("2_xgrqm")
+metadata/_custom_type_script = "uid://csl38fpv10h7g"

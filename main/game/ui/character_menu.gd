@@ -6,19 +6,13 @@ class_name ui_character_menu
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Autoload.character_menu=self
+	refresh_classes()
 	#add_new_character()
 	hide()
 	pass # Replace with function body.
 
-var classes=[
-"res://main/resources/classes/warrior.tres",
-"res://main/resources/classes/ranger.tres",
-"res://main/resources/classes/priest.tres",
-"res://main/resources/classes/Rogue.tres",
-"res://main/resources/classes/monk.tres",
-"res://main/resources/classes/barbarian.tres",
-"res://main/resources/classes/wizard.tres"
-]
+var classes=[]#\
+
 func refresh_classes():
 	classes=[
 "res://main/resources/classes/warrior.tres",
@@ -27,7 +21,11 @@ func refresh_classes():
 "res://main/resources/classes/Rogue.tres",
 "res://main/resources/classes/monk.tres",
 "res://main/resources/classes/barbarian.tres",
-"res://main/resources/classes/wizard.tres"
+"res://main/resources/classes/wizard.tres",
+"res://main/resources/classes/druid.tres",
+"res://main/resources/classes/paladin.tres",
+"res://main/resources/classes/warlock.tres"
+
 ]
 var names:Array[String]=["Pete","Joe","Karn","Fred"]
 
@@ -35,39 +33,56 @@ func create_party(amount=5):
 	refresh_classes()
 	for i in amount:
 		add_new_character()
+	Autoload.save_party()
 
 func clean():
 	for char in char_grid.get_children():
 		char.queue_free()
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("inventory") and Autoload.current_dungeon!=null:
+	if Input.is_action_just_pressed("inventory") and Autoload.current_map!=null:
 		visible=!visible
+		#show()
+
+#func present_ability_options(char:res_entity):
+	#var abilities=[]
+	#var abpool=char.cclass.ability_pool.duplicate()
+	#for i in 3:
+		#var ab = abpool.pick_random()
+		#abpool.erase(ab)
+		#abilities.append(ab)
+	#var selected_ability=abilities.pick_random()
+	#char.cclass.ability_pool.erase(selected_ability)
+	#char.abilities.append(selected_ability)
+	pass
 
 func add_new_character():
 	if len(Autoload.warband.units)>=5:
 		return
-	var new_char:base_character=load("res://main/game/units/heroes/knight.tscn").instantiate()
+	var new_char:base_character=load("res://main/game/units/heroes/human.tscn").instantiate()
 	var new_char_sheet:=res_entity.new()
 	new_char_sheet.name=names.pick_random()
-	new_char_sheet.body="res://main/game/units/heroes/knight.tscn"
+	new_char_sheet.body="res://main/game/units/heroes/human.tscn"
 	var rand_class=classes.pick_random()
 	classes.erase(rand_class)
-	new_char_sheet.cclass= load(rand_class).duplicate(true)
+	new_char_sheet.cclass= load(rand_class)#.duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
-	for i in 2:
-		var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
-		new_char_sheet.cclass.ability_pool.erase(given_ability)
-		new_char_sheet.abilities.append(given_ability)
+	new_char_sheet.atribute_point=5
+	new_char_sheet.skill_point=1
+	new_char_sheet.passive_point=1
+	#for i in 2:
+		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
+		#new_char_sheet.cclass.ability_pool.erase(given_ability)
+		#new_char_sheet.abilities.append(given_ability)
 	new_char_sheet.items=new_char_sheet.cclass.starting_equipment
-	new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
+	#new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
 	var stats=Autoload.stats.keys()
-	for i in 10:
+	for i in 3:
 		new_char_sheet[stats.pick_random()]+=1
 	for i in len(new_char_sheet.cclass.primary_stats):
 		var stat=new_char_sheet.cclass.primary_stats[i]
-		new_char_sheet[stats[stat]]+=int(10/(i+1))
-	print(new_char_sheet.strength)
+		new_char_sheet[stats[stat]]+=int(3/(i+1))
+	#print(new_char_sheet.strength)
 	var chardisplay:ui_character_sheet=charsheet_loc.instantiate()
 	chardisplay.display_character(new_char_sheet)
 	char_grid.add_child(chardisplay)
@@ -95,7 +110,12 @@ func _on_cnchar_pressed() -> void:
 
 
 func _on_visibility_changed() -> void:
+	Autoload.save_party()
 	if visible:
 		clean()
-		display_warband()
+		if Autoload.warband!=null:
+			display_warband()
+	else:
+		clean()
+		pass
 	pass # Replace with function body.

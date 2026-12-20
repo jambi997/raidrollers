@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://cs1h041ln3ixb"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_hk0aj"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="3_ylspx"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_fe62h"]
+[ext_resource type="Texture2D" uid="uid://b8rq4wh0fbdew" path="res://art/raptor.png" id="4_hk0aj"]
+
+[sub_resource type="Resource" id="Resource_qskvu"]
+script = ExtResource("1_hk0aj")
+name = "claw"
+primary_stat = 1
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_hk0aj"]
+script = ExtResource("1_hk0aj")
+name = "infectous bite"
+resource_cost = 3
+sides = 12
+damage_type = 3
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://de8ait3qyqj38"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_fe62h")
+name = "raptor"
+abilities = Array[ExtResource("1_hk0aj")]([SubResource("Resource_qskvu"), SubResource("Resource_hk0aj")])
+passives = Array[String](["uid://buma7ob837cw0", "uid://tkm7sdpee7yr", "uid://blg8cdnd5jaxc"])
+lvl = 15
+strength = 5
+dexterity = 10
+resilience = 5
+resistances = Dictionary[int, int]({
+0: 1,
+1: 0,
+2: 2,
+3: 3,
+4: 0,
+5: 0,
+6: 3,
+7: 0
+})
+body = "uid://c475ajyvdpr2a"
+texture = ExtResource("4_hk0aj")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

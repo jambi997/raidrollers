@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c6u5mnoe1abjw"]
+
+[ext_resource type="Shader" uid="uid://bitcdkcbeinfk" path="res://addons/dice_roller/dice/d6_dice/highlight_blur.gdshader" id="1_0mxma"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0mxma")
+shader_parameter/density = 200.0
+shader_parameter/frequency = 1.0

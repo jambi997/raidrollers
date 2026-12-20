@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://8agcjewy6ts3"]
+
+[ext_resource type="Script" uid="uid://5vawqueaksdh" path="res://main/resources/abilities/passives/fire_aura.gd" id="1_tne14"]
+
+[node name="Fire Aura" type="Node2D" unique_id=13503020]
+script = ExtResource("1_tne14")
+dot = "uid://b406aqsge1yhq"
+details = "Sets nearby units ablaze"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

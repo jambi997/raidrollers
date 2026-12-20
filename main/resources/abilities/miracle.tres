@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_smkxf")
 name = "Miracle"
-resource_cost = 2
-hit_bonus = 1
+resource_cost = 3
 damage_bonus = -1
-range = 6
+range = 5
 primary_stat = 5
 radious = 3
-sides = 4
+sides = 8
+damage_type = 4
 keywords = Array[int]([1, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"

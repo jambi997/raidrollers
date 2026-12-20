@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cax3vxd26klub"]
+
+[ext_resource type="Script" uid="uid://bh21urworbiw8" path="res://main/resources/abilities/dots/firedot.gd" id="1_iax30"]
+[ext_resource type="Texture2D" uid="uid://ckpe6c4qfh66h" path="res://art/icons/poison.png" id="2_6m0ey"]
+
+[node name="Poison" type="Node2D" unique_id=798475516]
+script = ExtResource("1_iax30")
+exit_dice_sides = 20
+damage_type = 3
+icon = ExtResource("2_6m0ey")

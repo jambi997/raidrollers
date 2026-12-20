@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bg74v73pnsokd"]
+
+[ext_resource type="Script" uid="uid://dkudcd1ul5mk2" path="res://main/resources/abilities/passives/precise.gd" id="1_b5ver"]
+
+[node name="Precize" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_b5ver")
+details = "Gain an extra advantage dice on non-hit rolls"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

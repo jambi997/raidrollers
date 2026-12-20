@@ -2,13 +2,18 @@
 
 [ext_resource type="Script" uid="uid://8je8tfjouq1q" path="res://main/game/ui/character_menu.gd" id="1_ds82d"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ooibb"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Character_menu" type="Control" unique_id=804074766 node_paths=PackedStringArray("char_grid")]
+z_index = 100
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_ds82d")
 char_grid = NodePath("Characters")
 
@@ -19,6 +24,45 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ooibb")
+
+[node name="Control" type="Control" parent="." unique_id=1589453926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1763214767]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -147.0
+offset_top = -54.0
+offset_right = -27.0
+offset_bottom = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "Start Dungeon"
+
+[node name="CNCHAR" type="Button" parent="Control" unique_id=1108565528]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 191.0
+offset_bottom = 43.0
+mouse_filter = 1
+text = "Create new Character"
 
 [node name="Characters" type="GridContainer" parent="." unique_id=850315975]
 layout_mode = 1
@@ -34,37 +78,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 3
-
-[node name="Control" type="Control" parent="." unique_id=1589453926]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Button" type="Button" parent="Control" unique_id=1763214767]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -162.0
-offset_top = -73.0
-offset_right = -42.0
-offset_bottom = -42.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Start Dungeon"
-
-[node name="CNCHAR" type="Button" parent="Control" unique_id=1108565528]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 19.0
-offset_right = 211.0
-offset_bottom = 50.0
-text = "Create new Character"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

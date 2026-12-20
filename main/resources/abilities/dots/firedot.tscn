@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b406aqsge1yhq"]
+
+[ext_resource type="Script" uid="uid://bh21urworbiw8" path="res://main/resources/abilities/dots/firedot.gd" id="1_poe6y"]
+[ext_resource type="Texture2D" uid="uid://cncdm44kmnegi" path="res://art/icons/fireicon.png" id="2_rxbt8"]
+
+[node name="Fire" type="Node2D" unique_id=798475516]
+script = ExtResource("1_poe6y")
+damage_type = 1
+icon = ExtResource("2_rxbt8")

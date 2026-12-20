@@ -5,11 +5,26 @@
 [ext_resource type="Resource" uid="uid://booswr7mj5eg" path="res://main/resources/abilities/smite.tres" id="3_5w8yn"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_nbp7s"]
 [ext_resource type="Resource" uid="uid://cq5u7cs0v471j" path="res://main/resources/abilities/lay_on_hands.tres" id="4_3u58f"]
-[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="4_5w8yn"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_3u58f"]
+[ext_resource type="Resource" uid="uid://cqkdlv166jbaa" path="res://main/resources/abilities/heal.tres" id="5_nbp7s"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_5aghv"]
-[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/greatsword.tres" id="7_77svo"]
-[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/heavy_armor.tres" id="10_5aghv"]
+[ext_resource type="Resource" uid="uid://67hlg4ob5oto" path="res://main/resources/abilities/holy_light.tres" id="6_5w8yn"]
+[ext_resource type="Resource" uid="uid://fy6o7v2jta73" path="res://main/resources/abilities/retribution.tres" id="7_3u58f"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="7_77svo"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="10_5aghv"]
+[ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="10_7tgmb"]
+
+[sub_resource type="Resource" id="Resource_3u58f"]
+script = ExtResource("1_4px2b")
+name = "Gods Fire"
+resource_cost = 3
+range = 2
+primary_stat = 5
+radious = 3
+dices = 2
+damage_type = 1
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_suol4"]
 script = ExtResource("3_nbp7s")
@@ -26,8 +41,8 @@ script = ExtResource("5_3u58f")
 name = "Paladin"
 resource_type = 2
 available_subclasses = Array[ExtResource("3_nbp7s")]([SubResource("Resource_suol4"), SubResource("Resource_4px2b")])
-ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f")])
-starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv")])
-class_textures = Array[Texture]([ExtResource("4_5w8yn")])
+ability_pool = Array[ExtResource("1_4px2b")]([ExtResource("2_7tgmb"), ExtResource("3_5w8yn"), ExtResource("4_3u58f"), ExtResource("5_nbp7s"), ExtResource("6_5w8yn"), SubResource("Resource_3u58f"), ExtResource("7_3u58f")])
+passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://8agcjewy6ts3", "uid://dykaw5v763r45", "uid://bi4bdhtp23e2e", "uid://bci55udmqf01b", "uid://c0701g23244hi", "uid://bdlcuj7ujncyp", "uid://u58ryvgvsl6q", "uid://blg0csulb2itb"])
+starting_equipment = Array[ExtResource("6_5aghv")]([ExtResource("7_77svo"), ExtResource("10_5aghv"), ExtResource("10_7tgmb")])
 primary_stats = Array[int]([0, 5, 2])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://dfkcff1nh2how"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_cdasn"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_es4q2"]
+[ext_resource type="Texture2D" uid="uid://dc7t7jrx6emsk" path="res://art/troll.png" id="4_cdasn"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_n63pu"]
+
+[sub_resource type="Resource" id="Resource_mswuc"]
+script = ExtResource("1_cdasn")
+name = "Hit"
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_cdasn"]
+script = ExtResource("1_cdasn")
+name = "Smash"
+resource_cost = 3
+radious = 1
+dices = 2
+sides = 12
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_es4q2"]
+script = ExtResource("1_cdasn")
+name = "Deafening shout"
+resource_cost = 4
+hit_bonus = 1
+damage_bonus = -2
+range = 3
+primary_stat = 5
+radious = 10
+damage_type = 6
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_n63pu")
+name = "Troll"
+abilities = Array[ExtResource("1_cdasn")]([SubResource("Resource_mswuc"), SubResource("Resource_cdasn"), SubResource("Resource_es4q2")])
+passives = Array[String](["uid://cwyqsdh7axqdp", "uid://bi4bdhtp23e2e", "uid://c0701g23244hi"])
+lvl = 15
+resource_type = 1
+strength = 10
+resilience = 15
+resistances = Dictionary[int, int]({
+0: 5,
+1: 5,
+2: 5,
+3: 0,
+4: 0,
+5: 0,
+6: 0
+})
+body = "uid://c475ajyvdpr2a"
+texture = ExtResource("4_cdasn")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

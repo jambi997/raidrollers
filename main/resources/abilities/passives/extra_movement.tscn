@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://blg8cdnd5jaxc"]
+
+[ext_resource type="Script" uid="uid://biiblgq3egeyy" path="res://main/resources/abilities/passives/extra_movement.gd" id="1_tcwqu"]
+
+[node name="Fleet foot" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_tcwqu")
+details = "Ads 3 extra max movement"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

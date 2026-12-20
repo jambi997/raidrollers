@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://6pv8c5b8f6ts"]
 
 [ext_resource type="Script" uid="uid://hm0hnhj4us50" path="res://main/game/ui/hit_indicator.gd" id="1_llwpp"]
+[ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="2_wy6um"]
 
-[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gdd3"]
+bg_color = Color(0, 0, 0, 0)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="HitIndicator" type="Control" unique_id=1619443213 node_paths=PackedStringArray("label", "labelcont", "timer", "diceroller")]
 z_index = 500
 layout_mode = 3
 anchors_preset = 8
@@ -12,26 +20,71 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
+mouse_filter = 1
 script = ExtResource("1_llwpp")
 label = NodePath("PanelContainer/Label")
+labelcont = NodePath("PanelContainer")
+timer = NodePath("Timer")
+diceroller = NodePath("DiceRollerControl")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=995815122]
+[node name="DiceRollerControl" type="SubViewportContainer" parent="." unique_id=1522158358 node_paths=PackedStringArray("viewport")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -9.5
-offset_top = -6.0
-offset_right = 9.5
-offset_bottom = 6.0
+offset_left = -188.0
+offset_top = -132.0
+offset_right = 1041.9999
+offset_bottom = 737.99994
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+stretch = true
+script = ExtResource("2_wy6um")
+roller_color = Color(0, 0.050708726, 0, 0)
+roller_size = Vector3(30, 15, 20)
+interactive = false
+viewport = NodePath("SubViewport")
+metadata/_custom_type_script = "uid://dsiemp3pev01o"
+
+[node name="SubViewport" type="SubViewport" parent="DiceRollerControl" unique_id=768259847]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 3
+scaling_3d_mode = 2
+size = Vector2i(1229, 869)
+render_target_update_mode = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=995815122]
+z_index = 100
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -11.5
+offset_right = 18.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_0gdd3")
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=219190141]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
+size_flags_horizontal = 4
+mouse_filter = 1
+theme_override_constants/outline_size = 8
 text = "2324"
 horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1703899436]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://fy6o7v2jta73"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_cdexv"]
+
+[resource]
+script = ExtResource("1_cdexv")
+name = "Retribution"
+resource_cost = 3
+hit_bonus = 1
+damage_bonus = 1
+sides = 20
+crit_bonus_dice = 2
+damage_type = 4
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

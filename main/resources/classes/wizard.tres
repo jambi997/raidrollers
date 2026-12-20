@@ -7,60 +7,112 @@
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_sevcd"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_dh8mh"]
 [ext_resource type="Resource" uid="uid://cpydxa2ame472" path="res://main/resources/abilities/evocation.tres" id="4_wdg1h"]
-[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://infuse.tres" id="5_wdg1h"]
-[ext_resource type="Texture2D" uid="uid://oe4jksqfwkll" path="res://art/wizard.png" id="6_iuf1m"]
-[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="10_iuf1m"]
+[ext_resource type="Resource" uid="uid://bna6uyc7n11iq" path="res://main/resources/abilities/infuse.tres" id="5_wdg1h"]
+[ext_resource type="Resource" uid="uid://dkptxd4bpipx1" path="res://main/resources/classes/subclasses/necromancer.tres" id="7_lbm23"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="10_iuf1m"]
+[ext_resource type="Resource" uid="uid://dkk16bdfgwr4u" path="res://main/resources/items/armor/red_robes.tres" id="10_wdg1h"]
+[ext_resource type="Resource" uid="uid://bo3xu4av1tr8e" path="res://main/resources/items/helmet/wizard_cap.tres" id="11_wdg1h"]
 
 [sub_resource type="Resource" id="Resource_lbm23"]
 script = ExtResource("1_61pd6")
 name = "Magic Missile"
-resource_cost = 2
-hit_bonus = 3
-range = 16
+resource_cost = 3
+hit_bonus = 2
+range = 8
 primary_stat = 4
 dices = 3
-sides = 4
-crit_bonus_dice = 3
+damage_type = 7
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_ds82d"]
 script = ExtResource("1_61pd6")
 name = "ice knife"
-resource_cost = 3
-hit_bonus = 1
-damage_bonus = 1
-range = 8
-primary_stat = 1
-dices = 2
-sides = 12
+resource_cost = 2
+range = 4
+primary_stat = 3
+sides = 8
+damage_type = 2
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_iuf1m"]
 script = ExtResource("1_61pd6")
-name = "Bomb"
+name = "Magic bomb"
 resource_cost = 4
-hit_bonus = 4
 damage_bonus = -1
-range = 9
+range = 6
 primary_stat = 3
-radious = 4
-sides = 20
+radious = 2
+sides = 12
+damage_type = 7
 keywords = Array[int]([0, 3])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
-[sub_resource type="Resource" id="Resource_237h6"]
-script = ExtResource("2_jlajr")
-name = "barbarian"
-metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+[sub_resource type="Resource" id="Resource_wdg1h"]
+script = ExtResource("1_61pd6")
+name = "Ligthen foot"
+resource_cost = 1
+hit_bonus = 2
+range = 6
+primary_stat = 4
+radious = 3
+damage_type = 7
+keywords = Array[int]([7])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_pdjqi"]
+script = ExtResource("1_61pd6")
+name = "Touch of Death"
+resource_cost = 6
+hit_bonus = 1
+primary_stat = 4
+dices = 3
+sides = 20
+damage_type = 5
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_yvlu1"]
+script = ExtResource("1_61pd6")
+name = "Slow"
+resource_cost = 2
+range = 4
+primary_stat = 4
+damage_type = 7
+keywords = Array[int]([0, 8])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_raesx"]
+script = ExtResource("1_61pd6")
+name = "Poison Rain"
+resource_cost = 4
+hit_bonus = 2
+damage_bonus = -2
+range = 10
+primary_stat = 3
+radious = 30
+damage_type = 3
+overtime_effect = "uid://cax3vxd26klub"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_d1v3k"]
+script = ExtResource("1_61pd6")
+name = "Slow Time"
+resource_cost = 4
+hit_bonus = 3
+range = 2
+primary_stat = 4
+crit_bonus_dice = 3
+damage_type = 5
+keywords = Array[int]([0, 8])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [resource]
 script = ExtResource("3_sevcd")
 name = "Wizard"
 resource_type = 2
-available_subclasses = Array[ExtResource("2_jlajr")]([SubResource("Resource_237h6")])
-ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m")])
-starting_equipment = Array[ExtResource("4_dh8mh")]([ExtResource("10_iuf1m")])
-class_textures = Array[Texture]([ExtResource("6_iuf1m")])
-primary_stats = Array[int]([3, 4])
+available_subclasses = Array[ExtResource("2_jlajr")]([ExtResource("7_lbm23")])
+ability_pool = Array[ExtResource("1_61pd6")]([ExtResource("2_dh8mh"), ExtResource("3_iuf1m"), ExtResource("4_wdg1h"), ExtResource("5_wdg1h"), SubResource("Resource_lbm23"), SubResource("Resource_ds82d"), SubResource("Resource_iuf1m"), SubResource("Resource_wdg1h"), SubResource("Resource_pdjqi"), SubResource("Resource_yvlu1"), SubResource("Resource_raesx"), SubResource("Resource_d1v3k")])
+passive_pool = Array[String](["uid://u58ryvgvsl6q", "uid://bdlcuj7ujncyp", "uid://tkm7sdpee7yr", "uid://c1yragxbfe1up", "uid://bg74v73pnsokd", "uid://c2lrcg21g8t0b", "uid://j4q58a5dx7yh"])
+starting_equipment = Array[ExtResource("4_dh8mh")]([ExtResource("10_iuf1m"), ExtResource("10_wdg1h"), ExtResource("11_wdg1h")])
+primary_stats = Array[int]([3, 4, 5, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

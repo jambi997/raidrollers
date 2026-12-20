@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://k5slli7j02p8"]
+
+[ext_resource type="PackedScene" uid="uid://c7vd6adq523lg" path="res://main/game/ui/dices/d6.tscn" id="1_bcrf4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8vrlf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_llwpp"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
+material = SubResource("StandardMaterial3D_llwpp")
+top_radius = 7.4501953
+bottom_radius = 7.4501953
+height = 0.45593262
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_llwpp"]
+height = 0.45593262
+radius = 7.4501953
+
+[sub_resource type="Environment" id="Environment_llwpp"]
+
+[node name="SubViewport" type="SubViewport" unique_id=155694946]
+transparent_bg = true
+
+[node name="DiceWorld" type="Node3D" parent="." unique_id=572817981]
+visible = false
+
+[node name="Camera3D" type="Camera3D" parent="DiceWorld" unique_id=1498556336]
+transform = Transform3D(1, 0, 0, 0, 0.01603292, 0.9998715, 0, -0.9998715, 0.01603292, 0, 3.3512998, 0)
+current = true
+fov = 75.710754
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DiceWorld" unique_id=139291349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6640997, 0)
+physics_material_override = SubResource("PhysicsMaterial_8vrlf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DiceWorld/StaticBody3D" unique_id=72829729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
+visible = false
+mesh = SubResource("CylinderMesh_1vivr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DiceWorld/StaticBody3D" unique_id=1104679371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7720337, 0)
+shape = SubResource("CylinderShape3D_llwpp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DiceWorld" unique_id=1245263391]
+environment = SubResource("Environment_llwpp")
+
+[node name="Diceplace" type="Node3D" parent="DiceWorld" unique_id=1137296854]
+
+[node name="RigidBody3D" parent="DiceWorld/Diceplace" unique_id=662813105 instance=ExtResource("1_bcrf4")]

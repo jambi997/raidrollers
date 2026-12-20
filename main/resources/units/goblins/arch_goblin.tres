@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://3j6gkh0l23gp"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_qwcsi"]
+[ext_resource type="Resource" uid="uid://7plqsdq4t5m" path="res://main/resources/classes/barbarian.tres" id="2_r8twy"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_s0fyw"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="3_r8twy"]
+[ext_resource type="Resource" uid="uid://wf0uyqn03f0c" path="res://main/resources/items/weapon/greatsword.tres" id="4_s0fyw"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="5_n5bl1"]
+
+[sub_resource type="Resource" id="Resource_s0fyw"]
+script = ExtResource("1_qwcsi")
+name = "death screem"
+resource_cost = 6
+hit_bonus = -1
+damage_bonus = -1
+range = 10
+primary_stat = 3
+radious = 10
+sides = 8
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_r8twy"]
+script = ExtResource("1_qwcsi")
+name = "Furious Blow"
+resource_cost = 6
+hit_bonus = 1
+damage_bonus = 1
+dices = 2
+sides = 20
+crit_bonus_dice = 2
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("5_n5bl1")
+name = "Goblin"
+cclass = ExtResource("2_r8twy")
+abilities = Array[ExtResource("1_qwcsi")]([SubResource("Resource_s0fyw"), SubResource("Resource_r8twy")])
+lvl = 20
+resource_type = 1
+strength = 15
+dexterity = 10
+resilience = 20
+wisdom = 10
+size = 2
+items = Array[ExtResource("2_s0fyw")]([ExtResource("4_s0fyw"), ExtResource("3_r8twy")])
+body = "uid://d3x7dcq7ddyv3"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

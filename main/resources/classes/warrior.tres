@@ -4,26 +4,68 @@
 [ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_cw2s2"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_mck1m"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_cw2s2"]
-[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="3_qlx5n"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_qlx5n"]
-[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/sword.tres" id="7_fgn7y"]
-[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/heavy_armor.tres" id="9_fgn7y"]
-[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/shield.tres" id="9_s16j8"]
+[ext_resource type="Resource" uid="uid://cdbl51tr3kxxu" path="res://main/resources/items/weapon/sword.tres" id="7_fgn7y"]
+[ext_resource type="Resource" uid="uid://dw3pynr7ii5gp" path="res://main/resources/items/helmet/heavy_helmet.tres" id="9_0q3b0"]
+[ext_resource type="Resource" uid="uid://c6kmndwuippx7" path="res://main/resources/items/armor/heavy_armor.tres" id="9_fgn7y"]
+[ext_resource type="Resource" uid="uid://bxhfkbdvpen37" path="res://main/resources/items/weapon/shield.tres" id="9_s16j8"]
 
 [sub_resource type="Resource" id="Resource_0gdd3"]
 script = ExtResource("1_237h6")
 name = "Second Wind"
-resource_cost = 1
-hit_bonus = -1
+resource_cost = 2
+hit_bonus = 1
+range = 0
 primary_stat = 4
-sides = 12
-keywords = Array[int]([6, 3])
+sides = 8
+damage_type = 1
+keywords = Array[int]([1])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_fgn7y"]
 script = ExtResource("1_237h6")
 name = "Slam"
+resource_cost = 2
+dices = 3
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_0q3b0"]
+script = ExtResource("1_237h6")
+name = "Whirlwind"
 resource_cost = 1
+primary_stat = 1
+radious = 3
+sides = 8
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_l1aug"]
+script = ExtResource("1_237h6")
+name = "Giant Slam"
+resource_cost = 3
+damage_bonus = -1
+radious = 1
+dices = 4
+sides = 8
+crit_bonus_dice = 2
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_57a8r"]
+script = ExtResource("1_237h6")
+name = "Stunning Strike"
+resource_cost = 2
+primary_stat = 1
+sides = 8
+keywords = Array[int]([0, 8, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_s16j8"]
+script = ExtResource("1_237h6")
+name = "bleed"
+resource_cost = 1
+primary_stat = 1
+overtime_effect = "uid://dtxi465jv653f"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_wwquc"]
@@ -36,8 +78,8 @@ script = ExtResource("3_cw2s2")
 name = "Warrior"
 resource_type = 1
 available_subclasses = Array[ExtResource("2_mck1m")]([SubResource("Resource_wwquc")])
-ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y")])
-starting_equipment = Array[ExtResource("4_qlx5n")]([ExtResource("7_fgn7y"), ExtResource("9_s16j8"), ExtResource("9_fgn7y")])
-class_textures = Array[Texture]([ExtResource("3_qlx5n")])
-primary_stats = Array[int]([2, 0, 1])
+ability_pool = Array[ExtResource("1_237h6")]([ExtResource("2_cw2s2"), SubResource("Resource_0gdd3"), SubResource("Resource_fgn7y"), SubResource("Resource_0q3b0"), SubResource("Resource_l1aug"), SubResource("Resource_57a8r"), SubResource("Resource_s16j8")])
+passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://bi4bdhtp23e2e", "uid://tkm7sdpee7yr", "uid://c0701g23244hi", "uid://buma7ob837cw0", "uid://bdlcuj7ujncyp"])
+starting_equipment = Array[ExtResource("4_qlx5n")]([ExtResource("7_fgn7y"), ExtResource("9_s16j8"), ExtResource("9_fgn7y"), ExtResource("9_0q3b0")])
+primary_stats = Array[int]([0, 1, 2, 3])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

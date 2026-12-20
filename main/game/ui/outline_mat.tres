@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dbmwbbejwcvfr"]
+
+[ext_resource type="Shader" uid="uid://cafdyqdcgicf4" path="res://main/game/ui/recolor_shader.gdshader" id="1_qnvu1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_qnvu1")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/replacement_color = Color(0, 0, 0.837305, 1)
+shader_parameter/tolerance = 0.0

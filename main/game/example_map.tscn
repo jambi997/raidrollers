@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="2_nmh4i"]
 [ext_resource type="Texture2D" uid="uid://cdvlflyfqus8k" path="res://art/tilemarkers.png" id="3_nmh4i"]
 [ext_resource type="Resource" uid="uid://dtrmvih2qpnps" path="res://main/resources/units/warrior.tres" id="3_pvhw7"]
-[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblin.tres" id="4_pvhw7"]
+[ext_resource type="Resource" uid="uid://djqk5w1jpdtuw" path="res://main/resources/units/goblins/goblin.tres" id="4_pvhw7"]
 [ext_resource type="Resource" uid="uid://d4i1f6fuy5ckg" path="res://main/resources/units/barbarian.tres" id="4_y0o5j"]
 [ext_resource type="Resource" uid="uid://ccd6l3xn5ubh0" path="res://main/resources/units/ranger.tres" id="5_kovxv"]
 [ext_resource type="Resource" uid="uid://bjrdywv84ndnw" path="res://main/resources/units/mage.tres" id="6_qh0nh"]
 [ext_resource type="Resource" uid="uid://bwd74ac084k34" path="res://main/resources/units/priest.tres" id="7_1dqmc"]
-[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblin_boss.tres" id="7_k4eyx"]
+[ext_resource type="Resource" uid="uid://dcmk8pllemu7i" path="res://main/resources/units/goblins/goblin_boss.tres" id="7_k4eyx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f3nnj"]
 texture = ExtResource("1_lwlkd")
@@ -59,10 +59,11 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_kovxv")
 
-[node name="Example_map" type="Node2D" unique_id=988726027 node_paths=PackedStringArray("tilemap", "tilemarkers", "movement_line", "unit_pool")]
+[node name="Example_map" type="Node2D" unique_id=988726027 node_paths=PackedStringArray("tilemap", "tilemarkers", "camera_2d", "movement_line", "unit_pool")]
 script = ExtResource("1_30wv5")
 tilemap = NodePath("map")
 tilemarkers = NodePath("markers")
+camera_2d = NodePath("Camera2D")
 raiding_party = Array[ExtResource("2_nmh4i")]([ExtResource("3_pvhw7"), ExtResource("4_y0o5j"), ExtResource("5_kovxv"), ExtResource("6_qh0nh"), ExtResource("7_1dqmc")])
 room_enemies = Array[ExtResource("2_nmh4i")]([ExtResource("4_pvhw7"), ExtResource("4_pvhw7"), ExtResource("4_pvhw7"), ExtResource("7_k4eyx")])
 movement_line = NodePath("Line2D")
@@ -80,6 +81,7 @@ modulate = Color(1, 0.21568628, 1, 1)
 tile_set = SubResource("TileSet_kovxv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=67651341]
+position = Vector2(-49, 7)
 zoom = Vector2(2, 2)
 
 [node name="units" type="Node2D" parent="." unique_id=722476457]
@@ -88,3 +90,6 @@ y_sort_enabled = true
 [node name="Line2D" type="Line2D" parent="." unique_id=1112240964]
 position = Vector2(7, -3)
 width = 5.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1589458297]
+color = Color(0.89492244, 0.89492244, 0.8949224, 1)

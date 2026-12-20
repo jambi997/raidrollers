@@ -2,17 +2,68 @@
 
 [ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_32rhg"]
 [ext_resource type="Resource" uid="uid://bj6gcppb6w6q5" path="res://main/resources/abilities/dash.tres" id="2_xkpa4"]
+[ext_resource type="Resource" uid="uid://ch1nq7ypstt5c" path="res://main/resources/abilities/rage.tres" id="3_32rhg"]
+[ext_resource type="Resource" uid="uid://bkijtr21f1ka2" path="res://main/resources/abilities/warcry.tres" id="3_ca06j"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="3_qlwc7"]
-[ext_resource type="Texture2D" uid="uid://c0wgpkwqf55rt" path="res://art/knight.png" id="4_fx3nf"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="5_okdcp"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="6_2nrvu"]
-[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/axe.tres" id="8_ocq47"]
+[ext_resource type="Resource" uid="uid://cfhjrgf77kfvs" path="res://main/resources/items/armor/barbarian_cloths.tres" id="8_ca06j"]
+[ext_resource type="Resource" uid="uid://cu8v32d1efkpm" path="res://main/resources/items/weapon/axe.tres" id="8_ocq47"]
 
-[sub_resource type="Resource" id="Resource_hundl"]
+[sub_resource type="Resource" id="Resource_jkefy"]
 script = ExtResource("1_32rhg")
-name = "Rage"
-sides = 4
-keywords = Array[int]([6, 3])
+name = "axe throw"
+resource_cost = 1
+range = 6
+primary_stat = 1
+sides = 10
+keywords = Array[int]([0, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_ca06j"]
+script = ExtResource("1_32rhg")
+name = "Raging blow"
+resource_cost = 2
+hit_bonus = 1
+dices = 4
+sides = 8
+crit_bonus_dice = 2
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_32rhg"]
+script = ExtResource("1_32rhg")
+name = "Gentle Song"
+resource_cost = 3
+range = 0
+primary_stat = 5
+radious = 8
+sides = 8
+damage_type = 1
+keywords = Array[int]([1, 2])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_0x0eo"]
+script = ExtResource("1_32rhg")
+name = "Death"
+resource_cost = 5
+hit_bonus = 1
+primary_stat = 4
+dices = 3
+sides = 20
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_pryal"]
+script = ExtResource("1_32rhg")
+name = "Heart of fire"
+resource_cost = 2
+hit_bonus = 1
+primary_stat = 4
+radious = 2
+damage_type = 1
+keywords = Array[int]([0, 2])
+overtime_effect = "uid://b406aqsge1yhq"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
 [sub_resource type="Resource" id="Resource_wwquc"]
@@ -25,8 +76,8 @@ script = ExtResource("5_okdcp")
 name = "Barbarian"
 resource_type = 1
 available_subclasses = Array[ExtResource("3_qlwc7")]([SubResource("Resource_wwquc")])
-ability_pool = Array[ExtResource("1_32rhg")]([ExtResource("2_xkpa4"), SubResource("Resource_hundl")])
-starting_equipment = Array[ExtResource("6_2nrvu")]([ExtResource("8_ocq47")])
-class_textures = Array[Texture]([ExtResource("4_fx3nf")])
+ability_pool = Array[ExtResource("1_32rhg")]([ExtResource("2_xkpa4"), ExtResource("3_32rhg"), SubResource("Resource_jkefy"), SubResource("Resource_ca06j"), ExtResource("3_ca06j"), SubResource("Resource_32rhg"), SubResource("Resource_0x0eo"), SubResource("Resource_pryal")])
+passive_pool = Array[String](["uid://bci55udmqf01b", "uid://bdlcuj7ujncyp", "uid://u58ryvgvsl6q", "uid://bi4bdhtp23e2e", "uid://8agcjewy6ts3", "uid://buma7ob837cw0", "uid://c0701g23244hi", "uid://tkm7sdpee7yr", "uid://bbwthorjre4cx", "uid://blg8cdnd5jaxc", "uid://6lwq57ulnakw"])
+starting_equipment = Array[ExtResource("6_2nrvu")]([ExtResource("8_ocq47"), ExtResource("8_ca06j")])
 primary_stats = Array[int]([0, 2, 1])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

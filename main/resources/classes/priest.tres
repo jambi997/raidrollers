@@ -12,21 +12,16 @@
 [ext_resource type="Resource" uid="uid://dhn7k6842xb4t" path="res://main/resources/abilities/healing_touch.tres" id="7_o4igh"]
 [ext_resource type="Resource" uid="uid://bgcu1krbdo1wd" path="res://main/resources/abilities/fire_eyes.tres" id="8_ee472"]
 [ext_resource type="Resource" uid="uid://dtfl6xifc4h2q" path="res://main/resources/abilities/word_of_doom.tres" id="9_ee472"]
-[ext_resource type="Texture2D" uid="uid://oe4jksqfwkll" path="res://art/wizard.png" id="11_32lye"]
-[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/staff.tres" id="14_ee472"]
-
-[sub_resource type="Resource" id="Resource_237h6"]
-script = ExtResource("2_8fuvw")
-name = "barbarian"
-metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+[ext_resource type="Resource" uid="uid://67hlg4ob5oto" path="res://main/resources/abilities/holy_light.tres" id="10_32lye"]
+[ext_resource type="Resource" uid="uid://cnd744loe33cr" path="res://main/resources/items/armor/yellow_robes.tres" id="14_32lye"]
+[ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="14_ee472"]
 
 [resource]
 script = ExtResource("3_emifx")
 name = "Priest"
 resource_type = 2
-available_subclasses = Array[ExtResource("2_8fuvw")]([SubResource("Resource_237h6")])
-ability_pool = Array[ExtResource("1_mx0an")]([ExtResource("2_yrf7i"), ExtResource("3_dekti"), ExtResource("4_lvpev"), ExtResource("5_o4igh"), ExtResource("6_lvpev"), ExtResource("7_o4igh"), ExtResource("8_ee472"), ExtResource("9_ee472")])
-starting_equipment = Array[ExtResource("4_68k2o")]([ExtResource("14_ee472")])
-class_textures = Array[Texture]([ExtResource("11_32lye")])
-primary_stats = Array[int]([4, 5, 3])
+ability_pool = Array[ExtResource("1_mx0an")]([ExtResource("2_yrf7i"), ExtResource("3_dekti"), ExtResource("4_lvpev"), ExtResource("5_o4igh"), ExtResource("6_lvpev"), ExtResource("7_o4igh"), ExtResource("8_ee472"), ExtResource("9_ee472"), ExtResource("10_32lye")])
+passive_pool = Array[String](["uid://dykaw5v763r45", "uid://bdlcuj7ujncyp", "uid://u58ryvgvsl6q", "uid://bbwthorjre4cx", "uid://c0701g23244hi", "uid://3s2vh6krmxo2", "uid://bci55udmqf01b"])
+starting_equipment = Array[ExtResource("4_68k2o")]([ExtResource("14_ee472"), ExtResource("14_32lye")])
+primary_stats = Array[int]([4, 5, 3, 5])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

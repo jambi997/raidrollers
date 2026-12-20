@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://u0pqfcwmxfie"]
+
+[ext_resource type="Script" uid="uid://c6k0y12o0u365" path="res://main/resources/abilities/passives/reanimate.gd" id="1_3b73k"]
+
+[node name="Reanimate" type="Node2D" unique_id=13503020]
+script = ExtResource("1_3b73k")
+details = "The character reanimates itself, if it would not "
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

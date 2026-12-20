@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://de8ait3qyqj38"]
+
+[ext_resource type="Script" uid="uid://6ccgpi2a4fw" path="res://main/resources/abilities/dots/plague.gd" id="1_gvf5v"]
+[ext_resource type="Texture2D" uid="uid://dpsv5xxy4iqlr" path="res://art/icons/plague.png" id="2_x4t5a"]
+
+[node name="Plague" type="Node2D" unique_id=798475516]
+script = ExtResource("1_gvf5v")
+exit_dice_sides = 12
+damage_type = 3
+icon = ExtResource("2_x4t5a")

@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_o2p0r"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_2hw08"]
-[ext_resource type="Resource" uid="uid://d1jyr8sdc6g80" path="res://main/resources/items/bow.tres" id="3_2hw08"]
-[ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/dagger.tres" id="4_2hw08"]
+[ext_resource type="Resource" uid="uid://d1jyr8sdc6g80" path="res://main/resources/items/weapon/bow.tres" id="3_2hw08"]
+[ext_resource type="Resource" uid="uid://b40h8njgofi4t" path="res://main/resources/items/weapon/dagger.tres" id="4_2hw08"]
 [ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_gdoxf"]
+[ext_resource type="Resource" uid="uid://d0ao17qwcn6en" path="res://main/resources/items/armor/forest_armor.tres" id="5_u18xw"]
+[ext_resource type="Resource" uid="uid://dv44gmlrvf0ws" path="res://main/resources/items/helmet/mask.tres" id="6_gdoxf"]
 
 [resource]
 script = ExtResource("4_gdoxf")
 name = "Ranger"
 dexterity = 5
 resilience = 2
-items = Array[ExtResource("2_2hw08")]([ExtResource("3_2hw08"), ExtResource("4_2hw08"), ExtResource("4_2hw08")])
-body = "uid://cma5xbtbcnxtp"
+items = Array[ExtResource("2_2hw08")]([ExtResource("3_2hw08"), ExtResource("4_2hw08"), ExtResource("4_2hw08"), ExtResource("5_u18xw"), ExtResource("6_gdoxf")])
+body = "uid://cviymay61c68c"
 metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -18,27 +18,51 @@ action = &"turn_end"
 [sub_resource type="Shortcut" id="Shortcut_ds82d"]
 events = [SubResource("InputEventAction_wtb3e")]
 
-[node name="Root" type="Node" unique_id=1710519761 node_paths=PackedStringArray("game_layer")]
+[node name="Root" type="Node2D" unique_id=16043354 node_paths=PackedStringArray("game_layer", "sviewportcontainer", "sviewport")]
 script = ExtResource("1_qbq00")
-game_layer = NodePath("Game")
+game_layer = NodePath("CanvasLayer2/SubViewportContainer/SubViewport/Game")
+sviewportcontainer = NodePath("CanvasLayer2/SubViewportContainer")
+sviewport = NodePath("CanvasLayer2/SubViewportContainer/SubViewport")
 
-[node name="Game" type="Node2D" parent="." unique_id=1180259275]
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1585807361]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer2" unique_id=1575235396]
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer2/SubViewportContainer" unique_id=431709415]
+disable_3d = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+gui_snap_controls_to_pixels = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Game" type="Node2D" parent="CanvasLayer2/SubViewportContainer/SubViewport" unique_id=1180259275]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2044580583]
-layer = 0
 
 [node name="UI" type="Control" parent="CanvasLayer" unique_id=1394275872 node_paths=PackedStringArray("buttoncontainer", "datacontainer", "action_tab")]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1153.0
-offset_bottom = 650.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_ueveo")
 buttoncontainer = NodePath("ActionTab/GridContainer2/GridContainer/abilityContainer")
-datacontainer = NodePath("ActionTab/GridContainer2/GridContainer/DataContainer")
+datacontainer = NodePath("ActionTab/GridContainer2/GridContainer/GridContainer/DataContainer")
 action_tab = NodePath("ActionTab")
 
 [node name="ActionTab" type="PanelContainer" parent="CanvasLayer/UI" unique_id=589046039]
+custom_minimum_size = Vector2(740, 105)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -46,8 +70,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -41.0
-offset_top = -68.0
+offset_top = -108.0
 offset_right = 41.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
@@ -55,29 +80,43 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ueveo")
 
 [node name="GridContainer2" type="GridContainer" parent="CanvasLayer/UI/ActionTab" unique_id=1669743922]
 layout_mode = 2
-columns = 2
+size_flags_vertical = 4
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2" unique_id=1485608778]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 2
 
-[node name="abilityContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer" unique_id=1698876286]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer" unique_id=1238989714]
 layout_mode = 2
-columns = 9
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
 
-[node name="DataContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer" unique_id=210134936]
+[node name="DataContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer/GridContainer" unique_id=210134936]
 layout_mode = 2
+columns = 5
 
-[node name="Turn_button" type="Button" parent="CanvasLayer/UI/ActionTab/GridContainer2" unique_id=298955506]
+[node name="Turn_button" type="Button" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer/GridContainer" unique_id=298955506]
 layout_mode = 2
+size_flags_horizontal = 10
+tooltip_text = "tooltip"
 shortcut = SubResource("Shortcut_ds82d")
 text = "Turn End"
 
+[node name="abilityContainer" type="GridContainer" parent="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer" unique_id=1698876286]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 9
+
 [node name="Menu" parent="CanvasLayer" unique_id=1089059202 instance=ExtResource("3_5betq")]
+visible = false
 
 [node name="Character_menu" parent="CanvasLayer" unique_id=804074766 instance=ExtResource("4_5betq")]
 visible = false
 
 [node name="Sound" type="Node" parent="." unique_id=312935128]
 
-[connection signal="pressed" from="CanvasLayer/UI/ActionTab/GridContainer2/Turn_button" to="CanvasLayer/UI" method="_on_button_pressed"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="pressed" from="CanvasLayer/UI/ActionTab/GridContainer2/GridContainer/GridContainer/Turn_button" to="CanvasLayer/UI" method="_on_button_pressed"]

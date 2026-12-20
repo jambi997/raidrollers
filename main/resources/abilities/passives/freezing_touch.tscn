@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1yragxbfe1up"]
+
+[ext_resource type="Script" uid="uid://dr7bguls1gp1k" path="res://main/resources/abilities/passives/freezing_touch.gd" id="1_nyegn"]
+
+[node name="Freezing touch" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_nyegn")
+details = "1s12 chance to slow a target you hit"
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

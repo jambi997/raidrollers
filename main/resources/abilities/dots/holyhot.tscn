@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b37ac22ux60hv"]
+
+[ext_resource type="Script" uid="uid://c6vskcgeop2w7" path="res://main/resources/abilities/dots/holyhot.gd" id="1_xxbl2"]
+[ext_resource type="Texture2D" uid="uid://cdn5nxw5apl3s" path="res://art/icons/holyhot.png" id="2_fx7hq"]
+
+[node name="Holylight" type="Node2D" unique_id=798475516]
+script = ExtResource("1_xxbl2")
+damage_type = 4
+icon = ExtResource("2_fx7hq")
