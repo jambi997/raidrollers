@@ -8,7 +8,7 @@ func set_up(char:base_character):
 	
 	
 func round_end(char:base_character):
-	var targets:= Autoload.current_map.get_target_in_range(char.global_position,2,char.team)
+	var targets:= Autoload.current_map.get_target_in_range(char.global_position,3,char.team)
 	for target in targets:
 		if target==char:
 			continue

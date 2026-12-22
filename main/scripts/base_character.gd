@@ -72,6 +72,11 @@ func get_enemy_team():
 func call_stats_changed(damage:int):
 	stats_changed.emit()
 
+func set_up_healthbars():
+	var healthbar:base_data_display=load("res://main/game/ui/character_state_data.tscn").instantiate()
+	healthbar.set_up(self)
+	add_child(healthbar)
+
 func _ready() -> void:
 	if canvas_group==null:
 		Autoload.save_party()
@@ -395,10 +400,22 @@ func set_up_char(tcs:res_entity=character_sheet):
 	else:
 		resource=max_resource
 	health=max_health
+	set_up_healthbars()
 
 func get_resource_type_str()->String:
 	return Autoload.resource_types.keys()[character_sheet.resource_type]
 
+func use_resource(amount=1):
+	resource-=amount
+	if resource>max_resource:
+		resource=max_resource
+	if resource<0:
+		resource=0
+	if amount>0 and is_res_rage():
+		rage_gained.emit()
+	resource_gained.emit()
+	stats_changed.emit()
+	
 func gain_resource(amount=1):
 	resource+=amount
 	if resource>max_resource:
@@ -408,6 +425,7 @@ func gain_resource(amount=1):
 	if amount>0 and is_res_rage():
 		rage_gained.emit()
 	resource_gained.emit()
+	stats_changed.emit()
 
 func is_res_rage():
 	if character_sheet.resource_type==Autoload.resource_types.rage:
@@ -435,7 +453,8 @@ func spawn_hit_ind(dices:Array[int],pos:Vector2):
 	#pos.y-=30
 
 func heal_action(target:base_character,ability:res_ability):
-	resource-=ability.resource_cost
+	#resource-=ability.resource_cost
+	use_resource(ability.resource_cost)
 	if !ability.keywords.has(Autoload.keywords.quick):
 		action_used=true
 	else:
@@ -470,7 +489,8 @@ func heal_action(target:base_character,ability:res_ability):
 
 func evocation_action(target:base_character,ability:res_ability):
 	var hit:Array[int]=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice,6,2)
-	resource-=ability.resource_cost
+	#resource-=ability.resource_cost
+	use_resource(ability.resource_cost)
 	if !ability.keywords.has(Autoload.keywords.quick):
 		action_used=true
 	else:
@@ -494,7 +514,8 @@ func evocation_action(target:base_character,ability:res_ability):
 			return false
 
 func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:String):
-	resource-=ability.resource_cost
+	#resource-=ability.resource_cost
+	use_resource(ability.resource_cost)
 	if !ability.keywords.has(Autoload.keywords.quick):
 		action_used=true
 	else:
@@ -541,9 +562,9 @@ func gain_movement(amount):
 
 func use_action(target:base_character,ability:res_ability):
 	if global_position.x>target.global_position.x:
-		scale.x=-1
+		canvas_group.scale.x=-1
 	elif global_position.x<target.global_position.x:
-		scale.x=1
+		canvas_group.scale.x=1
 	if ability.keywords.has(Autoload.keywords.healing):
 		await heal_action(target,ability)
 	if ability.keywords.has(Autoload.keywords.res_regeneration):
@@ -558,9 +579,9 @@ func calc_stat_bonus(tstat:Autoload.stats,tper=10)->int:
 
 func attack(target:base_character,ability:res_ability):
 	if global_position.x>target.global_position.x:
-		scale.x=-1
+		canvas_group.scale.x=-1
 	elif global_position.x<target.global_position.x:
-		scale.x=1
+		canvas_group.scale.x=1
 	
 	var temp_hit_bonus=0
 	if (action_used or quick_action_used) and !dual_wielder:
@@ -572,7 +593,8 @@ func attack(target:base_character,ability:res_ability):
 	if ability.resource_cost>resource:
 		return false
 	attacked.emit()
-	resource-=ability.resource_cost
+	#resource-=ability.resource_cost
+	use_resource(ability.resource_cost)
 	if !ability.keywords.has(Autoload.keywords.quick):
 		action_used=true
 	else:
@@ -654,7 +676,8 @@ func take_heal(theal):
 		over_healed.emit()
 	if alive==false and health>0:
 		alive=true
-		rotation_degrees=0
+		canvas_group.rotation_degrees=0
+	stats_changed.emit()
 	healed.emit()
 
 func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.physical):
@@ -668,6 +691,7 @@ func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.
 		spawn_text_ind(str(damage),global_position)
 	if health<=0:
 		death()
+	stats_changed.emit()
 	return true
 
 func check_to_remove():
@@ -683,7 +707,7 @@ func death():
 	alive=false
 	activation_ends()
 	#hide()
-	rotation_degrees=90
+	canvas_group.rotation_degrees=90
 	dies.emit()
 	#await Util.wait_until(0.1)
 	#if health<-max_health*0.9:

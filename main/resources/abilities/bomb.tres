@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="res_ability" format=3 uid="uid://dcfu4g0dcqqd2"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_schis"]
+
+[resource]
+script = ExtResource("1_schis")
+name = "Bomb"
+resource_cost = 3
+hit_bonus = 2
+damage_bonus = -1
+range = 6
+primary_stat = 3
+radious = 3
+dices = 2
+damage_type = 1
+keywords = Array[int]([0, 3])
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"

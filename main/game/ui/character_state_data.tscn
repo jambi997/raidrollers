@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dl4lirugnixen"]
+
+[ext_resource type="Script" uid="uid://coynv1lq4w3rb" path="res://main/game/ui/character_state_data.gd" id="1_3kpxf"]
+[ext_resource type="Texture2D" uid="uid://73k3ju0g8gl2" path="res://art/icons/bleed.png" id="2_b71i0"]
+
+[sub_resource type="Gradient" id="Gradient_uftp3"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u6tth"]
+gradient = SubResource("Gradient_uftp3")
+width = 14
+height = 3
+
+[sub_resource type="Gradient" id="Gradient_3kpxf"]
+colors = PackedColorArray(0.4754299, 0, 0, 1, 0.97587764, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1vivr"]
+gradient = SubResource("Gradient_3kpxf")
+width = 12
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_u6tth"]
+offsets = PackedFloat32Array(0, 0.9948454)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3kpxf"]
+gradient = SubResource("Gradient_u6tth")
+width = 14
+height = 3
+
+[sub_resource type="Gradient" id="Gradient_b71i0"]
+colors = PackedColorArray(0.33660764, 0.3366076, 0.3366076, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uftp3"]
+gradient = SubResource("Gradient_b71i0")
+width = 12
+height = 1
+fill_to = Vector2(0.9844961, 0)
+
+[node name="CharacterStateData" type="Node2D" unique_id=1239773572 node_paths=PackedStringArray("healthbar", "res_bar", "icon_grid")]
+z_index = 10
+script = ExtResource("1_3kpxf")
+healthbar = NodePath("GridContainer/Healthbar")
+res_bar = NodePath("GridContainer/ResourceBar")
+icon_grid = NodePath("GridContainer/GridContainer")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1292804019]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -7.0
+offset_top = 4.0
+offset_right = 7.0
+offset_bottom = 10.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="Healthbar" type="TextureProgressBar" parent="GridContainer" unique_id=1290622987]
+layout_mode = 2
+mouse_filter = 2
+value = 70.0
+texture_under = SubResource("GradientTexture2D_u6tth")
+texture_progress = SubResource("GradientTexture2D_1vivr")
+texture_progress_offset = Vector2(1, 1)
+
+[node name="ResourceBar" type="TextureProgressBar" parent="GridContainer" unique_id=416917535]
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+texture_under = SubResource("GradientTexture2D_3kpxf")
+texture_progress = SubResource("GradientTexture2D_uftp3")
+texture_progress_offset = Vector2(1, 1)
+
+[node name="GridContainer" type="GridContainer" parent="GridContainer" unique_id=233445036]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer/GridContainer" unique_id=60520168]
+custom_maximum_size = Vector2(4, 4)
+layout_mode = 2
+texture = ExtResource("2_b71i0")

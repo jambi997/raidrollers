@@ -33,7 +33,7 @@ func spawn_allies():
 func spawn_enemies():
 	for enemy in room_enemies:
 		var en:=spawn_a_mob(enemy,2)
-		en.scale.x*=-1
+		en.canvas_group.scale.x*=-1
 	pass
 
 func get_target_in_range(center: Vector2, range: int, team = -1) -> Array[base_character]:
@@ -294,9 +294,9 @@ func walk_path(tpath:Array[Vector2]=current_path,walker:base_character=Autoload.
 			walker.moving=false
 			return false
 		if walker.global_position.x>tp.x:
-			walker.scale.x=-1
+			walker.canvas_group.scale.x=-1
 		elif walker.global_position.x<tp.x:
-			walker.scale.x=1
+			walker.canvas_group.scale.x=1
 		walker.global_position=tp
 		walker.movement-=1
 		await Util.wait_until(0.15)
