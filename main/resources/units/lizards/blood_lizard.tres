@@ -41,6 +41,7 @@ abilities = Array[ExtResource("1_3i163")]([SubResource("Resource_dfhvp"), SubRes
 passives = Array[String](["uid://cwyqsdh7axqdp", "uid://bbwthorjre4cx", "uid://u58ryvgvsl6q", "uid://bci55udmqf01b", "uid://tkm7sdpee7yr", "uid://buma7ob837cw0"])
 lvl = 30
 resource_type = 1
+tile_size = Vector2(2, 2)
 strength = 20
 dexterity = 5
 resilience = 45

@@ -49,7 +49,7 @@ func turn_actions():
 		#return true
 	#var rand_target:base_character=map.get_enemies().pick_random()
 	var target=map.get_allies().pick_random()
-	var path = map.calc_path_macro(global_position,target.global_position,self)
+	var path:Array[Vector2] = map.calc_path_macro(global_position,target.global_position,self)
 	await map.walk_path(path,self)
 	ab =get_available_abilities().pick_random()
 	await smart_ability_use(ab)

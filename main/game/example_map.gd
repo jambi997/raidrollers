@@ -11,6 +11,7 @@ var calc_state=rest
 @export var movement_line:Line2D
 @export var unit_pool:Node2D
 var current_path:Array[Vector2]=[]
+var tile_occupants:Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,28 +42,50 @@ func get_target_in_range(center: Vector2, range: int, team = -1) -> Array[base_c
 	var center_cell = tilemarkers.local_to_map(tilemarkers.to_local(center))
 	var tunits = unit_pool.get_children()
 	for unit: base_character in tunits:
-		var unit_cell = tilemarkers.local_to_map(tilemarkers.to_local(unit.global_position))
+		var ix =unit.character_sheet.tile_size.x
+		var iy = unit.character_sheet.tile_size.y
+		#for ix in unit.character_sheet.tile_size.x:
+			#for iy in  unit.character_sheet.tile_size.y:
+		var unit_cell = tilemarkers.local_to_map(tilemarkers.to_local(unit.global_position))#+Vector2i(i,f)
 		var distance = absi(unit_cell.x - center_cell.x) + absi(unit_cell.y - center_cell.y)
 
-		if distance > range:
+		if distance +ix+iy> range:
 			continue
 
 		if team >= 0 and unit.team != team:
 			continue
-
-		ttargets.append(unit)
+		if !ttargets.has(unit):
+			ttargets.append(unit)
 
 	return ttargets
 
-func get_free_tile(side: String) -> Vector2i:
+func get_free_tile(side:String, size:Vector2i=Vector2i.ONE) -> Vector2i:
 	var cells = tilemarkers.get_used_cells()
-	cells = cells.filter(func(cell): return !tilemarkers.get_cell_tile_data(cell).get_custom_data("occupied"))
+	var free_cells:Array[Vector2i] = []
 
-	if cells.is_empty():
-		return Vector2i(-1, -1)
+	for cell in cells:
+		var valid = true
 
-	var extreme_x = cells.map(func(cell): return cell.x).min() if side == "left" else cells.map(func(cell): return cell.x).max()
-	var column = cells.filter(func(cell): return cell.x == extreme_x)
+		for x in range(size.x):
+			for y in range(size.y):
+				var check_cell = cell + Vector2i(x,y)
+				var tile_data = tilemarkers.get_cell_tile_data(check_cell)
+
+				if tile_data == null or tile_data.get_custom_data("occupied"):
+					valid = false
+					break
+
+			if !valid:
+				break
+
+		if valid:
+			free_cells.append(cell)
+
+	if free_cells.is_empty():
+		return Vector2i(-1,-1)
+
+	var extreme_x = free_cells.map(func(cell): return cell.x).min() if side == "left" else free_cells.map(func(cell): return cell.x).max()
+	var column = free_cells.filter(func(cell): return cell.x == extreme_x)
 
 	return column.pick_random()
 
@@ -70,11 +93,8 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 	tent=tent.duplicate()
 	var body:base_character = load(tent.body).instantiate()
 	body.team=team
-	var cell
-	if team==1:
-		cell = get_free_tile("left")
-	else:
-		cell = get_free_tile("right")
+
+	if team!=1:
 		tent.lvl=Autoload.current_dungeon.dungeon_level
 		var ally:res_entity=Autoload.warband.units.pick_random()
 		if tent.lvl<ally.lvl:
@@ -83,15 +103,22 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 				tent.lvl+=2
 			if room_data.final_boss_room:
 				tent.lvl+=3
-			#if Autoload.current_map
-		#if tent.
-	tilemarkers.set_cell(cell,0,Vector2i(1,0))
-	body.global_position= to_global(tilemarkers.map_to_local(cell))
-	#body.global_position.y+=5
-	body.set_up_char(tent)
+
 	unit_pool.add_child(body)
+	body.set_up_char(tent)
+
+	var side = "left" if team==1 else "right"
+	var size = Vector2i(body.character_sheet.tile_size)
+	var cell = get_free_tile(side,size)
+
+	if cell == Vector2i(-1,-1):
+		body.queue_free()
+		return null
+
+	body.global_position=get_footprint_center(body,cell)
+	set_character_tiles(body,body.global_position,Vector2i(1,0))
+
 	return body
-	pass
 
 func place_markers():
 	for cell in tilemap.get_used_cells():
@@ -217,12 +244,15 @@ func movement_calc_start():
 func move_calc_ends():
 	calc_state=rest
 
-func get_tile_path(start: Vector2, target: Vector2) -> Array[Vector2]:
-	var start_cell = tilemarkers.local_to_map(tilemarkers.to_local(start))
-	var target_cell = tilemarkers.local_to_map(tilemarkers.to_local(target))
 
-	var queue = [start_cell]
-	var visited = {start_cell: null}
+func get_tile_path(start:Vector2,target:Vector2,walker:base_character) -> Array[Vector2]:
+	var size = Vector2i(walker.character_sheet.tile_size)
+
+	var start_cell = get_footprint_top_left(walker,start)
+	var target_cell = get_footprint_top_left(walker,target)
+
+	var queue:Array[Vector2i] = [start_cell]
+	var visited = {start_cell:null}
 
 	var directions = [
 		Vector2i.UP,
@@ -235,13 +265,11 @@ func get_tile_path(start: Vector2, target: Vector2) -> Array[Vector2]:
 		var current = queue.pop_front()
 
 		if current == target_cell:
-			var path: Array[Vector2] = []
+			var path:Array[Vector2] = []
 			var cell = target_cell
 
 			while cell != null:
-				if cell != target_cell or !tilemarkers.get_cell_tile_data(target_cell).get_custom_data("occupied"):
-					path.push_front(tilemarkers.to_global(tilemarkers.map_to_local(cell)))
-
+				path.push_front(get_footprint_center(walker,cell))
 				cell = visited[cell]
 
 			return path
@@ -252,59 +280,129 @@ func get_tile_path(start: Vector2, target: Vector2) -> Array[Vector2]:
 			if neighbor in visited:
 				continue
 
-			var tile_data = tilemarkers.get_cell_tile_data(neighbor)
+			var blocked = false
 
-			if tile_data == null:
-				continue
+			for x in range(size.x):
+				for y in range(size.y):
+					var c = neighbor + Vector2i(x,y)
+					var occupant = tile_occupants.get(c)
 
-			if tile_data.get_custom_data("occupied") and neighbor != target_cell:
+					# Allow our own tiles.
+					if occupant == walker:
+						continue
+
+					# Allow the requested destination tile.
+					if c == target_cell:
+						#break
+						continue
+						pass
+					var tile_data = tilemarkers.get_cell_tile_data(c)
+
+					if tile_data == null or occupant != null:
+						blocked = true
+						break
+
+				if blocked:
+					break
+
+			if blocked:
 				continue
 
 			visited[neighbor] = current
 			queue.append(neighbor)
 
 	return []
-func calc_path_macro(start:Vector2,target:Vector2,walker:base_character=Autoload.ui_handler.current_char):
-	var tp := get_tile_path(start,target)
-	#var walker:base_character=Autoload.ui_handler.current_char
-	if len(tp)-1>walker.movement:
-		#printerr("helo",len(tp),walker.movement)
-		movement_line.modulate=Color.RED
-		#current_path=[]
-		current_path=tp
-	else:
-		current_path=tp
-		movement_line.modulate=Color.BLUE
+
+	
+
+func calc_path_macro(start:Vector2,target:Vector2,walker:base_character=Autoload.ui_handler.current_char)->Array[Vector2]:
+	var tp := get_tile_path(start,target,walker)
+	print("Walker: ", walker.name)
+	print("Size: ", walker.character_sheet.tile_size)
+	print("Start: ", start)
+	print("Target: ", target)
+	print("Path: ", tp)
+	current_path=tp
 	movement_line.clear_points()
+
+	if tp.is_empty():
+		movement_line.modulate=Color.RED
+		return []
+
+	if len(tp)-1>walker.movement:
+		movement_line.modulate=Color.RED
+	else:
+		movement_line.modulate=Color.BLUE
+
 	for t in tp:
 		movement_line.add_point(t)
+
 	return tp
-		
-func walk_path(tpath:Array[Vector2]=current_path,walker:base_character=Autoload.ui_handler.current_char):
+
+
+func get_footprint_offset(walker:base_character) -> Vector2:
+	var size = Vector2(walker.character_sheet.tile_size)
+	return Vector2(tilemarkers.tile_set.tile_size) * (size - Vector2.ONE) / 2.0
+
+
+func get_footprint_top_left(walker:base_character,pos:Vector2) -> Vector2i:
+	var local_pos = tilemarkers.to_local(pos) - get_footprint_offset(walker)
+	return tilemarkers.local_to_map(local_pos)
+
+
+func get_footprint_center(walker:base_character,cell:Vector2i) -> Vector2:
+	return tilemarkers.to_global(tilemarkers.map_to_local(cell) + get_footprint_offset(walker))
+
+
+
+func set_character_tiles(walker:base_character, pos:Vector2, atlas_coords:Vector2i):
+	var cell = get_footprint_top_left(walker,pos)
+	var size = Vector2i(walker.character_sheet.tile_size)
+
+	for x in range(size.x):
+		for y in range(size.y):
+			var c = cell + Vector2i(x,y)
+
+			if atlas_coords == Vector2i(0,0):
+				if tile_occupants.get(c) == walker:
+					tile_occupants.erase(c)
+					tilemarkers.set_cell(c,0,Vector2i(0,0))
+			else:
+				tile_occupants[c] = walker
+				tilemarkers.get_cell_tile_data(c).set_custom_data("occupier",walker)
+				tilemarkers.set_cell(c,0,atlas_coords)
+
+func walk_path(tpath:Array[Vector2]=current_path, walker:base_character=Autoload.ui_handler.current_char):
 	if len(tpath)<=1:
 		return false
+
 	walker.moving=true
-	var cell = tilemarkers.local_to_map(tilemarkers.to_local(tpath[0]))
-	tilemarkers.set_cell(cell,0,Vector2i(0,0))
+
+	set_character_tiles(walker,tpath[0],Vector2i(0,0))
 	tpath.remove_at(0)
+
 	for tp in tpath:
+		if !check_selected_tile(tp):
+			break
 		if walker.movement<=0:
-			cell=tilemarkers.local_to_map(tilemarkers.to_local(walker.global_position))
-			tilemarkers.set_cell(cell,0,Vector2i(1,0))
+			set_character_tiles(walker,walker.global_position,Vector2i(1,0))
 			walker.moving=false
 			return false
+
 		if walker.global_position.x>tp.x:
 			walker.canvas_group.scale.x=-1
 		elif walker.global_position.x<tp.x:
 			walker.canvas_group.scale.x=1
+
 		walker.global_position=tp
 		walker.movement-=1
+
 		await Util.wait_until(0.15)
-	cell=tilemarkers.local_to_map(tilemarkers.to_local(tpath[len(tpath)-1]))
-	tilemarkers.set_cell(cell,0,Vector2i(1,0))
+
+	set_character_tiles(walker,tpath[-1],Vector2i(1,0))
+
 	walker.moving=false
 	movement_line.clear_points()
-	#print(tpath,walker.movement)
 	return true
 
 func get_selected_mark_tile(gp:Vector2):
