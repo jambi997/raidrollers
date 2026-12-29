@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://x5l7ye7q3ndt"]
+
+[ext_resource type="Script" uid="uid://bs0g06omcdty7" path="res://main/game/units/mobs/goblin.gd" id="1_n0meu"]
+[ext_resource type="Texture2D" uid="uid://4411iowe4gu2" path="res://art/weapons/greatsword.png" id="2_ojc4j"]
+[ext_resource type="Texture2D" uid="uid://t3uxh5khs4yk" path="res://art/icons/beee.png" id="3_n0meu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6uog"]
+
+[sub_resource type="Gradient" id="Gradient_ja0ck"]
+offsets = PackedFloat32Array(0, 0.70388347, 1)
+colors = PackedColorArray(0, 0, 0, 0.6431373, 0, 0, 0, 0.32941177, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c65mi"]
+gradient = SubResource("Gradient_ja0ck")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.6, 0.4)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_ojc4j"]
+offsets = PackedFloat32Array(0, 0.16666667, 0.82098764, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n0meu"]
+gradient = SubResource("Gradient_ojc4j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_684so"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 15.63
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -10.000002
+radial_accel_max = -10.000002
+color_ramp = SubResource("GradientTexture1D_n0meu")
+
+[sub_resource type="Gradient" id="Gradient_n0meu"]
+colors = PackedColorArray(0.046245657, 0.31869358, 0.40952575, 1, 0.13999999, 0.8279998, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ojc4j"]
+gradient = SubResource("Gradient_n0meu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aeqsr"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 7.09
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -20, 0)
+radial_accel_min = -10.000002
+radial_accel_max = -2.2351742e-06
+scale_min = 2.0
+scale_max = 2.0
+color_initial_ramp = SubResource("GradientTexture1D_ojc4j")
+
+[sub_resource type="Gradient" id="Gradient_vm3bc"]
+offsets = PackedFloat32Array(0.18932039, 1)
+colors = PackedColorArray(0.38109186, 0.6538066, 0.99735785, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1vivr"]
+gradient = SubResource("Gradient_vm3bc")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.90000004, 0.2)
+metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_632yi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_3ipw1"]
+resource_name = "float"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -14), Vector2(0, -11), Vector2(0, -16)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_632yi"]
+_data = {
+&"RESET": SubResource("Animation_632yi"),
+&"float": SubResource("Animation_3ipw1")
+}
+
+[node name="Swarm" type="CharacterBody2D" unique_id=797325105 node_paths=PackedStringArray("col_shape", "clicksense", "sprite", "canvas_group", "passives")]
+z_index = 10
+y_sort_enabled = true
+script = ExtResource("1_n0meu")
+col_shape = NodePath("CollisionShape2D")
+clicksense = NodePath("Control")
+sprite = NodePath("CanvasGroup/Sprite2D")
+canvas_group = NodePath("CanvasGroup")
+passives = NodePath("Passives")
+metadata/_custom_type_script = "uid://jed5uxrpacod"
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1162257830]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1270834432]
+visible = false
+modulate = Color(0.62131935, 1, 1, 0.50600004)
+y_sort_enabled = true
+position = Vector2(0, -8)
+texture = ExtResource("2_ojc4j")
+
+[node name="Marker2D" type="Marker2D" parent="CanvasGroup" unique_id=753644369]
+position = Vector2(9, -2)
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasGroup" unique_id=979869157]
+z_index = -1
+position = Vector2(-5.9999995, -9)
+rotation = 0.5235988
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1918482577]
+visible = false
+shape = SubResource("RectangleShape2D_l6uog")
+
+[node name="Control" type="Control" parent="." unique_id=1231603537]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = 9.0
+mouse_filter = 1
+
+[node name="Passives" type="Node2D" parent="." unique_id=2081828030]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=125450568]
+z_index = -1
+position = Vector2(0, 1)
+scale = Vector2(0.8, 0.64)
+texture = SubResource("GradientTexture2D_c65mi")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=227631362]
+z_index = -1
+position = Vector2(0, -9)
+amount = 10
+texture = ExtResource("3_n0meu")
+lifetime = 15.0
+preprocess = 10.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_684so")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="GPUParticles2D" unique_id=2118818716]
+visible = false
+z_index = 5
+amount = 5
+randomness = 0.79
+process_material = SubResource("ParticleProcessMaterial_aeqsr")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=689056161]
+visible = false
+position = Vector2(0, -17)
+energy = 0.5
+texture = SubResource("GradientTexture2D_1vivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=987287598]
+libraries/ = SubResource("AnimationLibrary_632yi")
+autoplay = &"float"

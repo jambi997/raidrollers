@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c2iamc4f7xkdv"]
+
+[ext_resource type="Script" uid="uid://c8fy4d5wr2cav" path="res://main/resources/abilities/passives/gain_companion/gain_companion.gd" id="1_pnu52"]
+[ext_resource type="Resource" uid="uid://dx7dbmuiigt5b" path="res://main/resources/units/skeletons/magic_sword.tres" id="2_pnu52"]
+
+[node name="Summon magicv swords" type="Node2D" unique_id=149153258]
+script = ExtResource("1_pnu52")
+companion = ExtResource("2_pnu52")
+round_end_amount = 1
+details = "Summons a magic sword"
+metadata/_custom_type_script = "uid://c8fy4d5wr2cav"

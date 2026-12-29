@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bidvt5et5i6rf"]
+
+[ext_resource type="Script" uid="uid://c8fy4d5wr2cav" path="res://main/resources/abilities/passives/gain_companion/gain_companion.gd" id="1_fm3mk"]
+
+[node name="Summon X" type="Node2D" unique_id=1870174261]
+script = ExtResource("1_fm3mk")
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

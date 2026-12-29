@@ -9,3 +9,4 @@ class_name res_class
 #@export var class_textures:Array[Texture]
 @export var primary_stats:Array[Autoload.stats]
 # Called when the node enters the scene tree for the first time.
+@export var lvl_rewards:Dictionary[int,Autoload.lvl_rewards]

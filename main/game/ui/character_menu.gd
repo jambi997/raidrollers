@@ -56,20 +56,30 @@ func _input(event: InputEvent) -> void:
 	#char.abilities.append(selected_ability)
 	pass
 
+func get_random_race():
+	return [
+		load("res://main/resources/units/races/human.tres"),
+		load("res://main/resources/units/races/darkelf.tres"),
+		load("res://main/resources/units/races/elf.tres"),
+		load("res://main/resources/units/races/dwarf.tres")
+	].pick_random()
+
 func add_new_character():
 	if len(Autoload.warband.units)>=5:
 		return
 	var new_char:base_character=load("res://main/game/units/heroes/human.tscn").instantiate()
 	var new_char_sheet:=res_entity.new()
 	new_char_sheet.name=names.pick_random()
-	new_char_sheet.body="res://main/game/units/heroes/human.tscn"
+	new_char_sheet.race=get_random_race()
+	new_char_sheet.body=new_char_sheet.race.body #"res://main/game/units/heroes/human.tscn"
+	new_char_sheet.texture=new_char_sheet.race.textures.pick_random()
 	var rand_class=classes.pick_random()
 	classes.erase(rand_class)
 	new_char_sheet.cclass= load(rand_class)#.duplicate(true)
 	new_char_sheet.resource_type=new_char_sheet.cclass.resource_type
-	new_char_sheet.atribute_point=5
-	new_char_sheet.skill_point=1
-	new_char_sheet.passive_point=1
+	#new_char_sheet.atribute_point=5
+	#new_char_sheet.skill_point=1
+	#new_char_sheet.passive_point=1
 	#for i in 2:
 		#var given_ability=new_char_sheet.cclass.ability_pool.pick_random()
 		#new_char_sheet.cclass.ability_pool.erase(given_ability)
@@ -77,6 +87,11 @@ func add_new_character():
 	new_char_sheet.items=new_char_sheet.cclass.starting_equipment
 	#new_char_sheet.texture=new_char_sheet.cclass.class_textures.pick_random()
 	var stats=Autoload.stats.keys()
+	for res in Autoload.damage_types.values():
+		new_char_sheet.resistances[res]+=new_char_sheet.race.resistances[res]
+		pass
+	for stat in stats:
+		new_char_sheet[stat]+=new_char_sheet.race[stat]
 	for i in 3:
 		new_char_sheet[stats.pick_random()]+=1
 	for i in len(new_char_sheet.cclass.primary_stats):

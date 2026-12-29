@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c2a0p01kj738o"]
+
+[ext_resource type="Script" uid="uid://n4iyftvk4eew" path="res://main/resources/abilities/passives/etheral.gd" id="1_defp2"]
+
+[node name="Etheral" type="Node2D" unique_id=13503020]
+script = ExtResource("1_defp2")
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

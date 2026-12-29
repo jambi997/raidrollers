@@ -54,6 +54,7 @@ signal over_healed
 signal evaded(attacker:base_character)
 #signal blocked
 signal turn_ended
+signal receive_extra_attack_dice
 var moving=false
 var marked=false
 @export var wmarkers: Array[Marker2D]
@@ -62,6 +63,7 @@ var marked=false
 @export var dual_wielder=false
 @export var passives:Node2D
 var dots:Node2D
+#var extra_dices:Area2D[D]=[]
 
 func get_enemy_team():
 	if team==1:
@@ -183,6 +185,7 @@ func move_to(destarr:Array[Vector2]):
 
 var data:base_unit_data=null
 func spawn_data():
+	z_index+=20
 	if data!=null:
 		return
 	var datashower:base_unit_data=load("res://main/game/ui/unit_data.tscn").instantiate()
@@ -193,6 +196,7 @@ func spawn_data():
 	pass
 
 func remove_data():
+	z_index-=20
 	if data!=null:
 		data.queue_free()
 		data=null
@@ -367,7 +371,7 @@ func equip_items(items:Array[res_item]):
 		if item.item_type==item.item_types.helmet:
 			equip_helmet(item)
 
-func set_up_char(tcs:res_entity=character_sheet):
+func set_up_char(tcs:res_entity=character_sheet,intoplay=false):
 	if character_sheet!=tcs:
 		character_sheet=tcs
 	clear_gear()
@@ -389,10 +393,11 @@ func set_up_char(tcs:res_entity=character_sheet):
 	max_movement=4+int(tcs.dexterity/5)+int(tcs.strength/15)
 	for item in tcs.items:
 		item.set_up(self)
-	for tpassive in tcs.passives:
-		var ps:base_passive=load(tpassive).instantiate()
-		passives.add_child(ps)
-		ps.set_up(self)
+	if Autoload.current_map!=null and intoplay:
+		for tpassive in tcs.passives:
+			var ps:base_passive=load(tpassive).instantiate()
+			passives.add_child(ps)
+			ps.set_up(self)
 	movement=max_movement
 	exhaust_count=max_exhaust_count
 	if tcs.resource_type==Autoload.resource_types.rage:
@@ -474,7 +479,7 @@ func heal_action(target:base_character,ability:res_ability):
 				ttarget.add_overtime_effect(ot)
 			if ttarget.health>=ttarget.max_health:
 				continue
-			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices,ttarget.global_position,2,ability.damage_type)
+			var theal_dices=await Util.roll_hit_vis(ability.damage_bonus+crit_bonus+damage_bonus_dice,ability.sides,ability.dices+calc_extra_damage_dice(ability),ttarget.global_position,2,ability.damage_type)
 			var theal = Util.calc_dice_result(theal_dices)
 			theal+=calc_stat_bonus(ability.primary_stat,5)
 			ttarget.take_heal(theal)
@@ -485,6 +490,7 @@ func heal_action(target:base_character,ability:res_ability):
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
+			#activation_ends()
 	return true
 
 func evocation_action(target:base_character,ability:res_ability):
@@ -503,7 +509,7 @@ func evocation_action(target:base_character,ability:res_ability):
 			continue
 		if Util.calc_dice_result(hit)>=6:
 			#var rh=Util.calc_dice_result(Util.roll_hit(ability.damage_bonus,ability.sides,ability.dices))
-			var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices,target.global_position,ability.damage_type))
+			var rh=Util.calc_dice_result(await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus,ability.sides,ability.dices+calc_extra_damage_dice(ability),target.global_position,ability.damage_type))
 			ttarget.gain_resource(rh)
 			spawn_text_ind(str(rh)+" "+ Autoload.ui_handler.get_res_name(character_sheet.resource_type)+" gained",global_position)
 			return true
@@ -511,6 +517,7 @@ func evocation_action(target:base_character,ability:res_ability):
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
+			#activation_ends()
 			return false
 
 func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:String):
@@ -534,7 +541,7 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 			##roll damage
 			#print(tdamage_dices," damage",)
 			#var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
-			var tresult_dices= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,ability.damage_type)
+			var tresult_dices= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus+calc_extra_damage_dice(ability),ttarget.global_position,ability.damage_type)
 			var tresult = Util.calc_dice_result(tresult_dices)
 			#ttarget.callv(exfunc,[tresult])
 			ttarget[exfunc].call(tresult)
@@ -546,7 +553,46 @@ func sablon_action(target:base_character,ability:res_ability,exfunc,succtext:Str
 			#print("evaded")
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit()
+			#activation_ends()
 	return true
+
+func summon_action(target:base_character,ability:res_ability):
+	#resource-=ability.resource_cost
+	use_resource(ability.resource_cost)
+	if !ability.keywords.has(Autoload.keywords.quick):
+		action_used=true
+	else:
+		if quick_action_used:
+			action_used=true
+		quick_action_used=true
+	var cas:=Autoload.current_map.get_target_in_range(target.global_position,ability.radious,-1)
+	for ttarget in cas:
+		#ttarget
+		var hit:Array[int]= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.hit_bonus+hit_bonus_dice,6,2,ttarget.global_position,ability.damage_type)
+		if Util.calc_dice_result(hit)>=6 or !ttarget.alive:
+			var crit_bonus:int=0
+			if Util.is_crit(hit,6):
+				crit_bonus+=ability.crit_bonus_dice
+				spawn_text_ind("critiacal",self.global_position)
+			##roll damage
+			#print(tdamage_dices," damage",)
+			#var tresult_dices=Util.roll_hit(ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
+			var tresult_dices= await Util.roll_hit_vis(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+calc_extra_damage_dice(ability)+crit_bonus,ttarget.global_position,ability.damage_type)
+			var tresult = Util.calc_dice_result(tresult_dices)
+			ability.spawn_summonable(self,tresult)
+			#ttarget.callv(exfunc,[tresult])
+			#ttarget[exfunc].call(tresult)
+			#exfunc.call(tresult)
+			spawn_text_ind("summon",global_position)#str(tresult)+succtext, ttarget.global_position)
+			##spawn_text_ind(succtext [tresult], ttarget.global_position)
+			#spawn_text_ind("helo",ttarget.global_position)
+		else:
+			#print("evaded")
+			spawn_text_ind("miss",ttarget.global_position)
+			ttarget.evaded.emit()
+			#activation_ends()
+	return true
+
 
 #func gain_movement_action(target:base_character,ability:res_ability):
 	#target.gain_movement()
@@ -571,7 +617,19 @@ func use_action(target:base_character,ability:res_ability):
 		await evocation_action(target,ability)
 	if ability.keywords.has(Autoload.keywords.gain_movement):
 		await sablon_action(target,ability,"gain_movement"," movement gained")
+	if ability.keywords.has(Autoload.keywords.summon):
+		#ability.spawn_summonable(self)
+		await summon_action(target,ability)
+		#await sablon_action(target,ability)
 	return true
+
+
+
+#func summon_thing(amount:int=0):
+	
+func calc_extra_damage_dice(tability:res_ability):
+	return calc_stat_bonus(tability.primary_stat,tability.stat_efficiency)
+
 
 func calc_stat_bonus(tstat:Autoload.stats,tper=10)->int:
 	var fstat=Autoload.stats.keys()[tstat]
@@ -636,11 +694,11 @@ func attack(target:base_character,ability:res_ability):
 			if ability.keywords.has(Autoload.keywords.stun):
 				target.exhaust(1+crit_bonus)
 			#var tdamage_dices=Util.roll_hit(calc_stat_bonus(ability.primary_stat)+ability.damage_bonus+crit_bonus+damage_bonus_dice-ttarget.armor,ability.sides,ability.dices)
-			var tdamage_dices: = await Util.roll_hit_vis(ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus,ttarget.global_position,rollspeed,ability.damage_type)
+			var tdamage_dices: = await Util.roll_hit_vis(ability.damage_bonus+damage_bonus_dice,ability.sides,ability.dices+crit_bonus+calc_extra_damage_dice(ability),ttarget.global_position,rollspeed,ability.damage_type)
 			var tdamage = Util.calc_dice_result(tdamage_dices)
 			#if ability.damage_type==Autoload.damage_types.physical:
 				#tdamage-=ttarget.armor[ability.damage_type]
-			tdamage+=calc_stat_bonus(ability.primary_stat,5)
+			#tdamage+=calc_stat_bonus(ability.primary_stat,5)
 			if ttarget==null:
 				continue
 			#print(ability.damage_type,ttarget.armor,tdamage,"damage things")
@@ -660,6 +718,7 @@ func attack(target:base_character,ability:res_ability):
 			attack_missed.emit(ttarget)
 			spawn_text_ind("miss",ttarget.global_position)
 			ttarget.evaded.emit(self)
+			#activation_ends()
 		#return false
 	return true
 	pass
@@ -676,19 +735,29 @@ func take_heal(theal):
 		over_healed.emit()
 	if alive==false and health>0:
 		alive=true
+		z_index=10
 		canvas_group.rotation_degrees=0
 	stats_changed.emit()
 	healed.emit()
 
-func take_damage(damage:int,type:Autoload.damage_types):#=Autoload.damage_types.physical):
-	damage-=armor[type]
-	damage=clamp(damage,1,9999999)#max_health)
+func take_damage(sdamage:int,type:Autoload.damage_types):#=Autoload.damage_types.physical):
+	var armorcalc=randi_range(armor[type]/3,armor[type])
+	#var startdmg=
+	var damage=sdamage-armorcalc #randi_range(0,armor[type])
+	damage=clamp(damage,0,9999999)#max_health)
+	if damage==null or damage==0:
+		spawn_text_ind("blocked",global_position)
+		stats_changed.emit()
+		return false
 	health-=damage
 	if is_res_rage():
 		gain_rage(int(damage/5))
 	damage_taken.emit(damage)
 	if damage>0:
-		spawn_text_ind(str(damage),global_position)
+		if armorcalc>0:
+			spawn_text_ind(str(sdamage)+"-"+str(armorcalc)+"="+str(damage),global_position)
+		else:
+			spawn_text_ind(str(damage),global_position)
 	if health<=0:
 		death()
 	stats_changed.emit()
@@ -700,7 +769,10 @@ func check_to_remove():
 		Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
 		queue_free()
 
-
+func remove_self():
+	var tile =Autoload.current_map.get_selected_mark_tile(global_position)
+	Autoload.current_map.tilemarkers.set_cell(tile,0,Vector2i(0,0))
+	queue_free()
 
 
 func death():
@@ -708,6 +780,7 @@ func death():
 	activation_ends()
 	#hide()
 	canvas_group.rotation_degrees=90
+	z_index=9
 	dies.emit()
 	#await Util.wait_until(0.1)
 	#if health<-max_health*0.9:

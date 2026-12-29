@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://crjlwrdgficnb"]
+
+[ext_resource type="Script" uid="uid://2pks5mx4jmnp" path="res://main/resources/abilities/passives/gain_companion/swarming.gd" id="1_qkk7q"]
+[ext_resource type="Resource" uid="uid://lnnamyx7brhx" path="res://main/resources/units/animals/swarm.tres" id="2_7vrys"]
+
+[node name="Swarmkeeper" type="Node2D" unique_id=149153258]
+script = ExtResource("1_qkk7q")
+companion = ExtResource("2_7vrys")
+amount = 2
+round_end_amount = 1
+details = "Summon 2 swarms at the start of a game, and one at the end of a round"
+metadata/_custom_type_script = "uid://c8fy4d5wr2cav"

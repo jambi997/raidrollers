@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_jkefy"]
 [ext_resource type="Script" uid="uid://bh16kyofa3dn4" path="res://main/resources/classes/subclasses/res_subclass.gd" id="2_y2bhg"]
 [ext_resource type="Script" uid="uid://bhnl46wklbenu" path="res://main/resources/classes/res_class.gd" id="3_keg6u"]
+[ext_resource type="Resource" uid="uid://dhn7k6842xb4t" path="res://main/resources/abilities/healing_touch.tres" id="3_y2bhg"]
 [ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="4_n1x0t"]
 [ext_resource type="Resource" uid="uid://pvfaipwlvfmw" path="res://main/resources/items/armor/monk_toga.tres" id="6_jkefy"]
 [ext_resource type="Resource" uid="uid://dcrrxmsio3ni1" path="res://main/resources/items/weapon/staff.tres" id="6_y2bhg"]
@@ -119,15 +120,50 @@ damage_type = 5
 keywords = Array[int]([0, 2])
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
+[sub_resource type="Resource" id="Resource_v8kpf"]
+script = ExtResource("1_jkefy")
+name = "Bloodletting"
+resource_cost = 4
+primary_stat = 2
+stat_efficiency = 10
+dices = 2
+sides = 8
+damage_type = 6
+keywords = Array[int]([0, 3])
+overtime_effect = "uid://dtxi465jv653f"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
 [sub_resource type="Resource" id="Resource_y2bhg"]
 script = ExtResource("2_y2bhg")
 name = "Flesh monestry"
+abilities = Array[ExtResource("1_jkefy")]([SubResource("Resource_v8kpf")])
+passives = Array[String](["uid://bci55udmqf01b", "uid://u0pqfcwmxfie"])
+resilience = 5
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[sub_resource type="Resource" id="Resource_3u58f"]
+script = ExtResource("1_jkefy")
+name = "Holy touch"
+resource_cost = 2
+hit_bonus = 1
+primary_stat = 4
+stat_efficiency = 4
+sides = 12
+damage_type = 4
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_n4tj6"]
+script = ExtResource("2_y2bhg")
+name = "Holy path"
+abilities = Array[ExtResource("1_jkefy")]([SubResource("Resource_3u58f"), ExtResource("3_y2bhg")])
+passives = Array[String](["uid://dykaw5v763r45"])
+wisdom = 2
 metadata/_custom_type_script = "uid://bh16kyofa3dn4"
 
 [resource]
 script = ExtResource("3_keg6u")
 name = "Monk"
-available_subclasses = Array[ExtResource("2_y2bhg")]([SubResource("Resource_y2bhg")])
+available_subclasses = Array[ExtResource("2_y2bhg")]([SubResource("Resource_y2bhg"), SubResource("Resource_n4tj6")])
 ability_pool = Array[ExtResource("1_jkefy")]([SubResource("Resource_o4igh"), SubResource("Resource_jkefy"), SubResource("Resource_n1x0t"), SubResource("Resource_q1qj3"), SubResource("Resource_0gdd3"), SubResource("Resource_keg6u"), SubResource("Resource_hg7hy"), SubResource("Resource_5tmqu"), SubResource("Resource_uhqr1"), SubResource("Resource_vys3c")])
 passive_pool = Array[String](["uid://bbwthorjre4cx", "uid://buma7ob837cw0", "uid://tkm7sdpee7yr", "uid://bi4bdhtp23e2e", "uid://dykaw5v763r45", "uid://bdlcuj7ujncyp"])
 starting_equipment = Array[ExtResource("4_n1x0t")]([ExtResource("6_y2bhg"), ExtResource("6_jkefy")])

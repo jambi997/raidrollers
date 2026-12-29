@@ -14,6 +14,7 @@ class_name res_item
 }
 @export var evasion=0
 @export var ability:res_ability
+@export var extra_abilities:Array[res_ability]=[]
 @export_range(0,2) var required_hand=0
 @export var requirement:Dictionary[String,int]={
 	"strength":0,

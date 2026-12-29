@@ -36,8 +36,11 @@ func set_up(tchar:base_character):
 func update(tchar:base_character):
 	clean_icons()
 	if tchar.dots!=null:
+		icon_grid.custom_minimum_size.y=2
 		for dot:base_overtime_effect in tchar.dots.get_children():
 			set_up_icon(dot.icon,dot.name)
+	else:
+		icon_grid.custom_minimum_size.y=0
 	healthbar.value=tchar.health
 	healthbar.max_value=tchar.max_health
 	res_bar.value=tchar.resource

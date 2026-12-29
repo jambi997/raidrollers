@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://dx7dbmuiigt5b"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_y0b5s"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_thmqr"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_f22oo"]
+
+[sub_resource type="Resource" id="Resource_uttyg"]
+script = ExtResource("1_y0b5s")
+name = "Attack"
+primary_stat = 4
+sides = 12
+damage_type = 7
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_f22oo")
+name = "Mage sword"
+abilities = Array[ExtResource("1_y0b5s")]([SubResource("Resource_uttyg")])
+passives = Array[String](["uid://c2a0p01kj738o"])
+resource_type = 2
+resistances = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 0,
+3: 20,
+4: 0,
+5: 0,
+6: 20,
+7: 0
+})
+body = "uid://cot2nit8fq1qd"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

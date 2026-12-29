@@ -9,6 +9,25 @@ class_name ui_selector
 #func display_info(title,)
 signal done
 
+func display_subclass_selector(subclass:res_subclass,tchar:res_entity,tchar2:base_character):
+	title.text=subclass.name
+	text.text=""
+	for tability in subclass.abilities:
+		var tabutton:ui_ability_button =abbutton.instantiate() 
+		tabutton.set_up(tability,tchar2)
+		#tabutton.scale=Vector2(4,4)
+		betweennode.add_child(tabutton)
+	for tpassive in subclass.passives:
+		var tppassive:base_passive = load(tpassive).instantiate()
+		text.text+=tppassive.name+"\n"
+	for stat in Autoload.stats.keys():
+		if subclass[stat]!=0:
+			if subclass[stat]>0:
+				text.text+="+"
+			else:
+				text.text+="-"
+			text.text+=str(subclass[stat])+" "+stat+"\n"
+
 func display_passive_selector(tpassive:base_passive,tchar:res_entity):
 	title.text=tpassive.name
 	text.text=tpassive.details

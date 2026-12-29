@@ -8,7 +8,7 @@ func turn_effect(target:base_character,adv:int=0):
 	var res=Util.calc_dice_result(roll)
 	if is_instance_valid(target):
 		target.take_heal(res)
-		target.spawn_text_ind(str(res),target.global_position)
+		#target.spawn_text_ind(str(res),target.global_position)
 	#super.turn_effect(target)
 	return true
 	pass

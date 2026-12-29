@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://lnnamyx7brhx"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_2gkik"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_xnifl"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="3_ho4ns"]
+
+[sub_resource type="Resource" id="Resource_2gkik"]
+script = ExtResource("1_2gkik")
+name = "sting"
+resource_cost = 1
+hit_bonus = 1
+primary_stat = 1
+dices = 2
+sides = 4
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("3_ho4ns")
+name = "bee swarm"
+abilities = Array[ExtResource("1_2gkik")]([SubResource("Resource_2gkik")])
+passives = Array[String](["uid://sxf1jwkfeqnd"])
+dexterity = 10
+resistances = Dictionary[int, int]({
+0: 0,
+1: -5,
+2: 0,
+3: 0,
+4: 0,
+5: 0,
+6: 0,
+7: 0
+})
+body = "uid://x5l7ye7q3ndt"
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

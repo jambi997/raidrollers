@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="res_race" format=3 uid="uid://dujcks5cg5sy"]
+
+[ext_resource type="Script" uid="uid://cdpbxgopycffw" path="res://main/resources/units/base_race.gd" id="1_pnqk5"]
+[ext_resource type="Texture2D" uid="uid://bt6p0xjhpwfgc" path="res://art/dwarf.png" id="2_yd1d5"]
+
+[resource]
+script = ExtResource("1_pnqk5")
+name = "dwarf"
+strength = 10
+resilience = 10
+body = "uid://c181kchqyy4ta"
+textures = Array[Texture]([ExtResource("2_yd1d5")])
+metadata/_custom_type_script = "uid://cdpbxgopycffw"

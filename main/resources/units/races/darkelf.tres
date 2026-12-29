@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="res_race" format=3 uid="uid://0ry55n40itx4"]
+
+[ext_resource type="Script" uid="uid://cdpbxgopycffw" path="res://main/resources/units/base_race.gd" id="1_2654o"]
+[ext_resource type="Texture2D" uid="uid://tirajxnblbm8" path="res://art/darkelf.png" id="2_pyf6c"]
+
+[resource]
+script = ExtResource("1_2654o")
+name = "human"
+dexterity = 10
+resilience = 5
+inteligence = 5
+body = "uid://upmkj0gacglc"
+textures = Array[Texture]([ExtResource("2_pyf6c")])
+metadata/_custom_type_script = "uid://cdpbxgopycffw"

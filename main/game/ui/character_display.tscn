@@ -4,7 +4,7 @@
 
 [sub_resource type="Theme" id="Theme_0x0eo"]
 
-[node name="Character_display" type="Control" unique_id=286600240 node_paths=PackedStringArray("charmarker", "infocontainer", "ability_select_button", "ability_selector_container")]
+[node name="Character_display" type="Control" unique_id=286600240 node_paths=PackedStringArray("charmarker", "infocontainer", "ability_select_button", "item_grid", "ability_selector_container")]
 custom_minimum_size = Vector2(250, 310)
 layout_mode = 3
 anchors_preset = 0
@@ -15,6 +15,7 @@ script = ExtResource("1_0x0eo")
 charmarker = NodePath("Marker2D")
 infocontainer = NodePath("GridContainer")
 ability_select_button = NodePath("AbilitySelect")
+item_grid = NodePath("ItemGrid")
 ability_selector_container = NodePath("CanvasLayer/AbSelectCont")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=774106071]
@@ -36,6 +37,13 @@ offset_top = 38.0
 offset_right = 236.0
 offset_bottom = 256.0
 theme = SubResource("Theme_0x0eo")
+
+[node name="ItemGrid" type="GridContainer" parent="." unique_id=38990022]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 136.0
+offset_right = 89.0
+offset_bottom = 305.0
 
 [node name="AbilitySelect" type="Button" parent="." unique_id=2021127380]
 z_index = 20

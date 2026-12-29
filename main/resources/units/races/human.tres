@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="res_race" format=3 uid="uid://cuo4qsadst8ub"]
+
+[ext_resource type="Script" uid="uid://cdpbxgopycffw" path="res://main/resources/units/base_race.gd" id="1_d5o6y"]
+[ext_resource type="Texture2D" uid="uid://bmo5ne2vmk43a" path="res://art/human.png" id="2_gl4ep"]
+[ext_resource type="Texture2D" uid="uid://bsi6vk1dv1py1" path="res://art/humanb.png" id="3_v4t8s"]
+
+[resource]
+script = ExtResource("1_d5o6y")
+name = "human"
+strength = 3
+dexterity = 3
+resilience = 5
+wisdom = 3
+inteligence = 3
+charisma = 3
+body = "uid://upmkj0gacglc"
+textures = Array[Texture]([ExtResource("3_v4t8s"), ExtResource("2_gl4ep")])
+metadata/_custom_type_script = "uid://cdpbxgopycffw"

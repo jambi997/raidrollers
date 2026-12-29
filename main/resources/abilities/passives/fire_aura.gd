@@ -10,11 +10,11 @@ func set_up(char:base_character):
 	
 func turn_end(char:base_character):
 	#char.get
+	await super.turn_end(char)
 	var targets= Autoload.current_map.get_target_in_range(char.global_position,range,-1)
 	for target in targets:
 		if is_instance_valid(target) and target!=char:
 			target.add_overtime_effect(load(dot).instantiate())
-	await super.turn_end(char)
 	return true
 	pass
 

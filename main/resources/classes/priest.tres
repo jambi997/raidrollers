@@ -28,12 +28,78 @@ keywords = Array[int]([1, 3])
 overtime_effect = "uid://b37ac22ux60hv"
 metadata/_custom_type_script = "uid://b7h6km3xdhra4"
 
+[sub_resource type="Resource" id="Resource_218hf"]
+script = ExtResource("1_mx0an")
+name = "Dark bolt"
+resource_cost = 1
+primary_stat = 4
+stat_efficiency = 8
+sides = 8
+damage_type = 5
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_32lye"]
+script = ExtResource("1_mx0an")
+name = "Darkness"
+resource_cost = 3
+hit_bonus = 1
+damage_bonus = -1
+range = 6
+primary_stat = 4
+stat_efficiency = 15
+radious = 2
+damage_type = 5
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_gd3fk"]
+script = ExtResource("1_mx0an")
+name = "Death dance"
+resource_cost = 4
+hit_bonus = 1
+primary_stat = 4
+stat_efficiency = 10
+sides = 20
+damage_type = 5
+overtime_effect = "uid://b4krphbs5re46"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_5aghv"]
+script = ExtResource("2_8fuvw")
+name = "Dark"
+abilities = Array[ExtResource("1_mx0an")]([SubResource("Resource_218hf"), SubResource("Resource_32lye"), SubResource("Resource_gd3fk")])
+passives = Array[String](["uid://3s2vh6krmxo2"])
+wisdom = 5
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
+[sub_resource type="Resource" id="Resource_84qlh"]
+script = ExtResource("1_mx0an")
+name = "Saviour sydrome"
+resource_cost = 4
+hit_bonus = 1
+range = 5
+primary_stat = 5
+stat_efficiency = 10
+radious = 5
+sides = 8
+keywords = Array[int]([1, 3])
+overtime_effect = "uid://b37ac22ux60hv"
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[sub_resource type="Resource" id="Resource_6q332"]
+script = ExtResource("2_8fuvw")
+name = "holy"
+abilities = Array[ExtResource("1_mx0an")]([SubResource("Resource_84qlh")])
+passives = Array[String](["uid://dykaw5v763r45"])
+charisma = 5
+metadata/_custom_type_script = "uid://bh16kyofa3dn4"
+
 [resource]
 script = ExtResource("3_emifx")
 name = "Priest"
 resource_type = 2
+available_subclasses = Array[ExtResource("2_8fuvw")]([SubResource("Resource_5aghv"), SubResource("Resource_6q332")])
 ability_pool = Array[ExtResource("1_mx0an")]([ExtResource("2_yrf7i"), ExtResource("3_dekti"), ExtResource("4_lvpev"), ExtResource("5_o4igh"), ExtResource("6_lvpev"), ExtResource("7_o4igh"), ExtResource("8_ee472"), ExtResource("9_ee472"), ExtResource("10_32lye"), SubResource("Resource_41ai2")])
-passive_pool = Array[String](["uid://dykaw5v763r45", "uid://bdlcuj7ujncyp", "uid://c0701g23244hi", "uid://3s2vh6krmxo2", "uid://bci55udmqf01b", "uid://bbwthorjre4cx", "uid://c2lrcg21g8t0b", "uid://bg74v73pnsokd", "uid://cmnmq76kv57hd"])
+passive_pool = Array[String](["uid://dykaw5v763r45", "uid://bdlcuj7ujncyp", "uid://c0701g23244hi", "uid://bci55udmqf01b", "uid://bbwthorjre4cx", "uid://c2lrcg21g8t0b", "uid://bg74v73pnsokd", "uid://cmnmq76kv57hd"])
 starting_equipment = Array[ExtResource("4_68k2o")]([ExtResource("14_ee472"), ExtResource("14_32lye")])
 primary_stats = Array[int]([4, 5, 3, 5])
 metadata/_custom_type_script = "uid://bhnl46wklbenu"

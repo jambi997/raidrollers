@@ -1,0 +1,21 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://btvmp4nj10u4c"]
+
+[sub_resource type="Gradient" id="Gradient_632yi"]
+colors = PackedColorArray(0.046245657, 0.31869358, 0.40952575, 1, 0.13999999, 0.8279998, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rfjru"]
+gradient = SubResource("Gradient_632yi")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 7.09
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -20, 0)
+radial_accel_min = -10.000002
+radial_accel_max = -2.2351742e-06
+scale_min = 2.0
+scale_max = 2.0
+color_initial_ramp = SubResource("GradientTexture1D_rfjru")

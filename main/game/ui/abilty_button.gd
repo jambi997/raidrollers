@@ -34,7 +34,8 @@ var keyword_icons={
 	stealth="",
 	res_regeneration="res://art/icons/evocation.png",
 	gain_movement="res://art/icons/movement.png",
-	stun="res://art/icons/stun.png"
+	stun="res://art/icons/stun.png",
+	summon="res://art/icons/summon.png"
 }
 
 func _ready() -> void:
@@ -112,7 +113,7 @@ func set_up(tability:res_ability,char:base_character):
 	for i in 2+hbonus:
 		var dice=Util.create_dice(6,tability.damage_type)
 		dice_roller.dice_set.append(dice)
-	for i in tability.dices:#hbonus:
+	for i in tability.dices+char.calc_extra_damage_dice(tability):#hbonus:
 		var dice2=Util.create_dice(tability.sides,tability.damage_type)
 		adv_roller.dice_set.append(dice2)
 	##TODO: add damage roll advantages to the advroller(also rename this) pol, color them slighly differently

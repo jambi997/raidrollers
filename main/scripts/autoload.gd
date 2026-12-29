@@ -9,6 +9,15 @@ var root_scene:Root
 var menu:ui_menu
 var warband: res_warband
 var blockesc:bool=false
+
+enum lvl_rewards {
+	nothing=0,
+	#atribute_point=1,
+	skill_point=2,
+	passive_point=3,
+	subclass_point=4,
+}
+
 enum keywords {
 	##target attack
 	attack=0,
@@ -22,7 +31,8 @@ enum keywords {
 	stealth=5,
 	res_regeneration=6,
 	gain_movement=7,
-	stun=8
+	stun=8,
+	summon=9
 	#fire,
 	#ice,
 	#poison,

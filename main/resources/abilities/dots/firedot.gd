@@ -7,7 +7,7 @@ func turn_effect(target:base_character,adv:int=0):
 	if is_instance_valid(target):
 		res-= clamp(target.armor[damage_type],1,9999)
 		target.take_damage(res,damage_type)
-		target.spawn_text_ind(str(res),target.global_position)
+		#target.spawn_text_ind(str(res),target.global_position)
 	if !super.turn_effect(target):
 		return false
 	return true

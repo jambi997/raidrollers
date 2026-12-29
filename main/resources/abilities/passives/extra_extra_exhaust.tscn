@@ -4,6 +4,6 @@
 
 [node name="ultra Fresh" type="Node2D" unique_id=1870174261]
 script = ExtResource("1_owb5d")
-amount = 2
+amount = 4
 details = "Gets an extra activation every turn"
 metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

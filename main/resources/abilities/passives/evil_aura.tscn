@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bkrq14f2rhjjv"]
+
+[ext_resource type="Script" uid="uid://bafr4b225m4wb" path="res://main/resources/abilities/passives/evil_aura.gd" id="1_jx2b8"]
+
+[node name="Evil aura" type="Node2D" unique_id=13503020]
+script = ExtResource("1_jx2b8")
+details = "deals dark damage to nearby enemies"
+damage_type = 5
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

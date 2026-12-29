@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://sxf1jwkfeqnd"]
+
+[ext_resource type="Script" uid="uid://6rtp6utgnj62" path="res://main/resources/abilities/passives/feeble.gd" id="1_f4gbm"]
+
+[node name="Etheral" type="Node2D" unique_id=13503020]
+script = ExtResource("1_f4gbm")
+metadata/_custom_type_script = "uid://cssjhrvxfqx4u"

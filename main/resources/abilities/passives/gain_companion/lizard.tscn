@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dbriu5k2nfouo"]
+
+[ext_resource type="Script" uid="uid://c8fy4d5wr2cav" path="res://main/resources/abilities/passives/gain_companion/gain_companion.gd" id="1_vef65"]
+[ext_resource type="Resource" uid="uid://cs1h041ln3ixb" path="res://main/resources/units/lizards/raptor.tres" id="2_vef65"]
+
+[node name="Lizard companion" type="Node2D" unique_id=149153258]
+script = ExtResource("1_vef65")
+companion = ExtResource("2_vef65")
+details = "Gain a permanent raptor companion"
+metadata/_custom_type_script = "uid://c8fy4d5wr2cav"

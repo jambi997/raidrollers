@@ -6,7 +6,7 @@ func activation_start():
 	
 func _ready() -> void:
 	super._ready()
-	sprite.modulate.r+=randf_range(-0.01,0.01)
+	#sprite.modulate.r+=randf_range(-0.01,0.01)
 	
 func smart_ability_use(ab:res_ability):
 	if ab==null:

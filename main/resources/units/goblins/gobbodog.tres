@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="res_entity" format=3 uid="uid://dqg08yv6cx6ew"]
+
+[ext_resource type="Script" uid="uid://b7h6km3xdhra4" path="res://main/resources/ability.gd" id="1_xg83l"]
+[ext_resource type="Script" uid="uid://csl38fpv10h7g" path="res://main/resources/items/item.gd" id="2_285lw"]
+[ext_resource type="Script" uid="uid://cneb7nnxvof5x" path="res://main/resources/units/res_entity.gd" id="4_7k3c1"]
+[ext_resource type="Texture2D" uid="uid://cogpwg7qx4lkb" path="res://art/lizarddog.png" id="5_285lw"]
+
+[sub_resource type="Resource" id="Resource_5betq"]
+script = ExtResource("1_xg83l")
+name = "bite"
+primary_stat = 1
+sides = 8
+metadata/_custom_type_script = "uid://b7h6km3xdhra4"
+
+[resource]
+script = ExtResource("4_7k3c1")
+name = "Doglin"
+abilities = Array[ExtResource("1_xg83l")]([SubResource("Resource_5betq")])
+passives = Array[String](["uid://blg8cdnd5jaxc"])
+lvl = 2
+dexterity = 10
+resilience = 3
+body = "uid://c475ajyvdpr2a"
+texture = ExtResource("5_285lw")
+metadata/_custom_type_script = "uid://cneb7nnxvof5x"

@@ -17,10 +17,24 @@ func _ready() -> void:
 	#camera_2d.zoom=Vector2(1.6667,1.6667)
 	raiding_party=Autoload.warband.units
 	Autoload.current_map=self
-	place_markers()
+	randomize_map()
+	#place_markers()
 	spawn_allies()
 	spawn_enemies()
 	pass # Replace with function body.
+
+func randomize_map():
+	place_markers()
+	var obstacles_atl=[Vector2(0,1)]
+	var cells= tilemarkers.get_used_cells()
+	#for cell in cells:
+		#if tilemap.ce
+	for i in randi_range(2,6):
+		var cell = cells.pick_random()
+		tilemap.set_cell(cell,0,obstacles_atl.pick_random())
+		cells.erase(cell)
+		pass
+	place_markers()
 
 func rest(delta=0):
 	pass
@@ -71,10 +85,13 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 	var body:base_character = load(tent.body).instantiate()
 	body.team=team
 	var cell
+	tent.gain_race_body()
 	if team==1:
 		cell = get_free_tile("left")
 	else:
 		cell = get_free_tile("right")
+		tent.resistances=tent.resistances.duplicate()
+		tent.spill_stats()
 		tent.lvl=Autoload.current_dungeon.dungeon_level
 		var ally:res_entity=Autoload.warband.units.pick_random()
 		if tent.lvl<ally.lvl:
@@ -88,12 +105,13 @@ func spawn_a_mob(tent:res_entity,team:int)->base_character:
 	tilemarkers.set_cell(cell,0,Vector2i(1,0))
 	body.global_position= to_global(tilemarkers.map_to_local(cell))
 	#body.global_position.y+=5
-	body.set_up_char(tent)
+	body.set_up_char(tent,true)
 	unit_pool.add_child(body)
 	return body
 	pass
 
 func place_markers():
+	tilemarkers.clear()
 	for cell in tilemap.get_used_cells():
 		#print(tilemap.get_cell_tile_data(cell).get_custom_data("ground"))
 		if tilemap.get_cell_tile_data(cell).get_custom_data("ground")==true:

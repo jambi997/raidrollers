@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bmf8vttgmk3l2"]
+
+[ext_resource type="Script" uid="uid://c8fy4d5wr2cav" path="res://main/resources/abilities/passives/gain_companion/gain_companion.gd" id="1_iu5e4"]
+[ext_resource type="Resource" uid="uid://bf82o7jbsl4iv" path="res://main/resources/units/skeletons/skeleton.tres" id="2_h8avx"]
+
+[node name="Summon Skeletons" type="Node2D" unique_id=149153258]
+script = ExtResource("1_iu5e4")
+companion = ExtResource("2_h8avx")
+amount = 3
+details = "Summon 3 skeletons at the start"
+metadata/_custom_type_script = "uid://c8fy4d5wr2cav"

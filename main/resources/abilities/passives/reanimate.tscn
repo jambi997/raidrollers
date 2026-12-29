@@ -4,5 +4,5 @@
 
 [node name="Reanimate" type="Node2D" unique_id=13503020]
 script = ExtResource("1_3b73k")
-details = "The character reanimates itself, if it would not "
+details = "The character reanimates itself, if it would not. Also becomes vulnerable to fire"
 metadata/_custom_type_script = "uid://cssjhrvxfqx4u"
